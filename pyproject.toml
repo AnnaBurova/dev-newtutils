@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+# python -m pip install newtutils
+name = "newtutils"
+version = "0.0.0"
+description = "[NewtUtils] A collection of utility functions for common programming tasks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+
+authors = [
+    { name = "Anna Burova", email = "burova.anna+git@gmail.com" },
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+# python -m pip install -e ".[test]"
+test = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newtutils"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src/newtutils",
+    "tests",
+    "pyproject.toml",
+    "LICENSE",
+    "README.md",
+]
