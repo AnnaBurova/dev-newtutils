@@ -6,47 +6,53 @@ Created: 2026-10
 
 Classes:
     CustomObject
+        __init__(
+            self,
+            value: str = "custom_repr",
+            ) -> None
+        __str__(self) -> str
+        __repr__(self) -> str
 
 Constants:
-    TEST_DATA (list[tuple[object, str]])
+    CAPTURE_RESULT_LENGTH: int
+    TEST_DATA: list[tuple[object, str, bool]]
 
 Functions:
     def newt_print_function_name(
         ) -> str
     def newt_print_captured(
         captured: CaptureResult[str],
-        print_full_captured: bool = True,
+        *,
+        verbose: bool = True,
         ) -> None
 """
 
 from __future__ import annotations
 
-import sys
+import inspect
+from typing import TYPE_CHECKING
 
-from _pytest.capture import CaptureResult
+if TYPE_CHECKING:
+    from _pytest.capture import CaptureResult
 
 
 class CustomObject:
-    """ Simple dummy object with a deterministic string representation. """
+    """Simple dummy object with a deterministic string representation."""
 
-    def __init__(
-            self,
-            value: str = "custom_repr",
-            ) -> None:
+    def __init__(self, value: str = "custom_repr") -> None:
         self.value = value
 
-    def __str__(
-            self,
-            ) -> str:
+    def __str__(self) -> str:
         return self.value
 
-    def __repr__(
-            self,
-            ) -> str:
+    def __repr__(self) -> str:
         return f"CustomObject({self.value!r})"
 
 
-# ("value", "expected_str", "valid")
+CAPTURE_RESULT_LENGTH: int = 2
+
+
+# Tuple elements: given_value, expected_str, is_valid
 TEST_DATA: list[tuple[object, str, bool]] = [
     # Primitive
     (None, "None", False),
@@ -72,7 +78,11 @@ TEST_DATA: list[tuple[object, str, bool]] = [
     ([1, 2, 3], "[1, 2, 3]", True),
     (["hello"], "['hello']", True),
     (["hello", "hi", 42], "['hello', 'hi', 42]", True),
-    (["hello, hi", "hi", "it's nice", 42], "['hello, hi', 'hi', \"it's nice\", 42]", True),
+    (
+        ["hello, hi", "hi", "it's nice", 42],
+        "['hello, hi', 'hi', \"it's nice\", 42]",
+        True,
+    ),
 
     # dict
     ({}, "{}", False),
@@ -91,33 +101,44 @@ TEST_DATA: list[tuple[object, str, bool]] = [
     (
         {
             "list": [1, (2,), {3, 4}],
+        },
+        "{'list': [1, (2,), {3, 4}]}",
+        True,
+    ),
+    (
+        {
             "nested_dict": {"empty_tuple": (), "frozen": frozenset({5})},
         },
-        "{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': {5}}}",
-        True
+        "{'nested_dict': {'empty_tuple': (), 'frozen': {5}}}",
+        True,
     ),
 ]
 
 
 def newt_print_function_name(
         ) -> str:
-    """ ## Print the name of the calling test function.
+    """## Print and return the name of the calling test function.
 
     Useful when running pytest with `-s` to visually separate test output blocks.
 
     Returns:
-        out (None):
-            The function does not return a value.
-    """
+        out (str):
+            The name of the calling function, or an empty string if unavailable.
 
+    """
     label = ""
+    frame = inspect.currentframe()
 
     try:
-        # Retrieve caller function name directly without retaining frame references
-        label = sys._getframe(1).f_code.co_name
+        # Retrieve caller function name without using private sys APIs.
+        if frame is not None and frame.f_back is not None:
+            label = frame.f_back.f_code.co_name
 
     except (AttributeError, ValueError):
         label = ""
+
+    finally:
+        del frame
 
     print()
     print(f"Function: {label}")
@@ -128,39 +149,47 @@ def newt_print_function_name(
 
 def newt_print_captured(
         captured: CaptureResult[str],
-        print_full_captured: bool = True,
+        *,
+        verbose: bool = True,
         ) -> None:
-    """ ## Pretty-print captured standard output and error streams from pytest.
+    """## Pretty-print captured standard output and error streams from pytest.
 
     Args:
-        captured (CaptureResult):
+        captured (CaptureResult[str]):
             A pytest `CaptureResult` object returned by `capsys.readouterr()`.
             Must provide `.out` and `.err` attributes representing captured
             standard output and standard error text.
+        verbose (bool):
+            Whether to print the raw `CaptureResult` object and stream lengths.
+            Defaults to True.
+
+    Returns:
+        out (None):
+            The function does not return a value.
+
     """
-
     print()
-    print("="*72+" START")
+    print("=" * 72 + " START")
 
-    print("-"*53+" captured.out "+"-"*5)
+    print("-" * 53 + " captured.out " + "-" * 5)
     if captured.out:
         print(captured.out)
     else:
         print("(no stdout captured)")
 
-    print("-"*53+" captured.err "+"-"*5)
+    print("-" * 53 + " captured.err " + "-" * 5)
     if captured.err:
         print(captured.err)
     else:
         print("(no stderr captured)")
 
-    print("="*72+" END")
+    print("=" * 72 + " END")
 
-    if print_full_captured:
+    if verbose:
         print()
         print(captured)
         print()
-        print("len(captured) == 2: ", len(captured) == 2)
+        print("len(captured) == 2: ", len(captured) == CAPTURE_RESULT_LENGTH)
         print("len(captured.out):  ", len(captured.out))
         print("len(captured.err):  ", len(captured.err))
         print()
