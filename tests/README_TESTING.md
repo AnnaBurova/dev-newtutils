@@ -22,9 +22,12 @@ use the PowerShell helper script:
 
 ALTERNATIVELY, install the package in editable mode MANUALLY.
 
-```sh
+```pwsh
 # Activate Virtual Environment
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& 'D:\VS_Code\.venv315\Scripts\Activate.ps1')
+```
 
+```sh
 # Navigate to the project directory:
 cd ./dev-newtutils/
 
@@ -34,9 +37,12 @@ python -m pip install -e ".[test]"
 
 ## Running Tests using PyTest
 
-```sh
+```pwsh
 # Activate Virtual Environment
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& 'D:\VS_Code\.venv315\Scripts\Activate.ps1')
+```
 
+```sh
 # Navigate to the project directory:
 cd ./dev-newtutils/
 
@@ -70,10 +76,10 @@ pytest tests/ -s -vv > 'test_results.txt' 2>&1
 
 ### Batch Test Runner `_run_tests.ps1` or `_run_tests.sh`
 
-The script uses the virtual environments configured inside file.
+These scripts use the virtual environments configured inside the files.
 If pytest is not found in a virtual environment, that environment is skipped.
 
-It runs each module with four pytest configurations:
+They run each module with four pytest configurations:
 
 1. Default mode.
 2. Verbose mode (`-vv`).
@@ -111,9 +117,12 @@ It can help identify:
 
 ### Run Coverage
 
-```sh
+```pwsh
 # Activate Virtual Environment
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& 'D:\VS_Code\.venv315\Scripts\Activate.ps1')
+```
 
+```sh
 # Navigate to the project directory:
 cd ./dev-newtutils/
 
@@ -122,8 +131,8 @@ python -m pytest tests/ --cov=newtutils --cov-report=html --cov-report=term-miss
 ```
 
 These commands create an `htmlcov/` directory containing the report.
-The report highlights covered and uncovered lines.
-(green = covered, red = not covered)
+The report highlights covered and uncovered lines
+(green = covered, red = not covered).
 
 Open the report in a browser:
 
@@ -148,5 +157,5 @@ Tests can also use `capsys.readouterr()` and normal `print()` statements directl
 
 - All tests are designed to be independent and can run in any order.
 - File tests use temporary files and directories.
-- SQL tests create temporary databases that are cleaned up after tests.
+- SQL tests create temporary databases that are cleaned up afterward.
 - Network tests use mocked HTTP requests to avoid actual network calls.
