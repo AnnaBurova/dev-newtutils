@@ -1,4 +1,6 @@
-"""
+# Copyright (c) 2026 Anna Burova
+"""Package public API and metadata.
+
 Author: NewtCode Anna Burova
 Created: 2026-10
 """

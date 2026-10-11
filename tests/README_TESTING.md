@@ -1,3 +1,8 @@
+```text
+Author: NewtCode Anna Burova
+Created: 2026-10
+```
+
 # Testing the NewtUtils Package
 
 This directory contains comprehensive unit tests for the **NewtUtils** package.

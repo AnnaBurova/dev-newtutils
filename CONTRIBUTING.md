@@ -1,3 +1,8 @@
+```text
+Author: NewtCode Anna Burova
+Created: 2026-10
+```
+
 # Contributing to NewtCode
 
 Thank you for your interest in contributing to NewtCode.

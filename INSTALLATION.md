@@ -1,3 +1,8 @@
+```text
+Author: NewtCode Anna Burova
+Created: 2026-10
+```
+
 # Installing the NewtUtils Package
 
 ## Project Structure Overview

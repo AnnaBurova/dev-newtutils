@@ -1,9 +1,8 @@
-"""
+# Copyright (c) 2026 Anna Burova
+"""Shared helper utilities and dummy objects for pytest test suites.
+
 Author: NewtCode Anna Burova
 Created: 2026-10
-
-Shared helper utilities and dummy objects for pytest test suites.
-
 
 Classes:
     CustomObject
