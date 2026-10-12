@@ -10,14 +10,17 @@ description = "[NewtUtils] A collection of utility functions for common programm
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
+license-files = ["LICENSE"]
 
 authors = [
     { name = "Anna Burova", email = "burova.anna+git@gmail.com" },
 ]
 
+# https://pypi.org/classifiers/
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.11",
@@ -25,9 +28,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
+    "Operating System :: OS Independent",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Topic :: Utilities",
-    "Operating System :: OS Independent",
 ]
 
 [project.optional-dependencies]
@@ -36,6 +39,18 @@ test = [
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
 ]
+# python -m pip install -e ".[dev]"
+dev = [
+    "newtutils[test]",
+    "build>=1.6.1",
+    "twine>=7.0.0",
+]
+
+[project.urls]
+homepage = "https://github.com/AnnaBurova/dev-newtutils"
+repository = "https://github.com/AnnaBurova/dev-newtutils"
+issues = "https://github.com/AnnaBurova/dev-newtutils/issues"
+changelog = "https://github.com/AnnaBurova/dev-newtutils/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/newtutils"]

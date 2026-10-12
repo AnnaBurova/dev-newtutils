@@ -24,19 +24,23 @@ dev-newtutils/                   # Root repository
 │   │   └── (other test logs)
 │   │
 │   ├── README_TESTING.md        # Instructions for running tests across Python versions
-│   ├── _run_tests.sh            # (Optional) Test runner script
+│   ├── _run_tests.ps1           # (Optional) PowerShell test runner script
+│   ├── _run_tests.sh            # (Optional) Shell test runner script
 │   ├── _update_venv.ps1         # (Optional) Updates packages in virtual environments
+│   ├── _helpers.py              # Helper functions for tests
 │   ├── __init__.py              # Marks the tests directory as a package
-│   ├── helpers.py               # Helper functions for tests
 │   └── (other tests)
 │
+├── .gitattributes               # Git line-ending and diff settings
 ├── .gitignore                   # Excludes local environments, caches, and build output
-├── LICENSE                      # Terms for using and distributing the package
+├── AUTHORS                      # Project authors and contributors
 ├── CHANGELOG.md                 # Optional record of changes between releases
 ├── CONTRIBUTING.md              # Optional baseline for project contributions
 ├── INSTALLATION.md              # Local setup instructions
+├── LICENSE                      # Terms for using and distributing the package
 ├── pyproject.toml               # Build configuration and package metadata
 ├── requirements.txt             # Runtime dependencies for using the package
+├── TODO                         # Planned tasks and improvements
 └── README.md                    # Project overview and first-use instructions
 ```
 
@@ -52,30 +56,33 @@ NewtUtils supports the following Python versions:
 
 Other dependencies are listed in `requirements.txt`.
 
-**Note:** For distribution as a package, dependencies should also be specified in
+**Note:** For package distribution, dependencies must also be specified in
 `pyproject.toml` under `[project] dependencies`.
 The `requirements.txt` file is kept here for local development convenience.
 
 ## Installation Mode: Local Installation (No PyPI)
 
 The **NewtUtils** project is a local development package and is not published on PyPI.
-Installation should be performed directly from the project folder.
+Installation should be performed directly from the project directory.
 
 ---
 
 ### Regular Local Installation (Static Copy)
 
-Installs a copy of the package into the active virtual environment.
+Installs a static copy of the package into the active virtual environment.
 Recommended when the project is only intended to be used
 and its source code does not need to be edited.
 
-```sh
+```pwsh
 # Activate Virtual Environment
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& 'D:\VS_Code\.venv315\Scripts\Activate.ps1')
+```
 
-# Navigate to the project directory:
+```sh
+# Navigate to the project directory
 cd ./dev-newtutils/
 
-# Install dependencies first (if requirements.txt exists)
+# Optional: install pinned dependencies from requirements.txt first
 python -m pip install -r requirements.txt
 
 # Install the NewtUtils package
@@ -94,26 +101,29 @@ use the PowerShell helper script:
 & '.\dev-newtutils\tests\_update_venv.ps1'
 ```
 
-Recommended when the project is intended to be used and tested.
+Recommended when developing or running tests against the package.
 
 ---
 
 ALTERNATIVELY, install the package in editable mode MANUALLY.
 
 This links the project source folder directly to the Python environment.
-Changes made in `src/newtutils/` take effect immediately.
-No reinstallation is required after each edit.
+Changes made in `src/newtutils/` take effect immediately,
+without requiring reinstallation after each edit.
 
-- `--editable` or `-e` creates a link to the local project
-instead of copying its files into the environment.
+- `--editable` or `-e` links the local project directory
+instead of copying files into the environment.
+
+```pwsh
+# Activate Virtual Environment
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& 'D:\VS_Code\.venv315\Scripts\Activate.ps1')
+```
 
 ```sh
-# Activate Virtual Environment
-
-# Navigate to the project directory:
+# Navigate to the project directory
 cd ./dev-newtutils/
 
-# Install dependencies first (if requirements.txt exists)
+# Optional: install pinned dependencies from requirements.txt first
 python -m pip install -r requirements.txt
 
 # Install the NewtUtils package in editable mode, including test dependencies
@@ -124,9 +134,9 @@ python -m pip install -e ".[test]"
 
 ### Temporary Local Usage (Without Installation)
 
-To run or test functions directly from the downloaded source.
-This approach does not install anything globally;
-it only extends the Python path for the current session.
+Use this option to run or test functions directly from the source directory without installing the package.
+This approach does not install anything globally or into a virtual environment;
+it only extends `sys.path` for the current session.
 
 ```python
 # Import required modules
@@ -175,4 +185,13 @@ python -m pip show newtutils
 
 # Uninstall the package
 python -m pip uninstall newtutils
+```
+
+## Usage Examples
+
+After installation, the **NewtUtils** package can be imported from anywhere:
+
+```python
+# Import the package
+import newtutils as Newt
 ```
