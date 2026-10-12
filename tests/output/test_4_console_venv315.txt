@@ -1,0 +1,541 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- D:\VS_Code\.venv315\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\VS_Code\dev-newtutils
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 37 items
+
+test_console.py::TestConvertToStr::test_convert_to_str[None-None-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  None
+intype   =  <class 'NoneType'>
+output   =  None
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[True-True-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  True
+intype   =  <class 'bool'>
+output   =  True
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[False-False-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  False
+intype   =  <class 'bool'>
+output   =  False
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[hello-hello-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  hello
+intype   =  <class 'str'>
+output   =  hello
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[it's nice-it's nice-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  it's nice
+intype   =  <class 'str'>
+output   =  it's nice
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[--False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  
+intype   =  <class 'str'>
+output   =  
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[42-42-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  42
+intype   =  <class 'int'>
+output   =  42
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[3.14-3.14-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  3.14
+intype   =  <class 'float'>
+output   =  3.14
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[0-0-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  0
+intype   =  <class 'int'>
+output   =  0
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value9-custom_repr-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  custom_repr
+intype   =  <class 'tests._helpers.CustomObject'>
+output   =  custom_repr
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value10-()-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  ()
+intype   =  <class 'tuple'>
+output   =  ()
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value11-(1,)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  (1,)
+intype   =  <class 'tuple'>
+output   =  (1,)
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value12-('only',)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  ('only',)
+intype   =  <class 'tuple'>
+output   =  ('only',)
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value13-(1, 2, 3)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  (1, 2, 3)
+intype   =  <class 'tuple'>
+output   =  (1, 2, 3)
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value14-('hello', 'hi', 42)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  ('hello', 'hi', 42)
+intype   =  <class 'tuple'>
+output   =  ('hello', 'hi', 42)
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value15-[]-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  []
+intype   =  <class 'list'>
+output   =  []
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value16-[1, 2, 3]-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  [1, 2, 3]
+intype   =  <class 'list'>
+output   =  [1, 2, 3]
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value17-['hello']-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  ['hello']
+intype   =  <class 'list'>
+output   =  ['hello']
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value18-['hello', 'hi', 42]-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  ['hello', 'hi', 42]
+intype   =  <class 'list'>
+output   =  ['hello', 'hi', 42]
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  ['hello, hi', 'hi', "it's nice", 42]
+intype   =  <class 'list'>
+output   =  ['hello, hi', 'hi', "it's nice", 42]
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value20-{}-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {}
+intype   =  <class 'dict'>
+output   =  {}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value21-{'a': 1, 'b': 2}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {'a': 1, 'b': 2}
+intype   =  <class 'dict'>
+output   =  {'a': 1, 'b': 2}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value22-{1: True, (2, 3): None}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {1: True, (2, 3): None}
+intype   =  <class 'dict'>
+output   =  {1: True, (2, 3): None}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value23-{'hello': 42, 'hi': 3.14}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {'hello': 42, 'hi': 3.14}
+intype   =  <class 'dict'>
+output   =  {'hello': 42, 'hi': 3.14}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value24-{}-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  set()
+intype   =  <class 'set'>
+output   =  {}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value25-{}-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  frozenset()
+intype   =  <class 'frozenset'>
+output   =  {}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value26-{1, 2, 3}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {1, 2, 3}
+intype   =  <class 'set'>
+output   =  {1, 2, 3}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value27-{'a', 'b'}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  frozenset({'a', 'b'})
+intype   =  <class 'frozenset'>
+output   =  {'a', 'b'}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value28-{10, 'a'}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {'a', 10}
+intype   =  <class 'set'>
+output   =  {10, 'a'}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value29-{'list': [1, (2,), {3, 4}]}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {'list': [1, (2,), {3, 4}]}
+intype   =  <class 'dict'>
+output   =  {'list': [1, (2,), {3, 4}]}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str[given_value30-{'nested_dict': {'empty_tuple': (), 'frozen': {5}}}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str
+------------------------------------------------------------------------
+input    =  {'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
+intype   =  <class 'dict'>
+output   =  {'nested_dict': {'empty_tuple': (), 'frozen': {5}}}
+outtype  =  <class 'str'>
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_invalid_recursive_type
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_invalid_recursive_type
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_invalid_recursive_type
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[invalid_recursive3] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_invalid_recursive_type
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[invalid_recursive4] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_invalid_recursive_type
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_recursive_flag 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_recursive_flag
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+
+============================= 37 passed ==============================
