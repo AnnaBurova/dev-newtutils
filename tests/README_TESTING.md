@@ -48,6 +48,9 @@ cd ./dev-newtutils/
 
 # Run all tests:
 python -m pytest tests/
+
+# OR run a specific test file:
+python -m pytest tests/test_console.py
 ```
 
 ### PyTest Options
@@ -128,6 +131,9 @@ cd ./dev-newtutils/
 
 # Run all tests:
 python -m pytest tests/ --cov=newtutils --cov-report=html --cov-report=term-missing
+
+# OR run a specific test file:
+python -m pytest tests/test_console.py --cov=newtutils --cov-report=html --cov-report=term-missing
 ```
 
 These commands create an `htmlcov/` directory containing the report.

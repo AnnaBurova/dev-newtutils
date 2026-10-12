@@ -30,6 +30,7 @@ dev-newtutils/                   # Root repository
 │   ├── _update_venv.ps1         # (Optional) Updates packages in virtual environments
 │   ├── _helpers.py              # Helper functions for tests
 │   ├── __init__.py              # Marks the tests directory as a package
+│   ├── test_console.py
 │   └── (other tests)
 │
 ├── .gitattributes               # Git line-ending and diff settings
