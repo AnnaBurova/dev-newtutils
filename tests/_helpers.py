@@ -78,11 +78,7 @@ TEST_DATA: list[tuple[object, str, bool]] = [
     ([1, 2, 3], "[1, 2, 3]", True),
     (["hello"], "['hello']", True),
     (["hello", "hi", 42], "['hello', 'hi', 42]", True),
-    (
-        ["hello, hi", "hi", "it's nice", 42],
-        "['hello, hi', 'hi', \"it's nice\", 42]",
-        True,
-    ),
+    (["hello, hi", "hi", "it's nice", 42], "['hello, hi', 'hi', \"it's nice\", 42]", True),
 
     # dict
     ({}, "{}", False),
@@ -91,25 +87,16 @@ TEST_DATA: list[tuple[object, str, bool]] = [
     ({"hello": 42, "hi": 3.14}, "{'hello': 42, 'hi': 3.14}", True),
 
     # set and frozenset
-    (set(), "{}", False),
-    (frozenset(), "{}", False),
+    (set(), "set()", False),
+    (frozenset(), "frozenset()", False),
     ({3, 1, 2}, "{1, 2, 3}", True),
-    (frozenset(["b", "a"]), "{'a', 'b'}", True),
+    (frozenset(["b", "a"]), "frozenset({'a', 'b'})", True),
     ({10, "a"}, "{10, 'a'}", True),
 
     # Recursive nesting of all collection types
     (
-        {
-            "list": [1, (2,), {3, 4}],
-        },
-        "{'list': [1, (2,), {3, 4}]}",
-        True,
-    ),
-    (
-        {
-            "nested_dict": {"empty_tuple": (), "frozen": frozenset({5})},
-        },
-        "{'nested_dict': {'empty_tuple': (), 'frozen': {5}}}",
+        {"list": [1, (2,), {3, 4}], "nested_dict": {"empty_tuple": (), "frozen": frozenset({5})}},
+        "{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}",
         True,
     ),
 ]
