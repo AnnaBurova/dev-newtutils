@@ -148,7 +148,7 @@ start '.\htmlcov\index.html'
 
 ## Helper Functions
 
-The `helpers.py` file contains reusable functions for tests.
+The `_helpers.py` file contains reusable functions for tests.
 
 These helpers can be used to:
 
@@ -161,7 +161,5 @@ Tests can also use `capsys.readouterr()` and normal `print()` statements directl
 
 ## Notes
 
-- All tests are designed to be independent and can run in any order.
-- File tests use temporary files and directories.
-- SQL tests create temporary databases that are cleaned up afterward.
-- Network tests use mocked HTTP requests to avoid actual network calls.
+- Tests should be independent and safe to run in any order.
+- Tests cover console formatting.
