@@ -13,6 +13,7 @@ dev-newtutils/                   # Root repository
 ├── src/
 │   └── newtutils/               # Main Python package
 │       ├── __init__.py          # Defines the package's public import interface
+│       ├── console.py
 │       └── (other modules)
 │
 ├── tests/                       # Manual and automated test scripts
@@ -194,4 +195,7 @@ After installation, the **NewtUtils** package can be imported from anywhere:
 ```python
 # Import the package
 import newtutils as Newt
+
+# Or import specific modules
+import newtutils.console as NewtCons
 ```

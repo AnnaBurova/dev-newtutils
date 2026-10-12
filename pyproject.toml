@@ -15,6 +15,14 @@ license-files = ["LICENSE"]
 authors = [
     { name = "Anna Burova", email = "burova.anna+git@gmail.com" },
 ]
+keywords = [
+    "newtutils",
+    "utility",
+    "utilities",
+    "helpers",
+    "console",
+    "sorting",
+]
 
 # https://pypi.org/classifiers/
 classifiers = [
