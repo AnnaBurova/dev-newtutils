@@ -56,8 +56,7 @@ def convert_to_str(
 
     """
     if not isinstance(recursive, bool):
-        message = "<recursive> must be of type 'bool',"
-        message += f" got '{type(recursive).__name__}'"
+        message = f"`recursive` must be of type `bool`, got `{type(recursive).__name__}`"
         raise TypeError(message)
 
     result: str = ""

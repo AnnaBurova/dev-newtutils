@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Anna Burova
 """Comprehensive unit tests for the console module.
 
-Author: NewtCons Anna Burova
+Author: NewtCode Anna Burova
 Created: 2026-10
 
 Module: console
@@ -71,7 +71,10 @@ class TestConvertToStr:
         """Ensure Newt.convert_to_str() raises TypeError for non-bool recursive."""
         func_name = newt_print_function_name()
 
-        with pytest.raises(TypeError, match=r"<recursive> must be of type 'bool'"):
+        with pytest.raises(
+                TypeError,
+                match=r"`recursive` must be of type `bool`, got `\w+`",
+                ):
             NewtCons.convert_to_str("hello", recursive=invalid_recursive)  # pyright: ignore[reportArgumentType]
 
         captured = capsys.readouterr()
