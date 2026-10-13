@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 37 items
+collecting ... collected 36 items
 
 test_console.py::TestConvertToStr::test_convert_to_str[None-None-False] 
 ======================================================================== START
@@ -366,7 +366,7 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value24-{}-False] 
+test_console.py::TestConvertToStr::test_convert_to_str[given_value24-set()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
@@ -374,14 +374,14 @@ Function: test_convert_to_str
 ------------------------------------------------------------------------
 input    =  set()
 intype   =  <class 'set'>
-output   =  {}
+output   =  set()
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value25-{}-False] 
+test_console.py::TestConvertToStr::test_convert_to_str[given_value25-frozenset()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
@@ -389,7 +389,7 @@ Function: test_convert_to_str
 ------------------------------------------------------------------------
 input    =  frozenset()
 intype   =  <class 'frozenset'>
-output   =  {}
+output   =  frozenset()
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -411,7 +411,7 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value27-{'a', 'b'}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str[given_value27-frozenset({'a', 'b'})-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
@@ -419,7 +419,7 @@ Function: test_convert_to_str
 ------------------------------------------------------------------------
 input    =  frozenset({'a', 'b'})
 intype   =  <class 'frozenset'>
-output   =  {'a', 'b'}
+output   =  frozenset({'a', 'b'})
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -432,7 +432,7 @@ test_console.py::TestConvertToStr::test_convert_to_str[given_value28-{10, 'a'}-T
 
 Function: test_convert_to_str
 ------------------------------------------------------------------------
-input    =  {'a', 10}
+input    =  {10, 'a'}
 intype   =  <class 'set'>
 output   =  {10, 'a'}
 outtype  =  <class 'str'>
@@ -441,30 +441,15 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value29-{'list': [1, (2,), {3, 4}]}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
 Function: test_convert_to_str
 ------------------------------------------------------------------------
-input    =  {'list': [1, (2,), {3, 4}]}
+input    =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype   =  <class 'dict'>
-output   =  {'list': [1, (2,), {3, 4}]}
-outtype  =  <class 'str'>
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value30-{'nested_dict': {'empty_tuple': (), 'frozen': {5}}}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_convert_to_str
-------------------------------------------------------------------------
-input    =  {'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
-intype   =  <class 'dict'>
-output   =  {'nested_dict': {'empty_tuple': (), 'frozen': {5}}}
+output   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -538,4 +523,4 @@ Function: test_convert_to_str_recursive_flag
 ======================================================================== END
 PASSED
 
-============================= 37 passed ==============================
+============================= 36 passed ==============================

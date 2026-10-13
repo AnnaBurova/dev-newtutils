@@ -3,7 +3,7 @@ platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 37 items
+collected 36 items
 
 test_console.py 
 ======================================================================== START
@@ -349,7 +349,7 @@ Function: test_convert_to_str
 ------------------------------------------------------------------------
 input    =  set()
 intype   =  <class 'set'>
-output   =  {}
+output   =  set()
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -363,7 +363,7 @@ Function: test_convert_to_str
 ------------------------------------------------------------------------
 input    =  frozenset()
 intype   =  <class 'frozenset'>
-output   =  {}
+output   =  frozenset()
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -391,7 +391,7 @@ Function: test_convert_to_str
 ------------------------------------------------------------------------
 input    =  frozenset({'a', 'b'})
 intype   =  <class 'frozenset'>
-output   =  {'a', 'b'}
+output   =  frozenset({'a', 'b'})
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -417,23 +417,9 @@ outtype  =  <class 'str'>
 
 Function: test_convert_to_str
 ------------------------------------------------------------------------
-input    =  {'list': [1, (2,), {3, 4}]}
+input    =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype   =  <class 'dict'>
-output   =  {'list': [1, (2,), {3, 4}]}
-outtype  =  <class 'str'>
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_convert_to_str
-------------------------------------------------------------------------
-input    =  {'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
-intype   =  <class 'dict'>
-output   =  {'nested_dict': {'empty_tuple': (), 'frozen': {5}}}
+output   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 outtype  =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
@@ -501,4 +487,4 @@ Function: test_convert_to_str_recursive_flag
 ======================================================================== END
 .
 
-============================= 37 passed ==============================
+============================= 36 passed ==============================
