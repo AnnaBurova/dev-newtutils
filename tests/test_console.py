@@ -39,7 +39,10 @@ class TestConvertToStr:
         output_value = NewtCons.convert_to_str(given_value)
         assert output_value == expected_str
 
-        print("input    = ", given_value)
+        if isinstance(given_value, (set, frozenset)):
+            print("input    = ", output_value)
+        else:
+            print("input    = ", given_value)
         print("intype   = ", type(given_value))
         print("output   = ", output_value)
         print("outtype  = ", type(output_value))
