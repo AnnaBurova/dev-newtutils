@@ -1,7 +1,5 @@
 # Copyright (c) 2026 Anna Burova
-"""Console utilities.
-
-- Convert objects into deterministic, human-readable string representations.
+"""Utilities for console output, formatting, and terminal interaction.
 
 Author: NewtCode Anna Burova
 Created: 2026-10
