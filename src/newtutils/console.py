@@ -7,6 +7,12 @@ Author: NewtCode Anna Burova
 Created: 2026-10
 
 Functions:
+    def _format_set_or_frozenset(
+        obj: set[object] | frozenset[object],
+        ) -> str
+    def _format_tuple(
+        obj: tuple[object, ...],
+        ) -> str
     def convert_to_str(
         obj: object,
         *,
@@ -15,6 +21,50 @@ Functions:
 """
 
 from __future__ import annotations
+
+
+def _format_set_or_frozenset(
+        obj: set[object] | frozenset[object],
+        ) -> str:
+    """## Format a `set` or `frozenset` into a deterministically sorted string.
+
+    Args:
+        obj (set[object] | frozenset[object]):
+            The set or frozenset to format.
+
+    Returns:
+        out (str):
+            The formatted string representation of `obj`.
+
+    """
+    items = [convert_to_str(item, recursive=True) for item in sorted(obj, key=str)]
+    body = "{" + ", ".join(items) + "}" if len(obj) > 0 else ""
+
+    if isinstance(obj, frozenset):
+        return f"frozenset({body})"
+
+    return body or "set()"
+
+
+def _format_tuple(
+        obj: tuple[object, ...],
+        ) -> str:
+    """## Format a `tuple` into its string representation.
+
+    Args:
+        obj (tuple[object, ...]):
+            The tuple to format.
+
+    Returns:
+        out (str):
+            The formatted string representation of `obj`.
+
+    """
+    if len(obj) == 1:
+        return f"({convert_to_str(obj[0], recursive=True)},)"
+
+    items = [convert_to_str(item, recursive=True) for item in obj]
+    return "(" + ", ".join(items) + ")"
 
 
 def convert_to_str(
@@ -39,13 +89,14 @@ def convert_to_str(
         out (str):
             The formatted string representation of `obj`.
 
+    Raises:
+        TypeError:
+            If `recursive` is not a `bool`.
+
     Examples:
         ```python
         convert_to_str("hello")
         # Output: 'hello'
-
-        convert_to_str(["hello", "it's nice", 42])
-        # Output: "['hello', "it's nice", 42]"
 
         convert_to_str((1,))
         # Output: '(1,)'
@@ -59,36 +110,25 @@ def convert_to_str(
         message = f"`recursive` must be of type `bool`, got `{type(recursive).__name__}`"
         raise TypeError(message)
 
-    result: str = ""
-    items: list[str] = []
-
     if isinstance(obj, (set, frozenset)):
-        items = [convert_to_str(item, recursive=True) for item in sorted(obj, key=str)]
-        result = "{" + ", ".join(items) + "}"
+        return _format_set_or_frozenset(obj)
 
-    elif isinstance(obj, list):
+    if isinstance(obj, list):
         items = [convert_to_str(item, recursive=True) for item in obj]
-        result = "[" + ", ".join(items) + "]"
+        return "[" + ", ".join(items) + "]"
 
-    elif isinstance(obj, tuple):
-        if len(obj) == 1:
-            result = f"({convert_to_str(obj[0], recursive=True)},)"
-        else:
-            items = [convert_to_str(item, recursive=True) for item in obj]
-            result = "(" + ", ".join(items) + ")"
+    if isinstance(obj, tuple):
+        return _format_tuple(obj)
 
-    elif isinstance(obj, dict):
-        for key_dict, val_dict in obj.items():
-            # Recursively stringify both key and value, then format as "key: value"
-            key_str = convert_to_str(key_dict, recursive=True)
-            val_str = convert_to_str(val_dict, recursive=True)
-            items.append(f"{key_str}: {val_str}")
-        result = "{" + ", ".join(items) + "}"
+    if isinstance(obj, dict):
+        items = [
+            f"{convert_to_str(key_dict, recursive=True)}: "
+            f"{convert_to_str(val_dict, recursive=True)}"
+            for key_dict, val_dict in obj.items()
+        ]
+        return "{" + ", ".join(items) + "}"
 
-    elif isinstance(obj, str):
-        result = repr(obj) if recursive else obj
+    if isinstance(obj, str):
+        return repr(obj) if recursive else obj
 
-    else:
-        result = str(obj)
-
-    return result
+    return str(obj)
