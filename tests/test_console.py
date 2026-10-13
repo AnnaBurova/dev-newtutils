@@ -7,6 +7,7 @@ Created: 2026-10
 Module: console
 Functions:
 - convert_to_str
+- report_error
 """
 
 from __future__ import annotations
@@ -122,3 +123,78 @@ class TestConvertToStr:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+
+class TestReportError:
+    """Tests for the report_error() function."""
+
+    @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), TEST_DATA)
+    def test_report_error_no_stop(
+            self,
+            given_value: object,
+            expected_str: str,
+            is_valid: bool,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure NewtCons.report_error() prints formatted error to stderr without exiting."""
+        _ = (is_valid,)
+        func_name = newt_print_function_name()
+
+        NewtCons.report_error(
+            given_value,
+            location=f"{__name__}",
+            stop=False,
+        )
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+        assert expected_str in captured.err
+
+
+    def test_report_error_stop_exits(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure NewtCons.report_error() prints to stderr and exits with code 1 by default."""
+        func_name = newt_print_function_name()
+        change_variable = False
+
+        exc_info = 0
+        with pytest.raises(SystemExit) as exc_info:
+
+            NewtCons.report_error("Test error")
+            change_variable = True
+        assert exc_info.value.code == 1
+        print("exc_info:", exc_info.value.code)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+        assert "Location: Unknown" in captured.err
+        assert "Test error" in captured.err
+        assert change_variable is False
