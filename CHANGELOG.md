@@ -6,6 +6,27 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.2.0] Console String Serialization
+
+**Date:** 2026-10-13
+
+### Added
+
+- Add `convert_to_str()` to `newtutils.console` and the package-level API to serialize objects
+and nested collections (`set`, `frozenset`, `list`, `tuple`, `dict`)
+into deterministic string representations.
+
+### Notes
+
+- Empty `set` and `frozenset` instances serialize as `"set()"` and `"frozenset()"`,
+while non-empty unordered collections sort elements deterministically by their `str()` value.
+- Single-element tuples include a trailing comma (e.g., `"(1,)"`) to preserve Python tuple syntax.
+- Top-level `str` values are returned unquoted by default (`recursive=False`),
+whereas nested strings inside collections are formatted with `repr()` to preserve quote boundaries.
+- Passing a non-`bool` value to the keyword-only `recursive` parameter raises a `TypeError`.
+
+---
+
 ## [0.1.0] Initial Setup
 
 **Date:** 2026-10-12
