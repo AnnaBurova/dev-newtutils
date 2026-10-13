@@ -51,15 +51,14 @@ class TestConvertToStr:
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
-        min_captured_out_str = (
+        min_captured_out = (
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
         )
-        min_captured_out_len = len(min_captured_out_str)
 
-        assert len(captured.out) > min_captured_out_len
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -84,15 +83,14 @@ class TestConvertToStr:
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
-        min_captured_out_str = (
+        min_captured_out = (
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
         )
-        min_captured_out_len = len(min_captured_out_str)
 
-        assert len(captured.out) == min_captured_out_len
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -112,15 +110,14 @@ class TestConvertToStr:
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
-        min_captured_out_str = (
+        min_captured_out = (
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
         )
-        min_captured_out_len = len(min_captured_out_str)
 
-        assert len(captured.out) == min_captured_out_len
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
