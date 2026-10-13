@@ -15,6 +15,11 @@ license-files = ["LICENSE"]
 authors = [
     { name = "Anna Burova", email = "burova.anna+git@gmail.com" },
 ]
+
+dependencies = [
+    "colorama==0.4.6",
+]
+
 keywords = [
     "newtutils",
     "utility",

@@ -9,12 +9,14 @@ Created: 2026-10
 
 from .console import (
     convert_to_str,
+    report_error,
 )
 
 # ===== Metadata ====================================================== =======
 
 __all__ = [
     "convert_to_str",  # ----- console
+    "report_error",  # ----- console
 ]
 
 # ===== Project ======================================================= =======

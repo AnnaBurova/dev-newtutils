@@ -199,4 +199,16 @@ import newtutils as Newt
 
 # Or import specific modules
 import newtutils.console as NewtCons
+
+# Usage examples:
+Newt.report_error("Something went wrong", stop=False)
+Newt.console.report_error("Something went wrong", stop=False)
+NewtCons.report_error("Something went wrong", stop=False)
+NewtCons.report_error(
+    "Something went wrong",
+    123,
+    "Test error",
+    location=f"{__file__} > {__name__}",
+    stop=False,
+)
 ```

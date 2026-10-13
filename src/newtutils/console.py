@@ -16,9 +16,18 @@ Functions:
         *,
         recursive: bool = False,
         ) -> str
+    def report_error(
+        *args: object,
+        location: str = "Unknown",
+        stop: bool = True,
+        ) -> None
 """
 
 from __future__ import annotations
+
+import sys
+
+from colorama import Fore, Style
 
 
 def _format_set_or_frozenset(
@@ -130,3 +139,60 @@ def convert_to_str(
         return repr(obj) if recursive else obj
 
     return str(obj)
+
+
+def report_error(
+        *args: object,
+        location: str = "Unknown",
+        stop: bool = True,
+        ) -> None:
+    """## Print error messages in red and optionally terminate the program.
+
+    Displays one or more messages in bright red color to `sys.stderr` using **Colorama**.
+    Designed for CLI tools, scripts, and console-based debugging utilities that require
+    structured visual feedback.
+
+    Args:
+        *args (object):
+            One or more messages to print.
+
+        location (str):
+            Name of the function or module where the error occurred.<br>
+            Defaults to "Unknown".
+
+        stop (bool):
+            If True, the program terminates with exit code 1 after printing.<br>
+            Defaults to True.
+
+    Returns:
+        out (None):
+            The function does not return a value.
+
+    Raises:
+        SystemExit:
+            If an error occurs and `stop=True`.<br>
+            Terminates with code 1.
+
+    Examples:
+        ```python
+        NewtCons.report_error(
+            "Test error",
+            location=f"{__file__} > {__name__}",
+            stop=False,
+        )
+        ```
+
+    """
+    message = "\n".join(convert_to_str(arg) for arg in args)
+
+    output = (
+        f"{Style.BRIGHT}{Fore.RED}\n"
+        f"Location: {location}\n"
+        f"::: ERROR :::\n"
+        f"{message}\n"
+        f"{Style.RESET_ALL}"
+    )
+    print(output, file=sys.stderr)
+
+    if stop:
+        raise SystemExit(1)
