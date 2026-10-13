@@ -34,6 +34,7 @@ class TestConvertToStr:
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure Newt.convert_to_str() formats objects and collections."""
+        _ = (is_valid,)
         func_name = newt_print_function_name()
 
         output_value = NewtCons.convert_to_str(given_value)
