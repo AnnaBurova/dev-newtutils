@@ -8,6 +8,7 @@ Module: console
 Functions:
 - convert_to_str
 - report_error
+- report_success
 """
 
 from __future__ import annotations
@@ -161,6 +162,7 @@ class TestReportError:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
         assert expected_str in captured.err
 
 
@@ -199,6 +201,105 @@ class TestReportError:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+        assert change_variable is False
+
         assert "\nLocation: Unknown\n" in captured.err
         assert "\nTest error\nTest error\nTest error\n" in captured.err
-        assert change_variable is False
+
+
+class TestReportSuccess:
+    """Tests for the report_success() function."""
+
+    def test_report_success_formats_message(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure report_success() prints formatted output to stdout."""
+        func_name = newt_print_function_name()
+
+        NewtCons.report_success(
+            "File saved.",
+            "Upload completed.",
+        )
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("::: SUCCESS :::") == 0
+        assert captured.out.count("\u2705") == 4  # noqa: PLR2004
+
+
+    def test_report_success_empty_message_adds_symbol(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure report_success() uses a default message when no args are given."""
+        func_name = newt_print_function_name()
+
+        NewtCons.report_success()
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("::: SUCCESS :::") == 0
+        assert captured.out.count("\u2705") == 2  # noqa: PLR2004
+
+        assert "\u2705  Successfully!  \u2705" in captured.out
+
+
+    def test_report_success_add_symbols(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure report_success() wraps messages in check mark symbols."""
+        func_name = newt_print_function_name()
+
+        NewtCons.report_success(
+            "Done.",
+            add_symbols=False,
+        )
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("::: SUCCESS :::") == 1
+        assert captured.out.count("\u2705") == 0
