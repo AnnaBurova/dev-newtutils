@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 67 items
+collecting ... collected 70 items
 
 test_console.py::TestConvertToStr::test_convert_to_str[None-None-False] 
 ======================================================================== START
@@ -1021,5 +1021,49 @@ Test error
 
 ======================================================================== END
 PASSED
+test_console.py::TestReportSuccess::test_report_success_formats_message 
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 67 passed ==============================
+Function: test_report_success_formats_message
+------------------------------------------------------------------------
+[1m[32m
+ ✅  File saved.  ✅ 
+ ✅  Upload completed.  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_empty_message_adds_symbol 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_empty_message_adds_symbol
+------------------------------------------------------------------------
+[1m[32m
+ ✅  Successfully!  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_add_symbols 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_add_symbols
+------------------------------------------------------------------------
+[1m[32m
+::: SUCCESS :::
+Done.
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+
+============================= 70 passed ==============================
