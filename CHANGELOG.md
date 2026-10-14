@@ -6,6 +6,24 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.4.0] Console Success Reporting
+
+**Date:** 2026-10-15
+
+### Added
+
+- Add `report_success()` to `newtutils.console` and the top-level `newtutils` API
+to print one or more success messages in bright green to `sys.stdout`.
+- Add optional check-mark symbols around success messages with `add_symbols=True`.
+
+### Notes
+
+- Passing no positional arguments prints `"Successfully!"` as a fallback success message.
+- Each positional argument is serialized with `convert_to_str()` and separated by newline characters (`\n`).
+- Set `add_symbols=False` to replace the check-mark decoration with a structured `::: SUCCESS :::` header.
+
+---
+
 ## [0.3.0] Console Error Reporting
 
 **Date:** 2026-10-14
