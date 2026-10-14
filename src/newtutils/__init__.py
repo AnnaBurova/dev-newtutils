@@ -10,6 +10,7 @@ Created: 2026-10
 from .console import (
     convert_to_str,
     report_error,
+    report_success,
 )
 
 # ===== Metadata ====================================================== =======
@@ -17,6 +18,7 @@ from .console import (
 __all__ = [
     "convert_to_str",  # ----- console
     "report_error",  # ----- console
+    "report_success",  # ----- console
 ]
 
 # ===== Project ======================================================= =======

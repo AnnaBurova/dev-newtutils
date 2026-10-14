@@ -21,6 +21,10 @@ Functions:
         location: str = "Unknown",
         stop: bool = True,
         ) -> None
+    def report_success(
+        *args: object,
+        add_symbols: bool = True,
+        ) -> None
 """
 
 from __future__ import annotations
@@ -196,3 +200,57 @@ def report_error(
 
     if stop:
         raise SystemExit(1)
+
+
+def report_success(
+        *args: object,
+        add_symbols: bool = True,
+        ) -> None:
+    """## Print a success message in green.
+
+    Displays one or more messages in bright green color to `sys.stdout` using **Colorama**.
+
+    Args:
+        *args (object):
+            One or more messages to print.
+
+        add_symbols (bool):
+            If True, wraps the message in check mark symbols.<br>
+            Defaults to True.
+
+    Returns:
+        out (None):
+            The function does not return a value.
+
+    Examples:
+        ```python
+        NewtCons.report_success(
+            "File saved successfully.",
+            add_symbols=True,
+        )
+        ```
+
+    """
+    message_list = [convert_to_str(arg) for arg in args]
+
+    if not message_list:
+        message_list = ["Successfully!"]
+
+    if add_symbols:
+        check_mark = "\u2705"
+        for index, message_elem in enumerate(message_list):
+            message_list[index] = f" {check_mark}  {message_elem}  {check_mark} "
+
+    message = "\n".join(message_list)
+
+    success_header = ""
+    if not add_symbols:
+        success_header = "::: SUCCESS :::\n"
+
+    output = (
+        f"{Style.BRIGHT}{Fore.GREEN}\n"
+        f"{success_header}"
+        f"{message}\n"
+        f"{Style.RESET_ALL}"
+    )
+    print(output)
