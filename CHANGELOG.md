@@ -6,6 +6,29 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.3.0] Console Error Reporting
+
+**Date:** 2026-10-14
+
+### Added
+
+- Add `report_error()` to `newtutils.console` and the top-level `newtutils` API
+to format one or more objects in bright red to `sys.stderr` with optional process termination.
+- Add `colorama==0.4.6` as a runtime dependency for cross-platform ANSI terminal styling.
+
+### Notes
+
+- `report_error()` serializes all positional `*args` using `convert_to_str()`
+and joins them with newline characters (`\n`),
+ensuring deterministic formatting for collections and arbitrary objects.
+- Output is directed exclusively to `sys.stderr` with a structured header
+(`Location: <location>` followed by `::: ERROR :::`), keeping `sys.stdout` clean for program data.
+- By default, `location` resolves to `"Unknown"` and `stop=True` raises `SystemExit(1)`
+after writing the formatted error block;
+passing `stop=False` logs the error without terminating execution.
+
+---
+
 ## [0.2.0] Console String Serialization
 
 **Date:** 2026-10-13
