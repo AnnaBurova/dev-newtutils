@@ -175,7 +175,11 @@ class TestReportError:
         exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
 
-            NewtCons.report_error("Test error")
+            NewtCons.report_error(
+                "Test error",
+                "Test error",
+                "Test error",
+            )
             change_variable = True
         assert exc_info.value.code == 1
         print("exc_info:", exc_info.value.code)
@@ -195,6 +199,6 @@ class TestReportError:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
-        assert "Location: Unknown" in captured.err
-        assert "Test error" in captured.err
+        assert "\nLocation: Unknown\n" in captured.err
+        assert "\nTest error\nTest error\nTest error\n" in captured.err
         assert change_variable is False

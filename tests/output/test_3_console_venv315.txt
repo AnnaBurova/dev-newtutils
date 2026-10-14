@@ -948,6 +948,8 @@ exc_info: 1
 Location: Unknown
 ::: ERROR :::
 Test error
+Test error
+Test error
 [0m
 
 ======================================================================== END
