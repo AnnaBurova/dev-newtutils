@@ -63,7 +63,7 @@ def _format_set_or_frozenset(
 def _format_tuple(
         obj: tuple[object, ...],
         ) -> str:
-    """## Format a `tuple` into its string representation.
+    """## Format a `tuple` and preserve the singleton trailing comma.
 
     Args:
         obj (tuple[object, ...]):
@@ -71,7 +71,7 @@ def _format_tuple(
 
     Returns:
         out (str):
-            The formatted string representation of `obj`.
+            The formatted tuple representation.
 
     """
     if len(obj) == 1:
