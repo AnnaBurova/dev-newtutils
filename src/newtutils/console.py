@@ -37,15 +37,18 @@ from colorama import Fore, Style
 def _format_set_or_frozenset(
         obj: set[object] | frozenset[object],
         ) -> str:
-    """## Format a `set` or `frozenset` into a deterministically sorted string.
+    """## Format a `set` or `frozenset` deterministically.
+
+    Items are sorted by `str()`.
+    Empty values retain their type-specific form.
 
     Args:
         obj (set[object] | frozenset[object]):
-            The set or frozenset to format.
+            The collection to format.
 
     Returns:
         out (str):
-            The formatted string representation of `obj`.
+            The formatted collection representation.
 
     """
     items = [convert_to_str(item, recursive=True) for item in sorted(obj, key=str)]
