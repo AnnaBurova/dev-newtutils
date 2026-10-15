@@ -1050,11 +1050,11 @@ Function: test_report_success_empty_message_adds_symbol
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestReportSuccess::test_report_success_add_symbols 
+test_console.py::TestReportSuccess::test_report_success_without_symbols 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_success_add_symbols
+Function: test_report_success_without_symbols
 ------------------------------------------------------------------------
 [1m[32m
 ::: SUCCESS :::

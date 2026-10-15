@@ -75,6 +75,6 @@ test_console.py::TestReportError::test_report_error_no_stop[given_value29-{'list
 test_console.py::TestReportError::test_report_error_stop_exits PASSED    [ 95%]
 test_console.py::TestReportSuccess::test_report_success_formats_message PASSED [ 97%]
 test_console.py::TestReportSuccess::test_report_success_empty_message_adds_symbol PASSED [ 98%]
-test_console.py::TestReportSuccess::test_report_success_add_symbols PASSED [100%]
+test_console.py::TestReportSuccess::test_report_success_without_symbols PASSED [100%]
 
 ============================= 70 passed ==============================
