@@ -204,16 +204,18 @@ def report_success(
         *args: object,
         add_symbols: bool = True,
         ) -> None:
-    """## Print a success message in green.
+    """## Print a success message.
 
-    Displays one or more messages in bright green color to `sys.stdout` using **Colorama**.
+    Prints converted messages in bright green to `sys.stdout` using **Colorama**.
 
     Args:
         *args (object):
-            One or more messages to print.
+            Messages to print.<br>
+            Defaults to "Successfully!" when omitted.
 
         add_symbols (bool):
-            If True, wraps the message in check mark symbols.<br>
+            If True, surround each message with check marks.<br>
+            Otherwise, print a `::: SUCCESS :::` heading.<br>
             Defaults to True.
 
     Returns:
