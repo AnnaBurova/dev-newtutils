@@ -150,22 +150,20 @@ def report_error(
         location: str = "Unknown",
         stop: bool = True,
         ) -> None:
-    """## Print error messages in red and optionally terminate the program.
+    """## Print an error report and optionally exit.
 
-    Displays one or more messages in bright red color to `sys.stderr` using **Colorama**.
-    Designed for CLI tools, scripts, and console-based debugging utilities that require
-    structured visual feedback.
+    Prints the location and converted messages in bright red to `sys.stderr` using **Colorama**.
 
     Args:
         *args (object):
-            One or more messages to print.
+            Messages to include in the report, each on its own line.
 
         location (str):
-            Name of the function or module where the error occurred.<br>
+            Name of the function, module, or other location where the error occurred.<br>
             Defaults to "Unknown".
 
         stop (bool):
-            If True, the program terminates with exit code 1 after printing.<br>
+            If True, raise `SystemExit(1)` after printing.<br>
             Defaults to True.
 
     Returns:
@@ -174,7 +172,7 @@ def report_error(
 
     Raises:
         SystemExit:
-            If an error occurs and `stop=True`.<br>
+            If `stop=True` after the report is printed.<br>
             Terminates with code 1.
 
     Examples:
