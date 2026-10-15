@@ -7,6 +7,8 @@
 - `requirements.txt` contains the local runtime dependency pin (`colorama==0.4.6`). Keep runtime dependencies synchronized between `requirements.txt` and `pyproject.toml`.
 - The repository is designed to be used locally rather than published to PyPI.
 - Supported Python versions are 3.11 through 3.15.
+- Do not read or modify `.bak` files.
+- Do not run tests unless the user explicitly requests testing.
 
 ## Architecture
 
