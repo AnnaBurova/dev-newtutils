@@ -35,7 +35,7 @@ class TestConvertToStr:
             is_valid: bool,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure Newt.convert_to_str() formats objects and collections."""
+        """Ensure NewtCons.convert_to_str() formats objects and collections."""
         _ = (is_valid,)
         func_name = newt_print_function_name()
 
@@ -273,11 +273,11 @@ class TestReportSuccess:
         assert "\u2705  Successfully!  \u2705" in captured.out
 
 
-    def test_report_success_add_symbols(
+    def test_report_success_without_symbols(
             self,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure report_success() wraps messages in check mark symbols."""
+        """Ensure report_success() prints a success header without check marks."""
         func_name = newt_print_function_name()
 
         NewtCons.report_success(
