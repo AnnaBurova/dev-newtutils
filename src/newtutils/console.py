@@ -86,26 +86,23 @@ def convert_to_str(
         *,
         recursive: bool = False,
         ) -> str:
-    """## Convert an object into its string representation.
+    """## Convert an object to a deterministic string representation.
 
-    Recursively formats nested collections (`set`, `frozenset`, `list`, `tuple`, `dict`)
-    using deterministic sorting for unordered sets and `repr()` for nested strings.
+    Collections are formatted recursively.
+    Set items are sorted by `str()`.
+    Dictionary items retain insertion order, and nested strings use `repr()`.
 
     Args:
         obj (object):
             The object to convert into a string.
 
         recursive (bool):
-            Whether nested string values should be formatted with `repr()`.<br>
+            Whether a top-level string should use `repr()`.<br>
             Defaults to False.
 
     Returns:
         out (str):
-            The formatted string representation of `obj`.
-
-    Raises:
-        TypeError:
-            If `recursive` is not a `bool`.
+            The formatted representation of `obj`.
 
     Examples:
         ```python
