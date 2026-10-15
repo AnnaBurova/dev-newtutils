@@ -6,6 +6,14 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.4.1] Internal Maintenance
+
+**Date:** 2026-10-15
+
+No user-facing changes (internal maintenance).
+
+---
+
 ## [0.4.0] Console Success Reporting
 
 **Date:** 2026-10-15
