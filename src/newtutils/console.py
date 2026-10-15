@@ -118,7 +118,10 @@ def convert_to_str(
 
     """
     if not isinstance(recursive, bool):
-        message = f"`recursive` must be of type `bool`, got `{type(recursive).__name__}`"
+        message = (
+            f"`recursive` must be {bool}, "
+            f"got {type(recursive)}"
+        )
         raise TypeError(message)
 
     if isinstance(obj, (set, frozenset)):
@@ -185,6 +188,13 @@ def report_error(
         ```
 
     """
+    if not isinstance(stop, bool):
+        message = (
+            f"`stop` must be {bool}, "
+            f"got {type(stop)}"
+        )
+        raise TypeError(message)
+
     message = "\n".join(convert_to_str(arg) for arg in args)
 
     output = (
@@ -231,6 +241,13 @@ def report_success(
         ```
 
     """
+    if not isinstance(add_symbols, bool):
+        message = (
+            f"`add_symbols` must be {bool}, "
+            f"got {type(add_symbols)}"
+        )
+        raise TypeError(message)
+
     message_list = [convert_to_str(arg) for arg in args]
 
     if not message_list:
