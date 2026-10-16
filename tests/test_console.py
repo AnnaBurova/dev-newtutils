@@ -10,9 +10,12 @@ Functions:
 - report_error
 - report_success
 - validate_object
+- check_workspace_location
 """
 
 from __future__ import annotations
+
+from pathlib import Path
 
 import pytest
 
@@ -659,6 +662,95 @@ class TestValidateObject:
 
         assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+        assert change_variable is False
+
+
+class TestCheckWorkspaceLocation:
+    """Tests for the check_workspace_location() function."""
+
+    @pytest.mark.parametrize(("example_dir"), [
+        ("path/to/workspace"),
+        (r"path\to\workspace"),
+        (Path("path/to/workspace")),
+        (Path(r"path\to\workspace")),
+    ])
+    def test_check_workspace_location_reports_success_for_matching_directories(
+            self,
+            example_dir: str | Path,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure matching string and Path values produce a success report."""
+        func_name = newt_print_function_name()
+
+        print("example_dir:", example_dir)
+
+        NewtCons.check_workspace_location(example_dir, example_dir)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+            f"example_dir: {example_dir}"
+            "\n\x1b[1m\x1b[32m\n"
+            f" \u2705  ===== START =====  \u2705 "
+            "\n\x1b[0m"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize(("workspace_dir", "expected_dir"), [
+        ("workspace", "expected"),
+        ("", "expected"),
+        ("workspace", ""),
+        (123, "expected"),
+        ("workspace", 123),
+    ])
+    def test_check_workspace_location_reports_mismatch_and_exits(
+            self,
+            workspace_dir: object,
+            expected_dir: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure different directories produce an error report and exit."""
+        func_name = newt_print_function_name()
+        change_variable = False
+
+        print("workspace_dir:", workspace_dir)
+        print("expected_dir: ", expected_dir)
+
+        exc_info = 0
+        with pytest.raises(SystemExit) as exc_info:
+            NewtCons.check_workspace_location(workspace_dir, expected_dir)  # pyright: ignore[reportArgumentType]
+            change_variable = True
+        assert exc_info.value.code == 1
+        print("exc_info:", exc_info.value.code)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
