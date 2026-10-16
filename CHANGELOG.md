@@ -6,6 +6,22 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.4.2] Console Flag Validation
+
+**Date:** 2026-10-16
+
+### Changed
+
+- Validate `stop` in `report_error()` and `add_symbols` in `report_success()` as booleans.
+Invalid flags raise `TypeError` before output.
+
+### Notes
+
+- Both reporting functions require an actual `bool`,
+rejecting truthy values such as `1` and non-empty strings.
+
+---
+
 ## [0.4.1] Internal Maintenance
 
 **Date:** 2026-10-15
