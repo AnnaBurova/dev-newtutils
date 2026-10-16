@@ -3,7 +3,7 @@ platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 148 items
+collected 157 items
 
 test_console.py 
 ======================================================================== START
@@ -2115,5 +2115,163 @@ Expected type: <class 'type'> or <class 'tuple'>
 
 ======================================================================== END
 .
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 148 passed =============================
+Function: test_check_workspace_location_reports_success_for_matching_directories
+------------------------------------------------------------------------
+example_dir: path/to/workspace
+[1m[32m
+ ✅  ===== START =====  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_success_for_matching_directories
+------------------------------------------------------------------------
+example_dir: path\to\workspace
+[1m[32m
+ ✅  ===== START =====  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_success_for_matching_directories
+------------------------------------------------------------------------
+example_dir: path\to\workspace
+[1m[32m
+ ✅  ===== START =====  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_success_for_matching_directories
+------------------------------------------------------------------------
+example_dir: path\to\workspace
+[1m[32m
+ ✅  ===== START =====  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_mismatch_and_exits
+------------------------------------------------------------------------
+workspace_dir: workspace
+expected_dir:  expected
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.check_workspace_location > workspace_dir != expected_dir
+::: ERROR :::
+Current directory does not match the expected directory.
+Workspace: workspace
+Expected:  expected
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_mismatch_and_exits
+------------------------------------------------------------------------
+workspace_dir: 
+expected_dir:  expected
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.check_workspace_location > workspace_dir > Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         
+Received type: <class 'str'>
+Expected type: <class 'str'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_mismatch_and_exits
+------------------------------------------------------------------------
+workspace_dir: workspace
+expected_dir:  
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.check_workspace_location > expected_dir > Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         
+Received type: <class 'str'>
+Expected type: <class 'str'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_mismatch_and_exits
+------------------------------------------------------------------------
+workspace_dir: 123
+expected_dir:  expected
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.check_workspace_location > workspace_dir > Newt.console.validate_object > type(obj) not in expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: <class 'str'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_workspace_location_reports_mismatch_and_exits
+------------------------------------------------------------------------
+workspace_dir: workspace
+expected_dir:  123
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.check_workspace_location > expected_dir > Newt.console.validate_object > type(obj) not in expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: <class 'str'>
+[0m
+
+======================================================================== END
+.
+
+============================= 157 passed =============================
