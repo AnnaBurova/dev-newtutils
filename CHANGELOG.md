@@ -6,6 +6,25 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.5.0] Console Object Validation
+
+**Date:** 2026-10-16
+
+### Added
+
+- Add `validate_object()` to `newtutils.console` and the top-level `newtutils` API
+to validate exact object types, optionally reject empty values, and report failures through `report_error()`.
+
+### Notes
+
+- Type matching is exact, so subclasses are rejected and `bool` does not match `int`.
+- Empty checks cover `None`, `False`, zero-valued `int` and `float` values,
+whitespace-only strings, and empty built-in collections.
+- Passing a non-`bool` value to `forbid_empty` raises `TypeError`,
+and validation failures raise `SystemExit(1)` by default or return `False` with `stop=False`.
+
+---
+
 ## [0.4.2] Console Flag Validation
 
 **Date:** 2026-10-16
