@@ -3,7 +3,7 @@ platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 77 items
+collected 148 items
 
 test_console.py 
 ======================================================================== START
@@ -1069,5 +1069,1051 @@ Function: test_report_success_rejects_non_bool_add_symbols
 (no stderr captured)
 ======================================================================== END
 .
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 77 passed ==============================
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  None
+intype    =  <class 'NoneType'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'NoneType'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  True
+intype    =  <class 'bool'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  False
+intype    =  <class 'bool'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         False
+Received type: <class 'bool'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  hello
+intype    =  <class 'str'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  it's nice
+intype    =  <class 'str'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  
+intype    =  <class 'str'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         
+Received type: <class 'str'>
+Expected type: <class 'str'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  42
+intype    =  <class 'int'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  3.14
+intype    =  <class 'float'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  0
+intype    =  <class 'int'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         0
+Received type: <class 'int'>
+Expected type: <class 'int'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  custom_repr
+intype    =  <class 'tests._helpers.CustomObject'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > empty_type is None
+::: ERROR :::
+Cannot be checked for emptiness:
+This type is not supported.
+Value:         custom_repr
+Received type: <class 'tests._helpers.CustomObject'>
+Expected type: <class 'tests._helpers.CustomObject'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  ()
+intype    =  <class 'tuple'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         ()
+Received type: <class 'tuple'>
+Expected type: <class 'tuple'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  (1,)
+intype    =  <class 'tuple'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  ('only',)
+intype    =  <class 'tuple'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  (1, 2, 3)
+intype    =  <class 'tuple'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  ('hello', 'hi', 42)
+intype    =  <class 'tuple'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  []
+intype    =  <class 'list'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  [1, 2, 3]
+intype    =  <class 'list'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  ['hello']
+intype    =  <class 'list'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  ['hello', 'hi', 42]
+intype    =  <class 'list'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  ['hello, hi', 'hi', "it's nice", 42]
+intype    =  <class 'list'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {}
+intype    =  <class 'dict'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         {}
+Received type: <class 'dict'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {'a': 1, 'b': 2}
+intype    =  <class 'dict'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {1: True, (2, 3): None}
+intype    =  <class 'dict'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {'hello': 42, 'hi': 3.14}
+intype    =  <class 'dict'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  set()
+intype    =  <class 'set'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         set()
+Received type: <class 'set'>
+Expected type: <class 'set'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  frozenset()
+intype    =  <class 'frozenset'>
+is_valid  =  False
+result    =  False
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         frozenset()
+Received type: <class 'frozenset'>
+Expected type: <class 'frozenset'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {1, 2, 3}
+intype    =  <class 'set'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  frozenset({'a', 'b'})
+intype    =  <class 'frozenset'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {10, 'a'}
+intype    =  <class 'set'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_validates_supported_values_when_empty_forbidden
+------------------------------------------------------------------------
+input     =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
+intype    =  <class 'dict'>
+is_valid  =  True
+result    =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  None
+intype  =  <class 'NoneType'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  True
+intype  =  <class 'bool'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  False
+intype  =  <class 'bool'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  hello
+intype  =  <class 'str'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  it's nice
+intype  =  <class 'str'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  
+intype  =  <class 'str'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  42
+intype  =  <class 'int'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  3.14
+intype  =  <class 'float'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  0
+intype  =  <class 'int'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  custom_repr
+intype  =  <class 'tests._helpers.CustomObject'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  ()
+intype  =  <class 'tuple'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  (1,)
+intype  =  <class 'tuple'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  ('only',)
+intype  =  <class 'tuple'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  (1, 2, 3)
+intype  =  <class 'tuple'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  ('hello', 'hi', 42)
+intype  =  <class 'tuple'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  []
+intype  =  <class 'list'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  [1, 2, 3]
+intype  =  <class 'list'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  ['hello']
+intype  =  <class 'list'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  ['hello', 'hi', 42]
+intype  =  <class 'list'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  ['hello, hi', 'hi', "it's nice", 42]
+intype  =  <class 'list'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {}
+intype  =  <class 'dict'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {'a': 1, 'b': 2}
+intype  =  <class 'dict'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {1: True, (2, 3): None}
+intype  =  <class 'dict'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {'hello': 42, 'hi': 3.14}
+intype  =  <class 'dict'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  set()
+intype  =  <class 'set'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  frozenset()
+intype  =  <class 'frozenset'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {1, 2, 3}
+intype  =  <class 'set'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  frozenset({'a', 'b'})
+intype  =  <class 'frozenset'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {10, 'a'}
+intype  =  <class 'set'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+------------------------------------------------------------------------
+input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
+intype  =  <class 'dict'>
+result  =  True
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_non_bool_forbid_empty
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_non_bool_forbid_empty
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_non_bool_forbid_empty
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_accepts_exact_type_from_allowed_tuple
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_accepts_exact_type_from_allowed_tuple
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > type(obj) not in expected_tuple
+::: ERROR :::
+Value:         True
+Received type: <class 'bool'>
+Expected type: <class 'int'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > isinstance(expected_tuple, tuple)
+::: ERROR :::
+All Expected tuple items must be types
+Value:         (<class 'str'>, 42)
+Received type: <class 'tuple'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > type(expected_type)
+::: ERROR :::
+Value:         []
+Received type: <class 'list'>
+Expected type: <class 'type'> or <class 'tuple'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+------------------------------------------------------------------------
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > type(obj) not in expected_tuple
+::: ERROR :::
+Value:         True
+Received type: <class 'bool'>
+Expected type: <class 'int'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+------------------------------------------------------------------------
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > isinstance(expected_tuple, tuple)
+::: ERROR :::
+All Expected tuple items must be types
+Value:         (<class 'str'>, 42)
+Received type: <class 'tuple'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+------------------------------------------------------------------------
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.console.validate_object > type(expected_type)
+::: ERROR :::
+Value:         []
+Received type: <class 'list'>
+Expected type: <class 'type'> or <class 'tuple'>
+[0m
+
+======================================================================== END
+.
+
+============================= 148 passed =============================
