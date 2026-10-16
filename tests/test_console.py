@@ -78,7 +78,7 @@ class TestConvertToStr:
 
         with pytest.raises(
                 TypeError,
-                match=r"`recursive` must be of type `bool`, got `\w+`",
+                match=r"`recursive` must be <class 'bool'>, got <class '\w+'>",
                 ):
             NewtCons.convert_to_str("hello", recursive=invalid_recursive)  # pyright: ignore[reportArgumentType]
 
@@ -128,6 +128,38 @@ class TestConvertToStr:
 
 class TestReportError:
     """Tests for the report_error() function."""
+
+    @pytest.mark.parametrize("invalid_stop", ["yes", 1, None])
+    def test_report_error_rejects_non_bool_stop(
+            self,
+            invalid_stop: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure report_error() requires a real bool stop flag."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(
+                TypeError,
+                match=r"`stop` must be <class 'bool'>, got <class '\w+'>",
+                ):
+            NewtCons.report_error("Error", stop=invalid_stop)  # pyright: ignore[reportArgumentType]
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
 
     @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), TEST_DATA)
     def test_report_error_no_stop(
@@ -209,6 +241,41 @@ class TestReportError:
 
 class TestReportSuccess:
     """Tests for the report_success() function."""
+
+    @pytest.mark.parametrize("invalid_add_symbols", ["yes", 1, None])
+    def test_report_success_rejects_non_bool_add_symbols(
+            self,
+            invalid_add_symbols: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure report_success() requires a real bool symbol flag."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(
+                TypeError,
+                match=r"`add_symbols` must be <class 'bool'>, got <class '\w+'>",
+                ):
+            NewtCons.report_success(
+                "Done",
+                add_symbols=invalid_add_symbols,  # pyright: ignore[reportArgumentType]
+            )
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
 
     def test_report_success_formats_message(
             self,
