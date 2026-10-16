@@ -12,11 +12,13 @@ from .console import (
     report_error,
     report_success,
     validate_object,
+    check_workspace_location,
 )
 
 # ===== Metadata ====================================================== =======
 
 __all__ = [
+    "check_workspace_location",  # ----- console
     "convert_to_str",  # ----- console
     "report_error",  # ----- console
     "report_success",  # ----- console

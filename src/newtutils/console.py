@@ -37,11 +37,16 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> bool
+    def check_workspace_location(
+        workspace_dir: str | Path,
+        expected_dir: str | Path,
+        ) -> None
 """
 
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 
 from colorama import Fore, Style
 
@@ -479,3 +484,73 @@ def validate_object(
             return False
 
     return True
+
+
+def check_workspace_location(
+        workspace_dir: str | Path,
+        expected_dir: str | Path,
+        ) -> None:
+    """## Check that the workspace directory matches the expected location.
+
+    Converts `Path` arguments to strings and compares both values exactly.
+    The function does not resolve paths or normalize their spelling.
+    Matching values produce a success report; invalid values
+    or a mismatch produce an error report.
+
+    Args:
+        workspace_dir (str | Path):
+            The actual workspace directory.
+        expected_dir (str | Path):
+            The expected workspace directory.
+
+    Returns:
+        out (None):
+            The function does not return a value.
+
+    Raises:
+        SystemExit:
+            If either directory value is invalid or the directories do not match.<br>
+            Terminates with code 1.
+
+    Examples:
+        ```python
+        SCRIPT_DIR = Path(__file__).resolve().parent
+        WORKSPACE_DIR = (SCRIPT_DIR / ".." / "..").resolve()
+        EXPECTED_DIR = Path("D:/") / "VS_Code"
+        NewtCons.check_workspace_location(WORKSPACE_DIR, EXPECTED_DIR)
+        NewtCons.report_success("=====  END  =====")
+        ```
+
+    """
+    location = "Newt.console.check_workspace_location"
+
+    if isinstance(workspace_dir, Path):
+        workspace_dir = convert_to_str(workspace_dir)
+
+    if isinstance(expected_dir, Path):
+        expected_dir = convert_to_str(expected_dir)
+
+    validate_object(
+        workspace_dir,
+        str,
+        forbid_empty=True,
+        location=_add_route_to_location(location, "workspace_dir"),
+    )
+
+    validate_object(
+        expected_dir,
+        str,
+        forbid_empty=True,
+        location=_add_route_to_location(location, "expected_dir"),
+    )
+
+    if workspace_dir == expected_dir:
+        report_success("===== START =====")
+
+    else:
+        report_error(
+            "Current directory does not match the expected directory.",
+            f"Workspace: {workspace_dir}",
+            f"Expected:  {expected_dir}",
+            location=_add_route_to_location(location, "workspace_dir != expected_dir"),
+        )
