@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 70 items
+collecting ... collected 76 items
 
 test_console.py::TestConvertToStr::test_convert_to_str[None-None-False] 
 ======================================================================== START
@@ -522,6 +522,39 @@ Function: test_convert_to_str_recursive_flag
 (no stderr captured)
 ======================================================================== END
 PASSED
+test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[yes] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_rejects_non_bool_stop
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_rejects_non_bool_stop
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_rejects_non_bool_stop
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
 test_console.py::TestReportError::test_report_error_no_stop[None-None-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
@@ -1021,6 +1054,39 @@ Test error
 
 ======================================================================== END
 PASSED
+test_console.py::TestReportSuccess::test_report_success_rejects_non_bool_add_symbols[yes] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_rejects_non_bool_add_symbols
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_rejects_non_bool_add_symbols[1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_rejects_non_bool_add_symbols
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_rejects_non_bool_add_symbols[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_rejects_non_bool_add_symbols
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
 test_console.py::TestReportSuccess::test_report_success_formats_message 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
@@ -1066,4 +1132,4 @@ Done.
 ======================================================================== END
 PASSED
 
-============================= 70 passed ==============================
+============================= 76 passed ==============================
