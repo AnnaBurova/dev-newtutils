@@ -422,12 +422,12 @@ class TestValidateObject:
         assert result is is_valid
 
         if isinstance(given_value, (set, frozenset)):
-            print("input  = ", NewtCons.convert_to_str(given_value))
+            print("input     = ", NewtCons.convert_to_str(given_value))
         else:
-            print("input  = ", given_value)
-        print("intype     = ", type(given_value))
-        print("is_valid   = ", is_valid)
-        print("result     = ", result)
+            print("input     = ", given_value)
+        print("intype    = ", type(given_value))
+        print("is_valid  = ", is_valid)
+        print("result    = ", result)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -471,11 +471,11 @@ class TestValidateObject:
         assert result is True
 
         if isinstance(given_value, (set, frozenset)):
-            print("input  = ", NewtCons.convert_to_str(given_value))
+            print("input   = ", NewtCons.convert_to_str(given_value))
         else:
-            print("input  = ", given_value)
-        print("intype     = ", type(given_value))
-        print("result     = ", result)
+            print("input   = ", given_value)
+        print("intype  = ", type(given_value))
+        print("result  = ", result)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
