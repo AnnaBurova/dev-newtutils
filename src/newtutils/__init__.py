@@ -11,6 +11,7 @@ from .console import (
     convert_to_str,
     report_error,
     report_success,
+    validate_object,
 )
 
 # ===== Metadata ====================================================== =======
@@ -19,6 +20,7 @@ __all__ = [
     "convert_to_str",  # ----- console
     "report_error",  # ----- console
     "report_success",  # ----- console
+    "validate_object",  # ----- console
 ]
 
 # ===== Project ======================================================= =======

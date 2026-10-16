@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Anna Burova
-"""Utilities for console output, formatting, and terminal interaction.
+"""Utilities for deterministic value formatting and console messages.
 
 Author: NewtCode Anna Burova
 Created: 2026-10
@@ -25,6 +25,18 @@ Functions:
         *args: object,
         add_symbols: bool = True,
         ) -> None
+    def _add_route_to_location(
+        location: str,
+        route: str,
+        ) -> str
+    def validate_object(
+        obj: object,
+        expected_type: type | tuple[type, ...],
+        *,
+        forbid_empty: bool = True,
+        location: str = "",
+        stop: bool = True,
+        ) -> bool
 """
 
 from __future__ import annotations
@@ -271,3 +283,199 @@ def report_success(
         f"{Style.RESET_ALL}"
     )
     print(output)
+
+
+def _add_route_to_location(
+        location: str,
+        route: str,
+        ) -> str:
+    """## Append a route to a location string.
+
+    Adds `route` directly when `location` is empty. Otherwise, separates
+    them with ` > `.
+
+    Args:
+        location (str):
+            The existing location context.
+
+        route (str):
+            The route or function name to append.
+
+    Returns:
+        out (str):
+            The combined location string.
+
+    """
+    if location:
+        location = location + " > "
+    location += route
+
+    return location
+
+
+def validate_object(
+        obj: object,
+        expected_type: type | tuple[type, ...],
+        *,
+        forbid_empty: bool = True,
+        location: str = "",
+        stop: bool = True,
+        ) -> bool:
+    """## Validate an object's exact type and optionally reject empty values.
+
+    Type matching is exact: subclasses are rejected and `bool` does not match `int`.
+    Empty checks cover `None`, `False`, zero-valued `int`/`float`s,
+    whitespace-only strings, and empty built-in collections.
+    Other types cannot be checked for emptiness.
+    Failures are reported with `report_error()`. `stop=True` raises `SystemExit(1)`.
+
+    Args:
+        obj (object):
+            The object to validate.
+
+        expected_type (type | tuple[type, ...]):
+            An allowed type or tuple of types.<br>
+            Every tuple item must be a type object.
+
+        forbid_empty (bool):
+            Whether to reject empty values.<br>
+            Defaults to True.
+
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+
+        stop (bool):
+            If True, exit after reporting a validation failure.<br>
+            Defaults to True.
+
+    Returns:
+        out (bool):
+            True if the object passes the enabled checks,<br>
+            otherwise False.
+
+    Raises:
+        SystemExit:
+            If validation fails and `stop=True`.<br>
+            Terminates with code 1.
+
+    Examples:
+        ```python
+        result = NewtCons.validate_object(
+            "hello",
+            (str, int),
+            forbid_empty=True,
+            location=f"{__file__} > {__name__}",
+            stop=False,
+        )
+        # Output: True
+        ```
+
+    """
+    if not isinstance(forbid_empty, bool):
+        message = (
+            f"`forbid_empty` must be {bool}, "
+            f"got {type(forbid_empty)}"
+        )
+        raise TypeError(message)
+
+    location = _add_route_to_location(location, "Newt.console.validate_object")
+
+    # Check expected_type type
+    if type(expected_type) not in [
+            type,
+            tuple,
+            ]:
+        report_error(
+            f"Value:         {expected_type}",
+            f"Received type: {type(expected_type)}",
+            f"Expected type: {type} or {tuple}",
+            location=_add_route_to_location(location, "type(expected_type)"),
+            stop=stop,
+        )
+        return False
+
+    # Save object as string for later reference
+    obj_content_str = convert_to_str(obj)
+
+    # Make expected_type to tuple
+    expected_tuple = (
+        expected_type
+        if isinstance(expected_type, tuple)
+        else (expected_type,)
+    )
+
+    if isinstance(expected_tuple, tuple) and any(
+            not isinstance(expected_item, type)
+            for expected_item in expected_tuple
+            ):
+        report_error(
+            "All Expected tuple items must be types",
+            f"Value:         {expected_type}",
+            f"Received type: {type(expected_type)}",
+            location=_add_route_to_location(location, "isinstance(expected_tuple, tuple)"),
+            stop=stop,
+        )
+        return False
+
+    # Reject values whose exact type is not in the allowed type or types.
+    if type(obj) not in expected_tuple:
+        report_error(
+            f"Value:         {obj_content_str}",
+            f"Received type: {type(obj)}",
+            f"Expected type: {expected_type}",
+            location=_add_route_to_location(location, "type(obj) not in expected_tuple"),
+            stop=stop,
+        )
+        return False
+
+    # Apply emptiness rules only when requested.
+    if forbid_empty:
+        is_empty = False
+
+        if obj is None and type(None) in expected_tuple:
+            is_empty = True
+
+        elif type(obj) is bool and bool in expected_tuple:
+            is_empty = obj is False
+
+        else:
+            type_lookup = {
+                str: lambda item: not item.strip(),
+                int: lambda item: item == 0,
+                float: lambda item: item == 0.0,
+                tuple: lambda item: not item,
+                list: lambda item: not item,
+                dict: lambda item: not item,
+                set: lambda item: not item,
+                frozenset: lambda item: not item,
+            }
+            empty_type = type_lookup.get(type(obj))
+
+            if empty_type is None:
+                report_error(
+                    "Cannot be checked for emptiness:",
+                    "This type is not supported.",
+                    f"Value:         {obj_content_str}",
+                    f"Received type: {type(obj)}",
+                    f"Expected type: {expected_type}",
+                    location=_add_route_to_location(location, "empty_type is None"),
+                    stop=stop,
+                )
+                return False
+
+            is_empty = empty_type(obj)
+
+        if is_empty:
+            report_error(
+                "Value must not be empty",
+                f"Value:         {obj_content_str}",
+                f"Received type: {type(obj)}",
+                f"Expected type: {expected_type}",
+                location=_add_route_to_location(location, "is_empty"),
+                stop=stop,
+            )
+
+            return False
+
+    return True
