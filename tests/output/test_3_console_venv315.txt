@@ -3,13 +3,13 @@ platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 76 items
+collected 77 items
 
 test_console.py 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  None
 intype   =  <class 'NoneType'>
@@ -23,7 +23,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  True
 intype   =  <class 'bool'>
@@ -37,7 +37,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  False
 intype   =  <class 'bool'>
@@ -51,7 +51,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  hello
 intype   =  <class 'str'>
@@ -65,7 +65,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  it's nice
 intype   =  <class 'str'>
@@ -79,7 +79,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  
 intype   =  <class 'str'>
@@ -93,7 +93,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  42
 intype   =  <class 'int'>
@@ -107,7 +107,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  3.14
 intype   =  <class 'float'>
@@ -121,7 +121,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  0
 intype   =  <class 'int'>
@@ -135,7 +135,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  custom_repr
 intype   =  <class 'tests._helpers.CustomObject'>
@@ -149,7 +149,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ()
 intype   =  <class 'tuple'>
@@ -163,7 +163,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  (1,)
 intype   =  <class 'tuple'>
@@ -177,7 +177,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ('only',)
 intype   =  <class 'tuple'>
@@ -191,7 +191,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  (1, 2, 3)
 intype   =  <class 'tuple'>
@@ -205,7 +205,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ('hello', 'hi', 42)
 intype   =  <class 'tuple'>
@@ -219,7 +219,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  []
 intype   =  <class 'list'>
@@ -233,7 +233,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  [1, 2, 3]
 intype   =  <class 'list'>
@@ -247,7 +247,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello']
 intype   =  <class 'list'>
@@ -261,7 +261,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello', 'hi', 42]
 intype   =  <class 'list'>
@@ -275,7 +275,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello, hi', 'hi', "it's nice", 42]
 intype   =  <class 'list'>
@@ -289,7 +289,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {}
 intype   =  <class 'dict'>
@@ -303,7 +303,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'a': 1, 'b': 2}
 intype   =  <class 'dict'>
@@ -317,7 +317,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {1: True, (2, 3): None}
 intype   =  <class 'dict'>
@@ -331,7 +331,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'hello': 42, 'hi': 3.14}
 intype   =  <class 'dict'>
@@ -345,7 +345,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  set()
 intype   =  <class 'set'>
@@ -359,7 +359,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  frozenset()
 intype   =  <class 'frozenset'>
@@ -373,7 +373,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {1, 2, 3}
 intype   =  <class 'set'>
@@ -387,7 +387,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  frozenset({'a', 'b'})
 intype   =  <class 'frozenset'>
@@ -401,7 +401,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {10, 'a'}
 intype   =  <class 'set'>
@@ -415,7 +415,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype   =  <class 'dict'>
@@ -429,7 +429,7 @@ outtype  =  <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -439,7 +439,7 @@ Function: test_convert_to_str_invalid_recursive_type
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -449,7 +449,7 @@ Function: test_convert_to_str_invalid_recursive_type
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -459,8 +459,9 @@ Function: test_convert_to_str_invalid_recursive_type
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: 'hello'
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -469,8 +470,9 @@ Function: test_convert_to_str_invalid_recursive_type
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: hello
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -479,8 +481,9 @@ Function: test_convert_to_str_invalid_recursive_type
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_recursive_flag
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: "it's nice"
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -489,8 +492,9 @@ Function: test_convert_to_str_recursive_flag
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_rejects_non_bool_stop
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: it's nice
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -499,27 +503,7 @@ Function: test_report_error_rejects_non_bool_stop
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_rejects_non_bool_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_rejects_non_bool_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -534,7 +518,7 @@ None
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -549,7 +533,7 @@ True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -564,7 +548,7 @@ False
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -579,7 +563,7 @@ hello
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -594,7 +578,7 @@ it's nice
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -609,7 +593,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -624,7 +608,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -639,7 +623,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -654,7 +638,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -669,7 +653,7 @@ custom_repr
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -684,7 +668,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -699,7 +683,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -714,7 +698,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -729,7 +713,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -744,7 +728,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -759,7 +743,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -774,7 +758,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -789,7 +773,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -804,7 +788,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -819,7 +803,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -834,7 +818,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -849,7 +833,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -864,7 +848,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -879,7 +863,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -894,7 +878,7 @@ set()
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -909,7 +893,7 @@ frozenset()
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -924,7 +908,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -939,7 +923,7 @@ frozenset({'a', 'b'})
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -954,7 +938,7 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
+Function: test_report_error_formats_value_without_stopping
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -969,7 +953,37 @@ Location: tests.test_console
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_stop_exits
+Function: test_report_error_rejects_non_bool_stop
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_rejects_non_bool_stop
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_rejects_non_bool_stop
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_exits_with_code_one_by_default
 ------------------------------------------------------------------------
 exc_info: 1
 
@@ -987,8 +1001,11 @@ Test error
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_success_rejects_non_bool_add_symbols
+Function: test_report_success_uses_default_message
 ------------------------------------------------------------------------
+[1m[32m
+ ✅  Successfully!  ✅ 
+[0m
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -997,27 +1014,7 @@ Function: test_report_success_rejects_non_bool_add_symbols
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_success_rejects_non_bool_add_symbols
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_success_rejects_non_bool_add_symbols
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_success_formats_message
+Function: test_report_success_prints_multiple_messages_with_symbols
 ------------------------------------------------------------------------
 [1m[32m
  ✅  File saved.  ✅ 
@@ -1031,20 +1028,7 @@ Function: test_report_success_formats_message
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_success_empty_message_adds_symbol
-------------------------------------------------------------------------
-[1m[32m
- ✅  Successfully!  ✅ 
-[0m
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_success_without_symbols
+Function: test_report_success_prints_message_without_symbols
 ------------------------------------------------------------------------
 [1m[32m
 ::: SUCCESS :::
@@ -1055,5 +1039,35 @@ Done.
 (no stderr captured)
 ======================================================================== END
 .
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 76 passed ==============================
+Function: test_report_success_rejects_non_bool_add_symbols
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_rejects_non_bool_add_symbols
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_rejects_non_bool_add_symbols
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+
+============================= 77 passed ==============================

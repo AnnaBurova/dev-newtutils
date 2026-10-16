@@ -4,13 +4,13 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 76 items
+collecting ... collected 77 items
 
-test_console.py::TestConvertToStr::test_convert_to_str[None-None-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[None-None-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  None
 intype   =  <class 'NoneType'>
@@ -21,11 +21,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[True-True-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[True-True-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  True
 intype   =  <class 'bool'>
@@ -36,11 +36,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[False-False-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[False-False-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  False
 intype   =  <class 'bool'>
@@ -51,11 +51,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[hello-hello-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[hello-hello-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  hello
 intype   =  <class 'str'>
@@ -66,11 +66,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[it's nice-it's nice-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[it's nice-it's nice-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  it's nice
 intype   =  <class 'str'>
@@ -81,11 +81,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[--False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[--False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  
 intype   =  <class 'str'>
@@ -96,11 +96,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[42-42-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[42-42-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  42
 intype   =  <class 'int'>
@@ -111,11 +111,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[3.14-3.14-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[3.14-3.14-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  3.14
 intype   =  <class 'float'>
@@ -126,11 +126,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[0-0-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[0-0-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  0
 intype   =  <class 'int'>
@@ -141,11 +141,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value9-custom_repr-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value9-custom_repr-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  custom_repr
 intype   =  <class 'tests._helpers.CustomObject'>
@@ -156,11 +156,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value10-()-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value10-()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ()
 intype   =  <class 'tuple'>
@@ -171,11 +171,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value11-(1,)-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value11-(1,)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  (1,)
 intype   =  <class 'tuple'>
@@ -186,11 +186,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value12-('only',)-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value12-('only',)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ('only',)
 intype   =  <class 'tuple'>
@@ -201,11 +201,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value13-(1, 2, 3)-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value13-(1, 2, 3)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  (1, 2, 3)
 intype   =  <class 'tuple'>
@@ -216,11 +216,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value14-('hello', 'hi', 42)-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value14-('hello', 'hi', 42)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ('hello', 'hi', 42)
 intype   =  <class 'tuple'>
@@ -231,11 +231,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value15-[]-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value15-[]-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  []
 intype   =  <class 'list'>
@@ -246,11 +246,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value16-[1, 2, 3]-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value16-[1, 2, 3]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  [1, 2, 3]
 intype   =  <class 'list'>
@@ -261,11 +261,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value17-['hello']-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value17-['hello']-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello']
 intype   =  <class 'list'>
@@ -276,11 +276,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value18-['hello', 'hi', 42]-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value18-['hello', 'hi', 42]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello', 'hi', 42]
 intype   =  <class 'list'>
@@ -291,11 +291,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello, hi', 'hi', "it's nice", 42]
 intype   =  <class 'list'>
@@ -306,11 +306,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value20-{}-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value20-{}-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {}
 intype   =  <class 'dict'>
@@ -321,11 +321,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value21-{'a': 1, 'b': 2}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value21-{'a': 1, 'b': 2}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'a': 1, 'b': 2}
 intype   =  <class 'dict'>
@@ -336,11 +336,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value22-{1: True, (2, 3): None}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value22-{1: True, (2, 3): None}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {1: True, (2, 3): None}
 intype   =  <class 'dict'>
@@ -351,11 +351,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value23-{'hello': 42, 'hi': 3.14}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value23-{'hello': 42, 'hi': 3.14}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'hello': 42, 'hi': 3.14}
 intype   =  <class 'dict'>
@@ -366,11 +366,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value24-set()-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value24-set()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  set()
 intype   =  <class 'set'>
@@ -381,11 +381,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value25-frozenset()-False] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value25-frozenset()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  frozenset()
 intype   =  <class 'frozenset'>
@@ -396,11 +396,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value26-{1, 2, 3}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value26-{1, 2, 3}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {1, 2, 3}
 intype   =  <class 'set'>
@@ -411,11 +411,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value27-frozenset({'a', 'b'})-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value27-frozenset({'a', 'b'})-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  frozenset({'a', 'b'})
 intype   =  <class 'frozenset'>
@@ -426,11 +426,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value28-{10, 'a'}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value28-{10, 'a'}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {10, 'a'}
 intype   =  <class 'set'>
@@ -441,11 +441,11 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
+test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str
+Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype   =  <class 'dict'>
@@ -456,70 +456,565 @@ outtype  =  <class 'str'>
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[True] 
+test_console.py::TestConvertToStr::test_convert_to_str_rejects_non_bool_recursive[yes] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[1] 
+test_console.py::TestConvertToStr::test_convert_to_str_rejects_non_bool_recursive[1] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[None] 
+test_console.py::TestConvertToStr::test_convert_to_str_rejects_non_bool_recursive[None] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[invalid_recursive3] 
+test_console.py::TestConvertToStr::test_convert_to_str_applies_repr_to_strings_when_recursive[hello-'hello'-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: 'hello'
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str_invalid_recursive_type[invalid_recursive4] 
+test_console.py::TestConvertToStr::test_convert_to_str_applies_repr_to_strings_when_recursive[hello-hello-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_invalid_recursive_type
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: hello
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestConvertToStr::test_convert_to_str_recursive_flag 
+test_console.py::TestConvertToStr::test_convert_to_str_applies_repr_to_strings_when_recursive[it's nice-"it's nice"-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_convert_to_str_recursive_flag
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
+result: "it's nice"
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestConvertToStr::test_convert_to_str_applies_repr_to_strings_when_recursive[it's nice-it's nice-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_convert_to_str_applies_repr_to_strings_when_recursive
+------------------------------------------------------------------------
+result: it's nice
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[None-None-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+None
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[True-True-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+True
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[False-False-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+False
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[hello-hello-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+hello
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[it's nice-it's nice-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+it's nice
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[--False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[42-42-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+42
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[3.14-3.14-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+3.14
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[0-0-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+0
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value9-custom_repr-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+custom_repr
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value10-()-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+()
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value11-(1,)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+(1,)
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value12-('only',)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+('only',)
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value13-(1, 2, 3)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+(1, 2, 3)
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value14-('hello', 'hi', 42)-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+('hello', 'hi', 42)
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value15-[]-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+[]
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value16-[1, 2, 3]-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+[1, 2, 3]
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value17-['hello']-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+['hello']
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value18-['hello', 'hi', 42]-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+['hello', 'hi', 42]
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+['hello, hi', 'hi', "it's nice", 42]
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value20-{}-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{}
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value21-{'a': 1, 'b': 2}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{'a': 1, 'b': 2}
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value22-{1: True, (2, 3): None}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{1: True, (2, 3): None}
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value23-{'hello': 42, 'hi': 3.14}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{'hello': 42, 'hi': 3.14}
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value24-set()-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+set()
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value25-frozenset()-False] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+frozenset()
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value26-{1, 2, 3}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{1, 2, 3}
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value27-frozenset({'a', 'b'})-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+frozenset({'a', 'b'})
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value28-{10, 'a'}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{10, 'a'}
+[0m
+
+======================================================================== END
+PASSED
+test_console.py::TestReportError::test_report_error_formats_value_without_stopping[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_error_formats_value_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_console
+::: ERROR :::
+{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
+[0m
+
 ======================================================================== END
 PASSED
 test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[yes] 
@@ -555,491 +1050,11 @@ Function: test_report_error_rejects_non_bool_stop
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestReportError::test_report_error_no_stop[None-None-False] 
+test_console.py::TestReportError::test_report_error_exits_with_code_one_by_default 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-None
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[True-True-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-True
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[False-False-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-False
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[hello-hello-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-hello
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[it's nice-it's nice-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-it's nice
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[--False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[42-42-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-42
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[3.14-3.14-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-3.14
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[0-0-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-0
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value9-custom_repr-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-custom_repr
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value10-()-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-()
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value11-(1,)-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-(1,)
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value12-('only',)-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-('only',)
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value13-(1, 2, 3)-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-(1, 2, 3)
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value14-('hello', 'hi', 42)-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-('hello', 'hi', 42)
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value15-[]-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-[]
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value16-[1, 2, 3]-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-[1, 2, 3]
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value17-['hello']-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-['hello']
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value18-['hello', 'hi', 42]-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-['hello', 'hi', 42]
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-['hello, hi', 'hi', "it's nice", 42]
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value20-{}-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value21-{'a': 1, 'b': 2}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{'a': 1, 'b': 2}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value22-{1: True, (2, 3): None}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{1: True, (2, 3): None}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value23-{'hello': 42, 'hi': 3.14}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{'hello': 42, 'hi': 3.14}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value24-set()-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-set()
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value25-frozenset()-False] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-frozenset()
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value26-{1, 2, 3}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{1, 2, 3}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value27-frozenset({'a', 'b'})-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-frozenset({'a', 'b'})
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value28-{10, 'a'}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{10, 'a'}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_no_stop[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_no_stop
-------------------------------------------------------------------------
-
------------------------------------------------------ captured.err -----
-[1m[31m
-Location: tests.test_console
-::: ERROR :::
-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
-[0m
-
-======================================================================== END
-PASSED
-test_console.py::TestReportError::test_report_error_stop_exits 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_error_stop_exits
+Function: test_report_error_exits_with_code_one_by_default
 ------------------------------------------------------------------------
 exc_info: 1
 
@@ -1052,6 +1067,50 @@ Test error
 Test error
 [0m
 
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_uses_default_message 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_uses_default_message
+------------------------------------------------------------------------
+[1m[32m
+ ✅  Successfully!  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_prints_multiple_messages_with_symbols 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_prints_multiple_messages_with_symbols
+------------------------------------------------------------------------
+[1m[32m
+ ✅  File saved.  ✅ 
+ ✅  Upload completed.  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestReportSuccess::test_report_success_prints_message_without_symbols 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_report_success_prints_message_without_symbols
+------------------------------------------------------------------------
+[1m[32m
+::: SUCCESS :::
+Done.
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
 ======================================================================== END
 PASSED
 test_console.py::TestReportSuccess::test_report_success_rejects_non_bool_add_symbols[yes] 
@@ -1087,49 +1146,5 @@ Function: test_report_success_rejects_non_bool_add_symbols
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestReportSuccess::test_report_success_formats_message 
-======================================================================== START
------------------------------------------------------ captured.out -----
 
-Function: test_report_success_formats_message
-------------------------------------------------------------------------
-[1m[32m
- ✅  File saved.  ✅ 
- ✅  Upload completed.  ✅ 
-[0m
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-PASSED
-test_console.py::TestReportSuccess::test_report_success_empty_message_adds_symbol 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_success_empty_message_adds_symbol
-------------------------------------------------------------------------
-[1m[32m
- ✅  Successfully!  ✅ 
-[0m
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-PASSED
-test_console.py::TestReportSuccess::test_report_success_without_symbols 
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_report_success_without_symbols
-------------------------------------------------------------------------
-[1m[32m
-::: SUCCESS :::
-Done.
-[0m
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-PASSED
-
-============================= 76 passed ==============================
+============================= 77 passed ==============================
