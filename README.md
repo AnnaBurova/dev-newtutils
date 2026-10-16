@@ -6,7 +6,7 @@
 [![Python](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/)
 [![Python](https://img.shields.io/badge/python-3.15-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.5.0-orange.svg)](https://github.com/AnnaBurova/dev-newtutils)
+[![Version](https://img.shields.io/badge/version-v0.6.0-orange.svg)](https://github.com/AnnaBurova/dev-newtutils)
 
 ## Development Notes
 

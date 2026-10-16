@@ -6,6 +6,25 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.6.0] Workspace Location Validation
+
+**Date:** 2026-10-17
+
+### Added
+
+- Add `check_workspace_location()` to `newtutils.console` and the package-level API
+to compare an actual workspace directory with an expected directory.
+
+### Notes
+
+- `workspace_dir` and `expected_dir` accept `str` or `Path` values,
+and matching locations print `"===== START ====="` through `report_success()`.
+- Directory values must be non-empty `str` instances after `Path` conversion;
+mismatches or invalid values produce `report_error()` output and raise `SystemExit(1)`.
+- Comparison is exact and does not resolve or normalize path spellings.
+
+---
+
 ## [0.5.0] Console Object Validation
 
 **Date:** 2026-10-16
