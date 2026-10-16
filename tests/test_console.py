@@ -99,6 +99,7 @@ class TestConvertToStr:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -139,6 +140,7 @@ class TestConvertToStr:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -177,6 +179,7 @@ class TestReportError:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -215,6 +218,7 @@ class TestReportError:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -254,6 +258,7 @@ class TestReportError:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -287,6 +292,7 @@ class TestReportSuccess:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -321,6 +327,7 @@ class TestReportSuccess:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -355,6 +362,7 @@ class TestReportSuccess:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -392,6 +400,7 @@ class TestReportSuccess:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -526,6 +535,7 @@ class TestValidateObject:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -563,6 +573,7 @@ class TestValidateObject:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -601,6 +612,7 @@ class TestValidateObject:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -646,6 +658,7 @@ class TestValidateObject:
         )
 
         assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
