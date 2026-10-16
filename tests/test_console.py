@@ -9,6 +9,7 @@ Functions:
 - convert_to_str
 - report_error
 - report_success
+- validate_object
 """
 
 from __future__ import annotations
@@ -83,7 +84,7 @@ class TestConvertToStr:
                 ):
             NewtCons.convert_to_str(
                 "hello",
-                recursive=invalid_example, # pyright: ignore[reportArgumentType]
+                recursive=invalid_example,  # pyright: ignore[reportArgumentType]
             )
             change_variable = True
 
@@ -199,7 +200,7 @@ class TestReportError:
                 ):
             NewtCons.report_error(
                 "Error",
-                stop=invalid_example, # pyright: ignore[reportArgumentType]
+                stop=invalid_example,  # pyright: ignore[reportArgumentType]
             )
             change_variable = True
 
@@ -376,7 +377,7 @@ class TestReportSuccess:
                 ):
             NewtCons.report_success(
                 "Done.",
-                add_symbols=invalid_example, # pyright: ignore[reportArgumentType]
+                add_symbols=invalid_example,  # pyright: ignore[reportArgumentType]
             )
             change_variable = True
 
@@ -395,4 +396,258 @@ class TestReportSuccess:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+        assert change_variable is False
+
+
+class TestValidateObject:
+    """Tests for the validate_object() function."""
+
+    @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), TEST_DATA)
+    def test_validate_object_validates_supported_values_when_empty_forbidden(
+            self,
+            given_value: object,
+            expected_str: str,
+            is_valid: bool,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure validate_object() validates exact types and rejects empty values by default."""
+        _ = (expected_str,)
+        func_name = newt_print_function_name()
+
+        result = NewtCons.validate_object(
+            given_value,
+            type(given_value),
+            stop=False,
+        )
+        assert result is is_valid
+
+        if isinstance(given_value, (set, frozenset)):
+            print("input  = ", NewtCons.convert_to_str(given_value))
+        else:
+            print("input  = ", given_value)
+        print("intype     = ", type(given_value))
+        print("is_valid   = ", is_valid)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert captured.out.count("::: ERROR :::") == 0
+
+        if is_valid:
+            assert len(captured.err) == 0
+            assert captured.err.count("::: ERROR :::") == 0
+        else:
+            assert len(captured.err) > 0
+            assert captured.err.count("::: ERROR :::") == 1
+
+
+    @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), TEST_DATA)
+    def test_validate_object_allows_empty_values_when_empty_forbidden_disabled(
+            self,
+            given_value: object,
+            expected_str: str,
+            is_valid: bool,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure validate_object() accepts exact types when forbid_empty=False."""
+        _ = (expected_str, is_valid)
+        func_name = newt_print_function_name()
+
+        result = NewtCons.validate_object(
+            given_value,
+            type(given_value),
+            forbid_empty=False,
+            stop=False,
+        )
+        assert result is True
+
+        if isinstance(given_value, (set, frozenset)):
+            print("input  = ", NewtCons.convert_to_str(given_value))
+        else:
+            print("input  = ", given_value)
+        print("intype     = ", type(given_value))
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert captured.out.count("::: ERROR :::") == 0
+
+        assert len(captured.err) == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize(("invalid_example"), ["yes", 1, None])
+    def test_validate_object_rejects_non_bool_forbid_empty(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure validate_object() requires a real bool forbid_empty flag."""
+        func_name = newt_print_function_name()
+        change_variable = False
+
+        with pytest.raises(
+                TypeError,
+                match=r"`forbid_empty` must be <class 'bool'>, got <class '\w+'>",
+                ):
+            NewtCons.validate_object(
+                "hello",
+                str,
+                forbid_empty=invalid_example,  # pyright: ignore[reportArgumentType]
+            )
+            change_variable = True
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+        assert change_variable is False
+
+
+    @pytest.mark.parametrize(("given_value", "expected_type"), [
+        ("hello", (str, int)),
+        (42, (str, int)),
+    ])
+    def test_validate_object_accepts_exact_type_from_allowed_tuple(
+            self,
+            given_value: object,
+            expected_type: tuple,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure validate_object() accepts an exact type from an allowed tuple."""
+        func_name = newt_print_function_name()
+
+        result = NewtCons.validate_object(
+            given_value,
+            expected_type,
+        )
+        assert result is True
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize(("given_value", "expected_type"), [
+        (True, int),
+        ("hello", (str, 42)),
+        ("hello", []),
+    ])
+    def test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping(
+            self,
+            given_value: object,
+            expected_type: tuple,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure validate_object() rejects mismatches and malformed type specs."""
+        func_name = newt_print_function_name()
+
+        result = NewtCons.validate_object(
+            given_value,
+            expected_type,
+            stop=False,
+        )
+        assert result is False
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    @pytest.mark.parametrize(("given_value", "expected_type"), [
+        (True, int),
+        ("hello", (str, 42)),
+        ("hello", []),
+    ])
+    def test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting(
+            self,
+            given_value: object,
+            expected_type: tuple,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure validate_object() rejects mismatches and malformed type specs."""
+        func_name = newt_print_function_name()
+        change_variable = False
+
+        exc_info = 0
+        with pytest.raises(SystemExit) as exc_info:
+            NewtCons.validate_object(
+                given_value,
+                expected_type,
+                stop=True,
+            )
+            change_variable = True
+        assert exc_info.value.code == 1
+        print("exc_info:", exc_info.value.code)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+            "exc_info: 1"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
         assert change_variable is False
