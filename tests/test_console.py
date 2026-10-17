@@ -9,6 +9,7 @@ Functions:
 - convert_to_str
 - report_error
 - report_success
+- add_route_to_location
 - validate_object
 - check_workspace_location
 """
@@ -409,6 +410,53 @@ class TestReportSuccess:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
         assert change_variable is False
+
+
+class TestAddRouteToLocation:
+    """Tests for the add_route_to_location() function."""
+
+    @pytest.mark.parametrize(
+            ("location", "route", "expected_str"),
+            [
+                ("Newt.console", "validate_object", "Newt.console > validate_object"),
+                ("validate_object", "", "validate_object"),
+                ("", "validate_object", "validate_object"),
+                ("", 42, "42"),
+                (42, "validate_object", "42 > validate_object"),
+            ],
+    )
+    def test_add_route_to_location_combines_or_converts_values(
+            self,
+            location: object,
+            route: object,
+            expected_str: str,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure routes are joined and non-string values are converted."""
+        func_name = newt_print_function_name()
+
+        result = NewtCons.add_route_to_location(location, route)  # pyright: ignore[reportArgumentType]
+        assert result == expected_str
+        print("result:", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+            f"result: {result}"
+            "\n"
+        )
+
+        assert len(captured.out) == len(min_captured_out)
+        assert captured.out == min_captured_out
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
 
 
 class TestValidateObject:
