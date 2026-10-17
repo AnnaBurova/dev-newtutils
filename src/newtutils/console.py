@@ -121,6 +121,10 @@ def convert_to_str(
         out (str):
             The formatted representation of `obj`.
 
+    Raises:
+        TypeError:
+            If `recursive` is not a `bool`.
+
     Examples:
         ```python
         convert_to_str("hello")
@@ -191,6 +195,8 @@ def report_error(
             The function does not return a value.
 
     Raises:
+        TypeError:
+            If `stop` is not a `bool`.
         SystemExit:
             If `stop=True` after the report is printed.<br>
             Terminates with code 1.
@@ -248,6 +254,10 @@ def report_success(
     Returns:
         out (None):
             The function does not return a value.
+
+    Raises:
+        TypeError:
+            If `add_symbols` is not a `bool`.
 
     Examples:
         ```python
@@ -367,6 +377,8 @@ def validate_object(
             otherwise False.
 
     Raises:
+        TypeError:
+            If `forbid_empty` is not a `bool`.
         SystemExit:
             If validation fails and `stop=True`.<br>
             Terminates with code 1.
