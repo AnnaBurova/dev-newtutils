@@ -1,0 +1,16 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0 -- D:\VS_Code\.venv313\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\VS_Code\dev-newtutils
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 6 items
+
+test_datasets.py::TestSortingSequence::test_sorting_sequence_groups_and_sorts_supported_types PASSED [ 16%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_reverses_within_groups PASSED [ 33%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_as_strings_and_removes_duplicates PASSED [ 50%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_reports_invalid_nested_values_without_stopping PASSED [ 66%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_exits_for_invalid_values_by_default PASSED [ 83%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_empty_sequence_when_requested PASSED [100%]
+
+============================== 6 passed ==============================

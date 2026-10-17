@@ -1,0 +1,105 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\VS_Code\dev-newtutils
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 6 items
+
+test_datasets.py 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_groups_and_sorts_supported_types
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_reverses_within_groups
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_sorts_as_strings_and_removes_duplicates
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_reports_invalid_nested_values_without_stopping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > _is_valid_seq_value > Newt.console.validate_object > type(obj) not in expected_tuple
+::: ERROR :::
+Value:         {'unsupported': True}
+Received type: <class 'dict'>
+Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_sequence > unsupported element
+::: ERROR :::
+data_sequence must contain only supported types
+data_sequence: [(1, {'unsupported': True})]
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_exits_for_invalid_values_by_default
+------------------------------------------------------------------------
+exc_info: 1
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > _is_valid_seq_value > Newt.console.validate_object > type(obj) not in expected_tuple
+::: ERROR :::
+Value:         {'unsupported': True}
+Received type: <class 'dict'>
+Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_sequence > unsupported element
+::: ERROR :::
+data_sequence must contain only supported types
+data_sequence: [{'unsupported': True}]
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_empty_sequence_when_requested
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > data_sequence > Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+
+============================== 6 passed ==============================
