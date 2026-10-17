@@ -321,18 +321,19 @@ def add_route_to_location(
             The combined location string.
 
     """
-    if location:
-        if not isinstance(location, str):
-            location = convert_to_str(location)
+    if location and not isinstance(location, str):
+        location = convert_to_str(location)
 
-        location = location + " > "
-
-    if not isinstance(route, str):
+    if route and not isinstance(route, str):
         route = convert_to_str(route)
 
-    location += convert_to_str(route)
+    if not location:
+        return route
 
-    return location
+    if not route:
+        return location
+
+    return location + " > " + route
 
 
 def validate_object(
