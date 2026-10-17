@@ -199,6 +199,7 @@ import newtutils as Newt
 
 # Or import specific modules
 import newtutils.console as NewtCons
+import newtutils.datasets as NewtData
 
 # Usage examples:
 Newt.report_error("Something went wrong", stop=False)
@@ -211,4 +212,9 @@ NewtCons.report_error(
     location=f"{__file__} > {__name__}",
     stop=False,
 )
+```
+
+```mermaid
+graph TD;
+    NewtCons-->NewtData;
 ```
