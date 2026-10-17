@@ -6,6 +6,35 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.7.0] Dataset Sequence Utilities
+
+**Date:** 2026-10-17
+
+### Added
+
+- Add `sorting_sequence()` to `newtutils.datasets` and the top-level `newtutils` API
+to sort supported list or tuple values, with optional duplicate removal and string-based sorting.
+- Add `add_route_to_location()` to `newtutils.console` and the top-level `newtutils` API
+to construct structured location paths.
+
+### Changed
+
+- Improve location route formatting to return a non-empty location or route unchanged
+and join both values with `" > "` only when both are present.
+- Serialize truthy non-string `location` and `route` values with `convert_to_str()`.
+
+### Notes
+
+- `sorting_sequence()` groups values in `None`, `bool`, `int`, `float`, `str`, and `tuple` order
+by default, while preserving natural sorting within supported numeric and string groups.
+- Supported sequence elements include `None`, `bool`, `int`, `float`, `str`, and nested `tuple` values;
+unsupported types report a validation error and return `[]` or raise `SystemExit(1)` according to `stop`.
+- Set `sort_all_as_str=True` to sort every element through `convert_to_str()` as a string,
+and set `remove_duplicates=True` to remove duplicate entries after grouping.
+- The `reverse=True` option reverses values within each type group without reordering the type groups.
+
+---
+
 ## [0.6.0] Workspace Location Validation
 
 **Date:** 2026-10-17
