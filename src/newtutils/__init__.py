@@ -16,6 +16,10 @@ from .console import (
     check_workspace_location,
 )
 
+from .datasets import (
+    sorting_sequence,
+)
+
 # ===== Metadata ====================================================== =======
 
 __all__ = [
@@ -24,6 +28,7 @@ __all__ = [
     "convert_to_str",  # ----- console
     "report_error",  # ----- console
     "report_success",  # ----- console
+    "sorting_sequence",  # ----- datasets
     "validate_object",  # ----- console
 ]
 
