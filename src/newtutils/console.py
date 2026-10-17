@@ -25,7 +25,7 @@ Functions:
         *args: object,
         add_symbols: bool = True,
         ) -> None
-    def _add_route_to_location(
+    def add_route_to_location(
         location: str,
         route: str,
         ) -> str
@@ -290,7 +290,7 @@ def report_success(
     print(output)
 
 
-def _add_route_to_location(
+def add_route_to_location(
         location: str,
         route: str,
         ) -> str:
@@ -312,8 +312,15 @@ def _add_route_to_location(
 
     """
     if location:
+        if not isinstance(location, str):
+            location = convert_to_str(location)
+
         location = location + " > "
-    location += route
+
+    if not isinstance(route, str):
+        route = convert_to_str(route)
+
+    location += convert_to_str(route)
 
     return location
 
@@ -384,7 +391,7 @@ def validate_object(
         )
         raise TypeError(message)
 
-    location = _add_route_to_location(location, "Newt.console.validate_object")
+    location = add_route_to_location(location, "Newt.console.validate_object")
 
     # Check expected_type type
     if type(expected_type) not in [
@@ -395,7 +402,7 @@ def validate_object(
             f"Value:         {expected_type}",
             f"Received type: {type(expected_type)}",
             f"Expected type: {type} or {tuple}",
-            location=_add_route_to_location(location, "type(expected_type)"),
+            location=add_route_to_location(location, "type(expected_type)"),
             stop=stop,
         )
         return False
@@ -418,7 +425,7 @@ def validate_object(
             "All Expected tuple items must be types",
             f"Value:         {expected_type}",
             f"Received type: {type(expected_type)}",
-            location=_add_route_to_location(location, "isinstance(expected_tuple, tuple)"),
+            location=add_route_to_location(location, "isinstance(expected_tuple, tuple)"),
             stop=stop,
         )
         return False
@@ -429,7 +436,7 @@ def validate_object(
             f"Value:         {obj_content_str}",
             f"Received type: {type(obj)}",
             f"Expected type: {expected_type}",
-            location=_add_route_to_location(location, "type(obj) not in expected_tuple"),
+            location=add_route_to_location(location, "type(obj) not in expected_tuple"),
             stop=stop,
         )
         return False
@@ -464,7 +471,7 @@ def validate_object(
                     f"Value:         {obj_content_str}",
                     f"Received type: {type(obj)}",
                     f"Expected type: {expected_type}",
-                    location=_add_route_to_location(location, "empty_type is None"),
+                    location=add_route_to_location(location, "empty_type is None"),
                     stop=stop,
                 )
                 return False
@@ -477,7 +484,7 @@ def validate_object(
                 f"Value:         {obj_content_str}",
                 f"Received type: {type(obj)}",
                 f"Expected type: {expected_type}",
-                location=_add_route_to_location(location, "is_empty"),
+                location=add_route_to_location(location, "is_empty"),
                 stop=stop,
             )
 
@@ -534,14 +541,14 @@ def check_workspace_location(
         workspace_dir,
         str,
         forbid_empty=True,
-        location=_add_route_to_location(location, "workspace_dir"),
+        location=add_route_to_location(location, "workspace_dir"),
     )
 
     validate_object(
         expected_dir,
         str,
         forbid_empty=True,
-        location=_add_route_to_location(location, "expected_dir"),
+        location=add_route_to_location(location, "expected_dir"),
     )
 
     if workspace_dir == expected_dir:
@@ -552,5 +559,5 @@ def check_workspace_location(
             "Current directory does not match the expected directory.",
             f"Workspace: {workspace_dir}",
             f"Expected:  {expected_dir}",
-            location=_add_route_to_location(location, "workspace_dir != expected_dir"),
+            location=add_route_to_location(location, "workspace_dir != expected_dir"),
         )

@@ -11,6 +11,7 @@ from .console import (
     convert_to_str,
     report_error,
     report_success,
+    add_route_to_location,
     validate_object,
     check_workspace_location,
 )
@@ -18,6 +19,7 @@ from .console import (
 # ===== Metadata ====================================================== =======
 
 __all__ = [
+    "add_route_to_location",  # ----- console
     "check_workspace_location",  # ----- console
     "convert_to_str",  # ----- console
     "report_error",  # ----- console
