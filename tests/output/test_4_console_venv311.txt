@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 157 items
+collecting ... collected 162 items
 
 test_console.py::TestConvertToStr::test_convert_to_str_formats_supported_values[None-None-False] 
 ======================================================================== START
@@ -1141,6 +1141,66 @@ test_console.py::TestReportSuccess::test_report_success_rejects_non_bool_add_sym
 
 Function: test_report_success_rejects_non_bool_add_symbols
 ------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestAddRouteToLocation::test_add_route_to_location_combines_or_converts_values[Newt.console-validate_object-Newt.console > validate_object] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_add_route_to_location_combines_or_converts_values
+------------------------------------------------------------------------
+result: Newt.console > validate_object
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestAddRouteToLocation::test_add_route_to_location_combines_or_converts_values[validate_object--validate_object] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_add_route_to_location_combines_or_converts_values
+------------------------------------------------------------------------
+result: validate_object
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestAddRouteToLocation::test_add_route_to_location_combines_or_converts_values[-validate_object-validate_object] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_add_route_to_location_combines_or_converts_values
+------------------------------------------------------------------------
+result: validate_object
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestAddRouteToLocation::test_add_route_to_location_combines_or_converts_values[-42-42] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_add_route_to_location_combines_or_converts_values
+------------------------------------------------------------------------
+result: 42
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_console.py::TestAddRouteToLocation::test_add_route_to_location_combines_or_converts_values[42-validate_object-42 > validate_object] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_add_route_to_location_combines_or_converts_values
+------------------------------------------------------------------------
+result: 42 > validate_object
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -2431,4 +2491,4 @@ Expected type: <class 'str'>
 ======================================================================== END
 PASSED
 
-============================= 157 passed =============================
+============================= 162 passed =============================
