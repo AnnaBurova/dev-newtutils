@@ -304,10 +304,11 @@ def add_route_to_location(
         location: str,
         route: str,
         ) -> str:
-    """## Append a route to a location string.
+    """## Combine non-empty location and route strings.
 
-    Adds `route` directly when `location` is empty. Otherwise, separates
-    them with ` > `.
+    Joins non-empty values with ` > `.
+    If either value is empty, returns the other value without adding a separator.
+    Truthy non-string values are converted with `convert_to_str()`.
 
     Args:
         location (str):
@@ -347,7 +348,7 @@ def validate_object(
     """## Validate an object's exact type and optionally reject empty values.
 
     Type matching is exact: subclasses are rejected and `bool` does not match `int`.
-    Empty checks cover `None`, `False`, zero-valued `int`/`float`s,
+    Empty checks cover `None`, `False`, zero-valued `int` / `float`s,
     whitespace-only strings, and empty built-in collections.
     Other types cannot be checked for emptiness.
     Failures are reported with `report_error()`. `stop=True` raises `SystemExit(1)`.
@@ -406,7 +407,7 @@ def validate_object(
 
     location = add_route_to_location(location, "Newt.console.validate_object")
 
-    # Check expected_type type
+    # Validate the expected_type specification.
     if type(expected_type) not in [
             type,
             tuple,
@@ -420,10 +421,10 @@ def validate_object(
         )
         return False
 
-    # Save object as string for later reference
+    # Format once for use in error messages.
     obj_content_str = convert_to_str(obj)
 
-    # Make expected_type to tuple
+    # Normalize expected_type to a tuple.
     expected_tuple = (
         expected_type
         if isinstance(expected_type, tuple)
