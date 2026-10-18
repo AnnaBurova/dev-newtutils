@@ -32,11 +32,11 @@ result         =  [True, False, 2, 1, 'z', 'a', (2,), (1,)]
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_as_strings_and_removes_duplicates 
+test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_strings_and_deduplicates 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_sorts_as_strings_and_removes_duplicates
+Function: test_sorting_sequence_sorts_strings_and_deduplicates
 ------------------------------------------------------------------------
 data_sequence  =  [3, 'a', 1, 'a', '3']
 result         =  ['1', '3', 'a']
@@ -45,11 +45,11 @@ result         =  ['1', '3', 'a']
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_datasets.py::TestSortingSequence::test_sorting_sequence_reports_invalid_nested_values_without_stopping 
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_nested_invalid_values 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_reports_invalid_nested_values_without_stopping
+Function: test_sorting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
 data_sequence  =  [(1, {'unsupported': True})]
 result         =  []

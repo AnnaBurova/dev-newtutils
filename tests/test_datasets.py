@@ -129,7 +129,7 @@ class TestSortingSequence:
         assert captured.err.count("::: ERROR :::") == 0
 
 
-    def test_sorting_sequence_sorts_as_strings_and_removes_duplicates(
+    def test_sorting_sequence_sorts_strings_and_deduplicates(
             self,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
@@ -166,7 +166,7 @@ class TestSortingSequence:
         assert captured.err.count("::: ERROR :::") == 0
 
 
-    def test_sorting_sequence_reports_invalid_nested_values_without_stopping(
+    def test_sorting_sequence_rejects_nested_invalid_values(
             self,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
