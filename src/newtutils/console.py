@@ -56,12 +56,10 @@ def _format_set_or_frozenset(
         ) -> str:
     """## Format a `set` or `frozenset` deterministically.
 
-    Items are sorted by `str()`.
-    Empty values retain their type-specific form.
-
     Args:
         obj (set[object] | frozenset[object]):
             The collection to format.
+            Items are sorted by `str()`.
 
     Returns:
         out (str):
@@ -105,9 +103,9 @@ def convert_to_str(
         ) -> str:
     """## Convert an object to a deterministic string representation.
 
-    Collections are formatted recursively.
-    Set items are sorted by `str()`.
-    Dictionary items retain insertion order, and nested strings use `repr()`.
+    Sets and frozensets are sorted by string value.
+    Dictionaries retain insertion order.
+    Nested strings use `repr()` automatically during recursive formatting.
 
     Args:
         obj (object):
@@ -304,11 +302,10 @@ def add_route_to_location(
         location: str,
         route: str,
         ) -> str:
-    """## Combine non-empty location and route strings.
+    """## Join a location and route using ` > `separator.
 
-    Joins non-empty values with ` > `.
-    If either value is empty, returns the other value without adding a separator.
-    Truthy non-string values are converted with `convert_to_str()`.
+    Empty values are omitted.
+    Truthy non-string values are converted before joining.
 
     Args:
         location (str):
@@ -347,11 +344,8 @@ def validate_object(
         ) -> bool:
     """## Validate an object's exact type and optionally reject empty values.
 
-    Type matching is exact: subclasses are rejected and `bool` does not match `int`.
-    Empty checks cover `None`, `False`, zero-valued `int` / `float`s,
-    whitespace-only strings, and empty built-in collections.
-    Other types cannot be checked for emptiness.
-    Failures are reported with `report_error()`. `stop=True` raises `SystemExit(1)`.
+    Type matching rejects subclasses and does not treat `bool` as `int`.
+    Empty values include False, zero, whitespace-only strings, and empty built-in collections.
 
     Args:
         obj (object):
@@ -513,10 +507,8 @@ def check_workspace_location(
         ) -> None:
     """## Check that the workspace directory matches the expected location.
 
-    Converts `Path` arguments to strings and compares both values exactly.
-    The function does not resolve paths or normalize their spelling.
-    Matching values produce a success report; invalid values
-    or a mismatch produce an error report.
+    `Path` values are converted to strings and compared exactly.
+    The function does not resolve or normalize paths.
 
     Args:
         workspace_dir (str | Path):
