@@ -3,3 +3,4 @@
 - Do not run tests under any circumstances for now. Only run tests if I explicitly ask you to resume testing.
 - If everything is already okay, leave it unchanged and simply tell me it is okay.
 - Do not read, inspect, modify, move, delete, or otherwise touch `.bak` files.
+- For public Python docstrings, write concise, professional documentation suitable for maintainers and technical recruiters. Keep meaningful behavioral context such as ordering, exact-type rules, validation boundaries, mutation, and exit semantics; remove prose that only restates implementation or repeats the signature.

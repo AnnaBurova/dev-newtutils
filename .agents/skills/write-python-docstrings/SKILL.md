@@ -86,6 +86,38 @@ using a customized Google Docstring style optimized for VS Code / Pylance render
 6. **Reusable Phrase Bank:**
     Reuse the exact standard phrasing from the reference snippets below
     whenever applicable instead of inventing synonyms.
+7. **Documentation Quality and Professional Presentation:**
+    Docstrings are part of the project's public technical portfolio.
+    Write them to be credible to maintainers, team leads, and technical recruiters:
+    clear purpose, real behavioral boundaries, practical examples,
+    and no copied implementation narration.
+    Prefer a focused description to a large section that repeats obvious code.
+    Preserve useful context such as ordering rules, exact type behavior,
+    validation boundaries, mutation behavior, and exit semantics.
+    Remove only redundant prose that adds no decision-making or maintenance value.
+    A strong public docstring usually includes:
+    - one clear summary;
+    - a short description of important behavior when the signature is ambiguous;
+    - precise argument and return information;
+    - only genuine exceptions;
+    - one or two practical examples for non-trivial public APIs.
+
+    Example of useful short context:
+    ```python
+    """## Sort a sequence and optionally remove duplicate entries.
+
+    Values are grouped by exact type before sorting.
+    String mode combines values after converting each item to a string.
+
+    Args:
+        ...
+    """
+    ```
+
+    Avoid prose that merely restates the code:
+    - "This function creates a list and then iterates over each item."
+    - "The return statement returns the result."
+    - "This is a function that validates an object."
 
 ## Reference Skeleton
 
