@@ -5,8 +5,8 @@ Author: NewtCode Anna Burova
 Created: 2026-10
 
 Functions:
-    def _is_valid_seq_value(
-        seq_value: object,
+    def _is_valid_sequence_value(
+        sequence_value: object,
         *,
         location: str = "",
         ) -> bool
@@ -40,15 +40,15 @@ if TYPE_CHECKING:
 import newtutils.console as NewtCons
 
 
-def _is_valid_seq_value(
-        seq_value: object,
+def _is_valid_sequence_value(
+        sequence_value: object,
         *,
         location: str = "",
         ) -> bool:
     """## Recursively check if a value's type is supported for sequence sorting.
 
     Args:
-        seq_value (object):
+        sequence_value (object):
             The value or nested tuple to validate.
         location (str):
             Caller location context for error reporting.<br>
@@ -60,14 +60,14 @@ def _is_valid_seq_value(
             otherwise False.
 
     """
-    if isinstance(seq_value, tuple):
+    if isinstance(sequence_value, tuple):
         return all(
-            _is_valid_seq_value(sv, location=location)
-            for sv in seq_value
+            _is_valid_sequence_value(sv, location=location)
+            for sv in sequence_value
         )
 
     return NewtCons.validate_object(
-        seq_value,
+        sequence_value,
         (
             type(None),
             bool,
@@ -76,7 +76,7 @@ def _is_valid_seq_value(
             str,
         ),
         forbid_empty=False,
-        location=NewtCons.add_route_to_location(location, "_is_valid_seq_value"),
+        location=NewtCons.add_route_to_location(location, "_is_valid_sequence_value"),
         stop=False,
     )
 
