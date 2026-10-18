@@ -80,7 +80,6 @@ class TestConvertToStr:
             ) -> None:
         """Ensure convert_to_str() raises TypeError for a non-bool recursive value."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         with pytest.raises(
                 TypeError,
@@ -90,7 +89,6 @@ class TestConvertToStr:
                 "hello",
                 recursive=invalid_example,  # pyright: ignore[reportArgumentType]
             )
-            change_variable = True
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -108,7 +106,6 @@ class TestConvertToStr:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
-        assert change_variable is False
 
 
     @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), [
@@ -199,7 +196,6 @@ class TestReportError:
             ) -> None:
         """Ensure report_error() requires a real bool stop flag."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         with pytest.raises(
                 TypeError,
@@ -209,7 +205,6 @@ class TestReportError:
                 "Error",
                 stop=invalid_example,  # pyright: ignore[reportArgumentType]
             )
-            change_variable = True
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -227,7 +222,6 @@ class TestReportError:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
-        assert change_variable is False
 
 
     def test_report_error_exits_with_code_one_by_default(
@@ -236,7 +230,6 @@ class TestReportError:
             ) -> None:
         """Ensure report_error() prints to stderr and exits with code 1 by default."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
@@ -245,7 +238,6 @@ class TestReportError:
                 "Test error",
                 "Test error",
             )
-            change_variable = True
         assert exc_info.value.code == 1
         print("exc_info:", exc_info.value.code)
 
@@ -267,7 +259,6 @@ class TestReportError:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
-        assert change_variable is False
 
 
 class TestReportSuccess:
@@ -381,7 +372,6 @@ class TestReportSuccess:
             ) -> None:
         """Ensure report_success() raises TypeError for a non-bool add_symbols value."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         with pytest.raises(
                 TypeError,
@@ -391,7 +381,6 @@ class TestReportSuccess:
                 "Done.",
                 add_symbols=invalid_example,  # pyright: ignore[reportArgumentType]
             )
-            change_variable = True
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -409,7 +398,6 @@ class TestReportSuccess:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
-        assert change_variable is False
 
 
 class TestAddRouteToLocation:
@@ -562,7 +550,6 @@ class TestValidateObject:
             ) -> None:
         """Ensure validate_object() requires a real bool forbid_empty flag."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         with pytest.raises(
                 TypeError,
@@ -573,7 +560,6 @@ class TestValidateObject:
                 str,
                 forbid_empty=invalid_example,  # pyright: ignore[reportArgumentType]
             )
-            change_variable = True
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -591,7 +577,6 @@ class TestValidateObject:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
-        assert change_variable is False
 
 
     @pytest.mark.parametrize(("given_value", "expected_type"), [
@@ -683,7 +668,6 @@ class TestValidateObject:
             ) -> None:
         """Ensure validate_object() rejects mismatches and malformed type specs."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
@@ -692,7 +676,6 @@ class TestValidateObject:
                 expected_type,
                 stop=True,
             )
-            change_variable = True
         assert exc_info.value.code == 1
         print("exc_info:", exc_info.value.code)
 
@@ -714,7 +697,6 @@ class TestValidateObject:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
-        assert change_variable is False
 
 
 class TestCheckWorkspaceLocation:
@@ -776,7 +758,6 @@ class TestCheckWorkspaceLocation:
             ) -> None:
         """Ensure different directories produce an error report and exit."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         print("workspace_dir:", workspace_dir)
         print("expected_dir: ", expected_dir)
@@ -784,7 +765,6 @@ class TestCheckWorkspaceLocation:
         exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
             NewtCons.check_workspace_location(workspace_dir, expected_dir)  # pyright: ignore[reportArgumentType]
-            change_variable = True
         assert exc_info.value.code == 1
         print("exc_info:", exc_info.value.code)
 
@@ -803,4 +783,3 @@ class TestCheckWorkspaceLocation:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
-        assert change_variable is False

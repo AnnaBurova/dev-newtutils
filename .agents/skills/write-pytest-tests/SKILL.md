@@ -101,20 +101,13 @@ lines rather than weakening the assertion to only a substring.
 For `SystemExit` behavior:
 
 ```python
-change_variable = False
-
 exc_info = 0
 with pytest.raises(SystemExit) as exc_info:
     NewtCons.report_error("Test error")
-    change_variable = True
 assert exc_info.value.code == 1
 print("exc_info:", exc_info.value.code)
 
-assert change_variable is False
 ```
-
-The `change_variable` sentinel proves execution stops before code after
-the call. This is especially useful for default `stop=True` behavior.
 
 For non-fatal errors, pass `stop=False` and verify the returned value plus
 captured stderr.

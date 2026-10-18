@@ -190,12 +190,10 @@ class TestSortingSequence:
             ) -> None:
         """Ensure invalid values raise SystemExit when stop remains enabled."""
         func_name = newt_print_function_name()
-        change_variable = False
 
         exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
             NewtData.sorting_sequence([{"unsupported": True}])
-            change_variable = True
         assert exc_info.value.code == 1
         print("exc_info:", exc_info.value.code)
 
@@ -214,7 +212,6 @@ class TestSortingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
-        assert change_variable is False
 
 
     def test_sorting_sequence_rejects_empty_sequence_when_requested(
