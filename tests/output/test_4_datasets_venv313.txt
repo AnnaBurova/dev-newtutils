@@ -56,16 +56,16 @@ result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.sorting_sequence > _is_valid_seq_value > Newt.console.validate_object > type(obj) not in expected_tuple
+Location: Newt.datasets.sorting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
 ::: ERROR :::
 Value:         {'unsupported': True}
 Received type: <class 'dict'>
 Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
 [0m
 [1m[31m
-Location: Newt.datasets.sorting_sequence > unsupported element
+Location: Newt.datasets.sorting_sequence > unsupported_element
 ::: ERROR :::
-data_sequence must contain only supported types
+`data_sequence` must contain only supported types
 data_sequence: [(1, {'unsupported': True})]
 [0m
 
@@ -80,16 +80,16 @@ Function: test_sorting_sequence_exits_for_invalid_values_by_default
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.sorting_sequence > _is_valid_seq_value > Newt.console.validate_object > type(obj) not in expected_tuple
+Location: Newt.datasets.sorting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
 ::: ERROR :::
 Value:         {'unsupported': True}
 Received type: <class 'dict'>
 Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
 [0m
 [1m[31m
-Location: Newt.datasets.sorting_sequence > unsupported element
+Location: Newt.datasets.sorting_sequence > unsupported_element
 ::: ERROR :::
-data_sequence must contain only supported types
+`data_sequence` must contain only supported types
 data_sequence: [{'unsupported': True}]
 [0m
 

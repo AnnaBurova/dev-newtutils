@@ -28,10 +28,10 @@ Functions:
     def sorting_sequence(
         data_sequence: Sequence[object],
         *,
-        remove_duplicates: bool = False,
         sort_all_as_str: bool = False,
-        forbid_empty: bool = False,
+        remove_duplicates: bool = False,
         reverse: bool = False,
+        forbid_empty: bool = False,
         location: str = "",
         stop: bool = True,
         ) -> list[object]
@@ -169,50 +169,37 @@ def _group_and_sort_sequence(
 def sorting_sequence(
         data_sequence: Sequence[object],
         *,
-        remove_duplicates: bool = False,
         sort_all_as_str: bool = False,
-        forbid_empty: bool = False,
+        remove_duplicates: bool = False,
         reverse: bool = False,
+        forbid_empty: bool = False,
         location: str = "",
         stop: bool = True,
         ) -> list[object]:
     """## Sort a sequence and optionally remove duplicate entries.
 
-    Accepts a list or tuple and returns a new sorted list.
-    When `sort_all_as_str` is False, values are grouped in this order:
-    `None`, `bool`, `int`, `float`, `str`, and `tuple`.
-    Values within each group are sorted by their natural order,
-    or by `NewtCons.convert_to_str()` for `None`, `bool`, and `tuple`.
-
-    When `sort_all_as_str` is True, all elements are converted with
-    `NewtCons.convert_to_str()` and sorted alphabetically as strings,
-    without grouping by their original type.
-
-    The `reverse` option reverses the order within each type group.
-    It does not change the order of the groups themselves.
-    If `remove_duplicates` is True, duplicates are removed after grouping.
-    In string mode, distinct input values that convert to the same string
-    are treated as duplicates.
-
-    Supported element types (at any tuple nesting depth):<br>
-    `None`, `bool`, `int`, `float`, `str`, `tuple`.<br>
-    Any other type triggers an error.
+    Values are grouped by exact type before sorting unless `sort_all_as_str=True`,
+    in which case values are converted to strings and sorted together.
+    Supported values include nested tuples containing
+    `None`, `bool`, `int`, `float`, and `str`.
+    The returned list is new.
+    The original sequence is not modified.
 
     Args:
         data_sequence (Sequence[object]):
             The data sequence to process.<br>
             Must be a list or tuple.
-        remove_duplicates (bool):
-            If True, duplicate entries are removed.<br>
-            Defaults to False.
         sort_all_as_str (bool):
             If True, converts all elements to strings and sorts them together.<br>
             Defaults to False.
-        forbid_empty (bool):
-            Whether to reject an empty sequence.<br>
+        remove_duplicates (bool):
+            If True, duplicate entries are removed.<br>
             Defaults to False.
         reverse (bool):
             If True, sort values in descending order within each type group.<br>
+            Defaults to False.
+        forbid_empty (bool):
+            Whether to reject an empty sequence.<br>
             Defaults to False.
         location (str):
             Additional context to include in error locations.<br>
@@ -236,8 +223,8 @@ def sorting_sequence(
     location = NewtCons.add_route_to_location(location, "Newt.datasets.sorting_sequence")
 
     for validate_bool in (
-        remove_duplicates,
         sort_all_as_str,
+        remove_duplicates,
         reverse,
     ):
         # Invalid option types indicate a programming error, so always stop.
@@ -261,11 +248,11 @@ def sorting_sequence(
         return []
 
     # Ensure every item has a supported type.
-    if not all(_is_valid_seq_value(item, location=location) for item in data_sequence):
+    if not all(_is_valid_sequence_value(item, location=location) for item in data_sequence):
         NewtCons.report_error(
-            "data_sequence must contain only supported types",
+            "`data_sequence` must contain only supported types",
             f"data_sequence: {data_sequence}",
-            location=NewtCons.add_route_to_location(location, "unsupported element"),
+            location=NewtCons.add_route_to_location(location, "unsupported_element"),
             stop=stop,
         )
         return []
