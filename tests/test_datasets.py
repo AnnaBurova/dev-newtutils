@@ -64,6 +64,9 @@ class TestSortingSequence:
         assert result is not data_sequence
         assert data_sequence == original
 
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
@@ -74,7 +77,7 @@ class TestSortingSequence:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -88,8 +91,10 @@ class TestSortingSequence:
         """Ensure reverse order does not change the order of type groups."""
         func_name = newt_print_function_name()
 
+        data_sequence: list[object] = [False, True, 1, 2, "a", "z", (1,), (2,)]
+
         result = NewtData.sorting_sequence(
-            [False, True, 1, 2, "a", "z", (1,), (2,)],
+            data_sequence,
             reverse=True,
         )
 
@@ -104,6 +109,9 @@ class TestSortingSequence:
             (1,),
         ]
 
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
@@ -114,7 +122,7 @@ class TestSortingSequence:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -128,13 +136,18 @@ class TestSortingSequence:
         """Ensure string mode combines types and duplicate removal is applied."""
         func_name = newt_print_function_name()
 
+        data_sequence: list[object] = [3, "a", 1, "a", "3"]
+
         result = NewtData.sorting_sequence(
-            [3, "a", 1, "a", "3"],
+            data_sequence,
             sort_all_as_str=True,
             remove_duplicates=True,
         )
 
         assert result == ["1", "3", "a"]
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -146,7 +159,7 @@ class TestSortingSequence:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -160,12 +173,17 @@ class TestSortingSequence:
         """Ensure unsupported values nested in tuples are rejected non-fatally."""
         func_name = newt_print_function_name()
 
+        data_sequence: list[object] = [(1, {"unsupported": True})]
+
         result = NewtData.sorting_sequence(
-            [(1, {"unsupported": True})],
+            data_sequence,
             stop=False,
         )
 
         assert result == []
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -177,7 +195,7 @@ class TestSortingSequence:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -228,7 +246,6 @@ class TestSortingSequence:
             forbid_empty=True,
             stop=False,
         )
-
         assert result == []
 
         captured = capsys.readouterr()

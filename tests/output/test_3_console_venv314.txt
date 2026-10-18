@@ -13,6 +13,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  None
 intype   =  <class 'NoneType'>
+
 output   =  None
 outtype  =  <class 'str'>
 
@@ -27,6 +28,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  True
 intype   =  <class 'bool'>
+
 output   =  True
 outtype  =  <class 'str'>
 
@@ -41,6 +43,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  False
 intype   =  <class 'bool'>
+
 output   =  False
 outtype  =  <class 'str'>
 
@@ -55,6 +58,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  hello
 intype   =  <class 'str'>
+
 output   =  hello
 outtype  =  <class 'str'>
 
@@ -69,6 +73,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  it's nice
 intype   =  <class 'str'>
+
 output   =  it's nice
 outtype  =  <class 'str'>
 
@@ -83,6 +88,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  
 intype   =  <class 'str'>
+
 output   =  
 outtype  =  <class 'str'>
 
@@ -97,6 +103,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  42
 intype   =  <class 'int'>
+
 output   =  42
 outtype  =  <class 'str'>
 
@@ -111,6 +118,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  3.14
 intype   =  <class 'float'>
+
 output   =  3.14
 outtype  =  <class 'str'>
 
@@ -125,6 +133,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  0
 intype   =  <class 'int'>
+
 output   =  0
 outtype  =  <class 'str'>
 
@@ -139,6 +148,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  custom_repr
 intype   =  <class 'tests._helpers.CustomObject'>
+
 output   =  custom_repr
 outtype  =  <class 'str'>
 
@@ -153,6 +163,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ()
 intype   =  <class 'tuple'>
+
 output   =  ()
 outtype  =  <class 'str'>
 
@@ -167,6 +178,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  (1,)
 intype   =  <class 'tuple'>
+
 output   =  (1,)
 outtype  =  <class 'str'>
 
@@ -181,6 +193,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ('only',)
 intype   =  <class 'tuple'>
+
 output   =  ('only',)
 outtype  =  <class 'str'>
 
@@ -195,6 +208,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  (1, 2, 3)
 intype   =  <class 'tuple'>
+
 output   =  (1, 2, 3)
 outtype  =  <class 'str'>
 
@@ -209,6 +223,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ('hello', 'hi', 42)
 intype   =  <class 'tuple'>
+
 output   =  ('hello', 'hi', 42)
 outtype  =  <class 'str'>
 
@@ -223,6 +238,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  []
 intype   =  <class 'list'>
+
 output   =  []
 outtype  =  <class 'str'>
 
@@ -237,6 +253,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  [1, 2, 3]
 intype   =  <class 'list'>
+
 output   =  [1, 2, 3]
 outtype  =  <class 'str'>
 
@@ -251,6 +268,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello']
 intype   =  <class 'list'>
+
 output   =  ['hello']
 outtype  =  <class 'str'>
 
@@ -265,6 +283,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello', 'hi', 42]
 intype   =  <class 'list'>
+
 output   =  ['hello', 'hi', 42]
 outtype  =  <class 'str'>
 
@@ -279,6 +298,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  ['hello, hi', 'hi', "it's nice", 42]
 intype   =  <class 'list'>
+
 output   =  ['hello, hi', 'hi', "it's nice", 42]
 outtype  =  <class 'str'>
 
@@ -293,6 +313,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {}
 intype   =  <class 'dict'>
+
 output   =  {}
 outtype  =  <class 'str'>
 
@@ -307,6 +328,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'a': 1, 'b': 2}
 intype   =  <class 'dict'>
+
 output   =  {'a': 1, 'b': 2}
 outtype  =  <class 'str'>
 
@@ -321,6 +343,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {1: True, (2, 3): None}
 intype   =  <class 'dict'>
+
 output   =  {1: True, (2, 3): None}
 outtype  =  <class 'str'>
 
@@ -335,6 +358,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'hello': 42, 'hi': 3.14}
 intype   =  <class 'dict'>
+
 output   =  {'hello': 42, 'hi': 3.14}
 outtype  =  <class 'str'>
 
@@ -349,6 +373,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  set()
 intype   =  <class 'set'>
+
 output   =  set()
 outtype  =  <class 'str'>
 
@@ -363,6 +388,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  frozenset()
 intype   =  <class 'frozenset'>
+
 output   =  frozenset()
 outtype  =  <class 'str'>
 
@@ -377,6 +403,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {1, 2, 3}
 intype   =  <class 'set'>
+
 output   =  {1, 2, 3}
 outtype  =  <class 'str'>
 
@@ -391,6 +418,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  frozenset({'a', 'b'})
 intype   =  <class 'frozenset'>
+
 output   =  frozenset({'a', 'b'})
 outtype  =  <class 'str'>
 
@@ -405,6 +433,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {10, 'a'}
 intype   =  <class 'set'>
+
 output   =  {10, 'a'}
 outtype  =  <class 'str'>
 
@@ -419,6 +448,7 @@ Function: test_convert_to_str_formats_supported_values
 ------------------------------------------------------------------------
 input    =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype   =  <class 'dict'>
+
 output   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 outtype  =  <class 'str'>
 
@@ -461,7 +491,13 @@ Function: test_convert_to_str_rejects_non_bool_recursive
 
 Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
-result: 'hello'
+recursive  =  True
+
+input      =  hello
+intype     =  <class 'str'>
+
+output     =  'hello'
+outtype    =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -472,7 +508,13 @@ result: 'hello'
 
 Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
-result: hello
+recursive  =  False
+
+input      =  hello
+intype     =  <class 'str'>
+
+output     =  hello
+outtype    =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -483,7 +525,13 @@ result: hello
 
 Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
-result: "it's nice"
+recursive  =  True
+
+input      =  it's nice
+intype     =  <class 'str'>
+
+output     =  "it's nice"
+outtype    =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -494,7 +542,13 @@ result: "it's nice"
 
 Function: test_convert_to_str_applies_repr_to_strings_when_recursive
 ------------------------------------------------------------------------
-result: it's nice
+recursive  =  False
+
+input      =  it's nice
+intype     =  <class 'str'>
+
+output     =  it's nice
+outtype    =  <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1073,7 +1127,10 @@ Function: test_report_success_rejects_non_bool_add_symbols
 
 Function: test_add_route_to_location_combines_or_converts_values
 ------------------------------------------------------------------------
-result: Newt.console > validate_object
+location  =  Newt.console
+route     =  validate_object
+
+result    =  Newt.console > validate_object
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1084,7 +1141,10 @@ result: Newt.console > validate_object
 
 Function: test_add_route_to_location_combines_or_converts_values
 ------------------------------------------------------------------------
-result: validate_object
+location  =  validate_object
+route     =  
+
+result    =  validate_object
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1095,7 +1155,10 @@ result: validate_object
 
 Function: test_add_route_to_location_combines_or_converts_values
 ------------------------------------------------------------------------
-result: validate_object
+location  =  
+route     =  validate_object
+
+result    =  validate_object
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1106,7 +1169,10 @@ result: validate_object
 
 Function: test_add_route_to_location_combines_or_converts_values
 ------------------------------------------------------------------------
-result: 42
+location  =  
+route     =  42
+
+result    =  42
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1117,7 +1183,10 @@ result: 42
 
 Function: test_add_route_to_location_combines_or_converts_values
 ------------------------------------------------------------------------
-result: 42 > validate_object
+location  =  42
+route     =  validate_object
+
+result    =  42 > validate_object
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1128,10 +1197,10 @@ result: 42 > validate_object
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  None
-intype    =  <class 'NoneType'>
-is_valid  =  False
-result    =  False
+input   =  None
+intype  =  <class 'NoneType'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1150,10 +1219,10 @@ Expected type: <class 'NoneType'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  True
-intype    =  <class 'bool'>
-is_valid  =  True
-result    =  True
+input   =  True
+intype  =  <class 'bool'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1164,10 +1233,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  False
-intype    =  <class 'bool'>
-is_valid  =  False
-result    =  False
+input   =  False
+intype  =  <class 'bool'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1186,10 +1255,10 @@ Expected type: <class 'bool'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  hello
-intype    =  <class 'str'>
-is_valid  =  True
-result    =  True
+input   =  hello
+intype  =  <class 'str'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1200,10 +1269,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  it's nice
-intype    =  <class 'str'>
-is_valid  =  True
-result    =  True
+input   =  it's nice
+intype  =  <class 'str'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1214,10 +1283,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  
-intype    =  <class 'str'>
-is_valid  =  False
-result    =  False
+input   =  
+intype  =  <class 'str'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1236,10 +1305,10 @@ Expected type: <class 'str'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  42
-intype    =  <class 'int'>
-is_valid  =  True
-result    =  True
+input   =  42
+intype  =  <class 'int'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1250,10 +1319,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  3.14
-intype    =  <class 'float'>
-is_valid  =  True
-result    =  True
+input   =  3.14
+intype  =  <class 'float'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1264,10 +1333,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  0
-intype    =  <class 'int'>
-is_valid  =  False
-result    =  False
+input   =  0
+intype  =  <class 'int'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1286,10 +1355,10 @@ Expected type: <class 'int'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  custom_repr
-intype    =  <class 'tests._helpers.CustomObject'>
-is_valid  =  False
-result    =  False
+input   =  custom_repr
+intype  =  <class 'tests._helpers.CustomObject'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1309,10 +1378,10 @@ Expected type: <class 'tests._helpers.CustomObject'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  ()
-intype    =  <class 'tuple'>
-is_valid  =  False
-result    =  False
+input   =  ()
+intype  =  <class 'tuple'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1331,10 +1400,10 @@ Expected type: <class 'tuple'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  (1,)
-intype    =  <class 'tuple'>
-is_valid  =  True
-result    =  True
+input   =  (1,)
+intype  =  <class 'tuple'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1345,10 +1414,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  ('only',)
-intype    =  <class 'tuple'>
-is_valid  =  True
-result    =  True
+input   =  ('only',)
+intype  =  <class 'tuple'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1359,10 +1428,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  (1, 2, 3)
-intype    =  <class 'tuple'>
-is_valid  =  True
-result    =  True
+input   =  (1, 2, 3)
+intype  =  <class 'tuple'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1373,10 +1442,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  ('hello', 'hi', 42)
-intype    =  <class 'tuple'>
-is_valid  =  True
-result    =  True
+input   =  ('hello', 'hi', 42)
+intype  =  <class 'tuple'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1387,10 +1456,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  []
-intype    =  <class 'list'>
-is_valid  =  False
-result    =  False
+input   =  []
+intype  =  <class 'list'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1409,10 +1478,10 @@ Expected type: <class 'list'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  [1, 2, 3]
-intype    =  <class 'list'>
-is_valid  =  True
-result    =  True
+input   =  [1, 2, 3]
+intype  =  <class 'list'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1423,10 +1492,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  ['hello']
-intype    =  <class 'list'>
-is_valid  =  True
-result    =  True
+input   =  ['hello']
+intype  =  <class 'list'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1437,10 +1506,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  ['hello', 'hi', 42]
-intype    =  <class 'list'>
-is_valid  =  True
-result    =  True
+input   =  ['hello', 'hi', 42]
+intype  =  <class 'list'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1451,10 +1520,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  ['hello, hi', 'hi', "it's nice", 42]
-intype    =  <class 'list'>
-is_valid  =  True
-result    =  True
+input   =  ['hello, hi', 'hi', "it's nice", 42]
+intype  =  <class 'list'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1465,10 +1534,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {}
-intype    =  <class 'dict'>
-is_valid  =  False
-result    =  False
+input   =  {}
+intype  =  <class 'dict'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1487,10 +1556,10 @@ Expected type: <class 'dict'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {'a': 1, 'b': 2}
-intype    =  <class 'dict'>
-is_valid  =  True
-result    =  True
+input   =  {'a': 1, 'b': 2}
+intype  =  <class 'dict'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1501,10 +1570,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {1: True, (2, 3): None}
-intype    =  <class 'dict'>
-is_valid  =  True
-result    =  True
+input   =  {1: True, (2, 3): None}
+intype  =  <class 'dict'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1515,10 +1584,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {'hello': 42, 'hi': 3.14}
-intype    =  <class 'dict'>
-is_valid  =  True
-result    =  True
+input   =  {'hello': 42, 'hi': 3.14}
+intype  =  <class 'dict'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1529,10 +1598,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  set()
-intype    =  <class 'set'>
-is_valid  =  False
-result    =  False
+input   =  set()
+intype  =  <class 'set'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1551,10 +1620,10 @@ Expected type: <class 'set'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  frozenset()
-intype    =  <class 'frozenset'>
-is_valid  =  False
-result    =  False
+input   =  frozenset()
+intype  =  <class 'frozenset'>
+
+result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -1573,10 +1642,10 @@ Expected type: <class 'frozenset'>
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {1, 2, 3}
-intype    =  <class 'set'>
-is_valid  =  True
-result    =  True
+input   =  {1, 2, 3}
+intype  =  <class 'set'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1587,10 +1656,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  frozenset({'a', 'b'})
-intype    =  <class 'frozenset'>
-is_valid  =  True
-result    =  True
+input   =  frozenset({'a', 'b'})
+intype  =  <class 'frozenset'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1601,10 +1670,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {10, 'a'}
-intype    =  <class 'set'>
-is_valid  =  True
-result    =  True
+input   =  {10, 'a'}
+intype  =  <class 'set'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1615,10 +1684,10 @@ result    =  True
 
 Function: test_validate_object_validates_supported_values_when_empty_forbidden
 ------------------------------------------------------------------------
-input     =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
-intype    =  <class 'dict'>
-is_valid  =  True
-result    =  True
+input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
+intype  =  <class 'dict'>
+
+result  =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1631,6 +1700,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  None
 intype  =  <class 'NoneType'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1644,6 +1714,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  True
 intype  =  <class 'bool'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1657,6 +1728,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  False
 intype  =  <class 'bool'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1670,6 +1742,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  hello
 intype  =  <class 'str'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1683,6 +1756,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  it's nice
 intype  =  <class 'str'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1696,6 +1770,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  
 intype  =  <class 'str'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1709,6 +1784,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  42
 intype  =  <class 'int'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1722,6 +1798,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  3.14
 intype  =  <class 'float'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1735,6 +1812,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  0
 intype  =  <class 'int'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1748,6 +1826,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  custom_repr
 intype  =  <class 'tests._helpers.CustomObject'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1761,6 +1840,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  ()
 intype  =  <class 'tuple'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1774,6 +1854,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  (1,)
 intype  =  <class 'tuple'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1787,6 +1868,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  ('only',)
 intype  =  <class 'tuple'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1800,6 +1882,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  (1, 2, 3)
 intype  =  <class 'tuple'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1813,6 +1896,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  ('hello', 'hi', 42)
 intype  =  <class 'tuple'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1826,6 +1910,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  []
 intype  =  <class 'list'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1839,6 +1924,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  [1, 2, 3]
 intype  =  <class 'list'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1852,6 +1938,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  ['hello']
 intype  =  <class 'list'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1865,6 +1952,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  ['hello', 'hi', 42]
 intype  =  <class 'list'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1878,6 +1966,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  ['hello, hi', 'hi', "it's nice", 42]
 intype  =  <class 'list'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1891,6 +1980,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {}
 intype  =  <class 'dict'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1904,6 +1994,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {'a': 1, 'b': 2}
 intype  =  <class 'dict'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1917,6 +2008,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {1: True, (2, 3): None}
 intype  =  <class 'dict'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1930,6 +2022,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {'hello': 42, 'hi': 3.14}
 intype  =  <class 'dict'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1943,6 +2036,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  set()
 intype  =  <class 'set'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1956,6 +2050,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  frozenset()
 intype  =  <class 'frozenset'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1969,6 +2064,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {1, 2, 3}
 intype  =  <class 'set'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1982,6 +2078,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  frozenset({'a', 'b'})
 intype  =  <class 'frozenset'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -1995,6 +2092,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {10, 'a'}
 intype  =  <class 'set'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -2008,6 +2106,7 @@ Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
 ------------------------------------------------------------------------
 input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype  =  <class 'dict'>
+
 result  =  True
 
 ----------------------------------------------------- captured.err -----
@@ -2049,6 +2148,12 @@ Function: test_validate_object_rejects_non_bool_forbid_empty
 
 Function: test_validate_object_accepts_exact_type_from_allowed_tuple
 ------------------------------------------------------------------------
+given_value    =  hello
+given_type     =  <class 'str'>
+
+expected_type  =  (<class 'str'>, <class 'int'>)
+
+result         =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -2059,6 +2164,12 @@ Function: test_validate_object_accepts_exact_type_from_allowed_tuple
 
 Function: test_validate_object_accepts_exact_type_from_allowed_tuple
 ------------------------------------------------------------------------
+given_value    =  42
+given_type     =  <class 'int'>
+
+expected_type  =  (<class 'str'>, <class 'int'>)
+
+result         =  True
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -2069,6 +2180,12 @@ Function: test_validate_object_accepts_exact_type_from_allowed_tuple
 
 Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
 ------------------------------------------------------------------------
+given_value    =  True
+
+given_type     =  <class 'bool'>
+expected_type  =  <class 'int'>
+
+result         =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2086,6 +2203,12 @@ Expected type: <class 'int'>
 
 Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
 ------------------------------------------------------------------------
+given_value    =  hello
+
+given_type     =  <class 'str'>
+expected_type  =  (<class 'str'>, 42)
+
+result         =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2103,6 +2226,12 @@ Received type: <class 'tuple'>
 
 Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
 ------------------------------------------------------------------------
+given_value    =  hello
+
+given_type     =  <class 'str'>
+expected_type  =  []
+
+result         =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2171,7 +2300,8 @@ Expected type: <class 'type'> or <class 'tuple'>
 
 Function: test_check_workspace_location_reports_success_for_matching_directories
 ------------------------------------------------------------------------
-example_dir: path/to/workspace
+workspace_dir  =  path/to/workspace
+expected_dir   =  path/to/workspace
 [1m[32m
  ✅  ===== START =====  ✅ 
 [0m
@@ -2185,7 +2315,8 @@ example_dir: path/to/workspace
 
 Function: test_check_workspace_location_reports_success_for_matching_directories
 ------------------------------------------------------------------------
-example_dir: path\to\workspace
+workspace_dir  =  path\to\workspace
+expected_dir   =  path\to\workspace
 [1m[32m
  ✅  ===== START =====  ✅ 
 [0m
@@ -2199,7 +2330,8 @@ example_dir: path\to\workspace
 
 Function: test_check_workspace_location_reports_success_for_matching_directories
 ------------------------------------------------------------------------
-example_dir: path\to\workspace
+workspace_dir  =  path\to\workspace
+expected_dir   =  path\to\workspace
 [1m[32m
  ✅  ===== START =====  ✅ 
 [0m
@@ -2213,7 +2345,8 @@ example_dir: path\to\workspace
 
 Function: test_check_workspace_location_reports_success_for_matching_directories
 ------------------------------------------------------------------------
-example_dir: path\to\workspace
+workspace_dir  =  path\to\workspace
+expected_dir   =  path\to\workspace
 [1m[32m
  ✅  ===== START =====  ✅ 
 [0m
@@ -2227,8 +2360,8 @@ example_dir: path\to\workspace
 
 Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
-workspace_dir: workspace
-expected_dir:  expected
+workspace_dir  =  workspace
+expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2246,8 +2379,8 @@ Expected:  expected
 
 Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
-workspace_dir: 
-expected_dir:  expected
+workspace_dir  =  
+expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2266,8 +2399,8 @@ Expected type: <class 'str'>
 
 Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
-workspace_dir: workspace
-expected_dir:  
+workspace_dir  =  workspace
+expected_dir   =  
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2286,8 +2419,8 @@ Expected type: <class 'str'>
 
 Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
-workspace_dir: 123
-expected_dir:  expected
+workspace_dir  =  123
+expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2305,8 +2438,8 @@ Expected type: <class 'str'>
 
 Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
-workspace_dir: workspace
-expected_dir:  123
+workspace_dir  =  workspace
+expected_dir   =  123
 
 ----------------------------------------------------- captured.err -----
 [1m[31m

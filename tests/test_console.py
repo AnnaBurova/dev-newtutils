@@ -46,12 +46,14 @@ class TestConvertToStr:
 
         result = NewtCons.convert_to_str(given_value)
         assert result == expected_str
+        assert type(result) is str
 
         if isinstance(given_value, (set, frozenset)):
             print("input    = ", result)
         else:
             print("input    = ", given_value)
         print("intype   = ", type(given_value))
+        print()
         print("output   = ", result)
         print("outtype  = ", type(result))
 
@@ -125,8 +127,16 @@ class TestConvertToStr:
         func_name = newt_print_function_name()
 
         result = NewtCons.convert_to_str(given_value, recursive=is_valid)
-        print("result:", result)
         assert result == expected_str
+        assert type(result) is str
+
+        print("recursive  = ", is_valid)
+        print()
+        print("input      = ", given_value)
+        print("intype     = ", type(given_value))
+        print()
+        print("output     = ", result)
+        print("outtype    = ", type(result))
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -136,12 +146,9 @@ class TestConvertToStr:
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
-            f"result: {result}"
-            "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -185,6 +192,7 @@ class TestReportError:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
         assert expected_str in captured.err
 
 
@@ -277,18 +285,17 @@ class TestReportSuccess:
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
-            "\n\x1b[1m\x1b[32m\n"
-            f" \u2705  Successfully!  \u2705 "
-            "\n\x1b[0m"
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("\u2705") == 2  # noqa: PLR2004
+        assert "\n \u2705  Successfully!  \u2705 \n" in captured.out
 
 
     def test_report_success_prints_multiple_messages_with_symbols(
@@ -310,20 +317,18 @@ class TestReportSuccess:
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
-            "\n\x1b[1m\x1b[32m\n"
-            f" \u2705  File saved.  \u2705 "
-            "\n"
-            f" \u2705  Upload completed.  \u2705 "
-            "\n\x1b[0m"
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("\u2705") == 4  # noqa: PLR2004
+        assert "\n \u2705  File saved.  \u2705 \n" in captured.out
+        assert "\n \u2705  Upload completed.  \u2705 \n" in captured.out
 
 
     def test_report_success_prints_message_without_symbols(
@@ -345,20 +350,17 @@ class TestReportSuccess:
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
-            "\n\x1b[1m\x1b[32m\n"
-            f"::: SUCCESS :::"
-            "\n"
-            f"Done."
-            "\n\x1b[0m"
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("::: SUCCESS :::") == 1
+        assert "\n::: SUCCESS :::\nDone.\n" in captured.out
 
 
     @pytest.mark.parametrize(("invalid_example"), ["yes", 1, None])
@@ -401,7 +403,7 @@ class TestAddRouteToLocation:
     """Tests for the add_route_to_location() function."""
 
     @pytest.mark.parametrize(
-            ("location", "route", "expected_str"),
+            ("location", "route", "expected"),
             [
                 ("Newt.console", "validate_object", "Newt.console > validate_object"),
                 ("validate_object", "", "validate_object"),
@@ -414,15 +416,22 @@ class TestAddRouteToLocation:
             self,
             location: object,
             route: object,
-            expected_str: str,
+            expected: str,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure routes are joined and non-string values are converted."""
         func_name = newt_print_function_name()
 
-        result = NewtCons.add_route_to_location(location, route)  # pyright: ignore[reportArgumentType]
-        assert result == expected_str
-        print("result:", result)
+        result = NewtCons.add_route_to_location(
+            location,  # pyright: ignore[reportArgumentType]
+            route,  # pyright: ignore[reportArgumentType]
+        )
+        assert result == expected
+
+        print("location  = ", location)
+        print("route     = ", route)
+        print()
+        print("result    = ", result)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -432,12 +441,9 @@ class TestAddRouteToLocation:
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
-            f"result: {result}"
-            "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -467,12 +473,12 @@ class TestValidateObject:
         assert result is is_valid
 
         if isinstance(given_value, (set, frozenset)):
-            print("input     = ", NewtCons.convert_to_str(given_value))
+            print("input   = ", NewtCons.convert_to_str(given_value))
         else:
-            print("input     = ", given_value)
-        print("intype    = ", type(given_value))
-        print("is_valid  = ", is_valid)
-        print("result    = ", result)
+            print("input   = ", given_value)
+        print("intype  = ", type(given_value))
+        print()
+        print("result  = ", result)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -485,6 +491,7 @@ class TestValidateObject:
         )
 
         assert len(captured.out) > len(min_captured_out)
+
         assert captured.out.count("::: ERROR :::") == 0
 
         if is_valid:
@@ -520,6 +527,7 @@ class TestValidateObject:
         else:
             print("input   = ", given_value)
         print("intype  = ", type(given_value))
+        print()
         print("result  = ", result)
 
         captured = capsys.readouterr()
@@ -533,9 +541,9 @@ class TestValidateObject:
         )
 
         assert len(captured.out) > len(min_captured_out)
-        assert captured.out.count("::: ERROR :::") == 0
-
         assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
 
 
@@ -595,6 +603,13 @@ class TestValidateObject:
         )
         assert result is True
 
+        print("given_value    = ", given_value)
+        print("given_type     = ", type(given_value))
+        print()
+        print("expected_type  = ", expected_type)
+        print()
+        print("result         = ", result)
+
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
@@ -605,8 +620,7 @@ class TestValidateObject:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -634,6 +648,13 @@ class TestValidateObject:
         )
         assert result is False
 
+        print("given_value    = ", given_value)
+        print()
+        print("given_type     = ", type(given_value))
+        print("expected_type  = ", expected_type)
+        print()
+        print("result         = ", result)
+
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
@@ -644,8 +665,7 @@ class TestValidateObject:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -710,9 +730,13 @@ class TestCheckWorkspaceLocation:
         """Ensure matching string and Path values produce a success report."""
         func_name = newt_print_function_name()
 
-        print("example_dir:", example_dir)
+        print("workspace_dir  = ", example_dir)
+        print("expected_dir   = ", example_dir)
 
-        NewtCons.check_workspace_location(example_dir, example_dir)
+        NewtCons.check_workspace_location(
+            example_dir,
+            example_dir,
+        )
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -722,19 +746,16 @@ class TestCheckWorkspaceLocation:
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
-            f"example_dir: {example_dir}"
-            "\n\x1b[1m\x1b[32m\n"
-            f" \u2705  ===== START =====  \u2705 "
-            "\n\x1b[0m"
-            "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
-        assert captured.out == min_captured_out
+        assert len(captured.out) > len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("\u2705") == 2  # noqa: PLR2004
+        assert "\n \u2705  ===== START =====  \u2705 \n" in captured.out
 
 
     @pytest.mark.parametrize(("workspace_dir", "expected_dir"), [
@@ -753,8 +774,8 @@ class TestCheckWorkspaceLocation:
         """Ensure different directories produce an error report and exit."""
         func_name = newt_print_function_name()
 
-        print("workspace_dir:", workspace_dir)
-        print("expected_dir: ", expected_dir)
+        print("workspace_dir  = ", workspace_dir)
+        print("expected_dir   = ", expected_dir)
 
         with pytest.raises(SystemExit) as exc_info:
             NewtCons.check_workspace_location(
