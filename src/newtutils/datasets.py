@@ -10,14 +10,21 @@ Functions:
         *,
         location: str = "",
         ) -> bool
-    def _sort_sequence_items(
+    def _group_and_sort_sequence(
         data_sequence: Sequence[object],
         *,
-        remove_duplicates: bool,
         sort_all_as_str: bool,
         reverse: bool,
         location: str,
-        ) -> list[object]
+        ) -> tuple[
+            list[None],
+            list[bool],
+            list[int],
+            list[float],
+            list[str],
+            list[tuple[object, ...]],
+            list[object],
+        ]
     def sorting_sequence(
         data_sequence: Sequence[object],
         *,
@@ -81,14 +88,39 @@ def _is_valid_sequence_value(
     )
 
 
-def _sort_sequence_items(
+def _group_and_sort_sequence(
         data_sequence: Sequence[object],
         *,
-        remove_duplicates: bool,
         sort_all_as_str: bool,
         reverse: bool,
-        ) -> list[object]:
-    """Group, deduplicate, and sort validated sequence items."""
+        location: str,
+        ) -> tuple[
+            list[None],
+            list[bool],
+            list[int],
+            list[float],
+            list[str],
+            list[tuple[object, ...]],
+            list[object],
+        ]:
+    """## Group validated items by exact type and sort each group.
+
+    Args:
+        data_sequence (Sequence[object]):
+            The validated sequence to group.
+        sort_all_as_str (bool):
+            Whether to convert every item to a string before sorting.
+        reverse (bool):
+            Whether to reverse the order within each type group.
+        location (str):
+            Caller location context for error reporting.
+
+    Returns:
+        out (tuple):
+            Seven sorted lists for `None`, `bool`, `int`, `float`,
+            `str`, `tuple`, and unsupported items.
+
+    """
     val_lists_none: list[None] = []
     val_lists_bool: list[bool] = []
     val_lists_int: list[int] = []
@@ -115,15 +147,6 @@ def _sort_sequence_items(
         else:
             val_lists_else.append(item)
 
-    if remove_duplicates:
-        val_lists_none = list(dict.fromkeys(val_lists_none))
-        val_lists_bool = list(dict.fromkeys(val_lists_bool))
-        val_lists_int = list(dict.fromkeys(val_lists_int))
-        val_lists_float = list(dict.fromkeys(val_lists_float))
-        val_lists_str = list(dict.fromkeys(val_lists_str))
-        val_lists_tuple = list(dict.fromkeys(val_lists_tuple))
-        val_lists_else = list(dict.fromkeys(val_lists_else))
-
     val_lists_none.sort(key=NewtCons.convert_to_str, reverse=reverse)
     val_lists_bool.sort(key=NewtCons.convert_to_str, reverse=reverse)
     val_lists_int.sort(reverse=reverse)
@@ -132,15 +155,15 @@ def _sort_sequence_items(
     val_lists_tuple.sort(key=NewtCons.convert_to_str, reverse=reverse)
     val_lists_else.sort(key=NewtCons.convert_to_str, reverse=reverse)
 
-    return [
-        *val_lists_none,
-        *val_lists_bool,
-        *val_lists_int,
-        *val_lists_float,
-        *val_lists_str,
-        *val_lists_tuple,
-        *val_lists_else,
-    ]
+    return (
+        val_lists_none,
+        val_lists_bool,
+        val_lists_int,
+        val_lists_float,
+        val_lists_str,
+        val_lists_tuple,
+        val_lists_else,
+    )
 
 
 def sorting_sequence(
@@ -247,9 +270,14 @@ def sorting_sequence(
         )
         return []
 
-    return _sort_sequence_items(
+    data_groups = _group_and_sort_sequence(
         data_sequence,
-        remove_duplicates=remove_duplicates,
         sort_all_as_str=sort_all_as_str,
         reverse=reverse,
+        location=location,
     )
+
+    if remove_duplicates:
+        data_groups = tuple(list(dict.fromkeys(group)) for group in data_groups)
+
+    return [item for group in data_groups for item in group]
