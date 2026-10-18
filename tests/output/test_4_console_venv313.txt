@@ -1056,7 +1056,6 @@ test_console.py::TestReportError::test_report_error_exits_with_code_one_by_defau
 
 Function: test_report_error_exits_with_code_one_by_default
 ------------------------------------------------------------------------
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2272,7 +2271,6 @@ test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and
 
 Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
 ------------------------------------------------------------------------
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2291,7 +2289,6 @@ test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and
 
 Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
 ------------------------------------------------------------------------
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2310,7 +2307,6 @@ test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and
 
 Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
 ------------------------------------------------------------------------
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2391,7 +2387,6 @@ Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
 workspace_dir: workspace
 expected_dir:  expected
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2412,7 +2407,6 @@ Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
 workspace_dir: 
 expected_dir:  expected
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2434,7 +2428,6 @@ Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
 workspace_dir: workspace
 expected_dir:  
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2456,7 +2449,6 @@ Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
 workspace_dir: 123
 expected_dir:  expected
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -2477,7 +2469,6 @@ Function: test_check_workspace_location_reports_mismatch_and_exits
 ------------------------------------------------------------------------
 workspace_dir: workspace
 expected_dir:  123
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m

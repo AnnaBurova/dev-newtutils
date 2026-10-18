@@ -191,11 +191,12 @@ class TestSortingSequence:
         """Ensure invalid values raise SystemExit when stop remains enabled."""
         func_name = newt_print_function_name()
 
-        exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
-            NewtData.sorting_sequence([{"unsupported": True}])
+            NewtData.sorting_sequence(
+                [{"unsupported": True}],
+            )
+        assert exc_info.type is SystemExit
         assert exc_info.value.code == 1
-        print("exc_info:", exc_info.value.code)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -207,7 +208,8 @@ class TestSortingSequence:
             "\n"
         )
 
-        assert len(captured.out) > len(min_captured_out)
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -239,6 +241,7 @@ class TestSortingSequence:
             "\n"
         )
 
+        assert captured.out == min_captured_out
         assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 

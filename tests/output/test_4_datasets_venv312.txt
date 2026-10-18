@@ -69,7 +69,6 @@ test_datasets.py::TestSortingSequence::test_sorting_sequence_exits_for_invalid_v
 
 Function: test_sorting_sequence_exits_for_invalid_values_by_default
 ------------------------------------------------------------------------
-exc_info: 1
 
 ----------------------------------------------------- captured.err -----
 [1m[31m

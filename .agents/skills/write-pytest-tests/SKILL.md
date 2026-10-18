@@ -85,8 +85,8 @@ min_captured_out = (
     "\n"
 )
 
-assert len(captured.out) == len(min_captured_out)
 assert captured.out == min_captured_out
+assert len(captured.out) == len(min_captured_out)
 assert len(captured.err) == 0
 
 assert captured.out.count("::: ERROR :::") == 0
@@ -101,11 +101,12 @@ lines rather than weakening the assertion to only a substring.
 For `SystemExit` behavior:
 
 ```python
-exc_info = 0
 with pytest.raises(SystemExit) as exc_info:
-    NewtCons.report_error("Test error")
+    NewtCons.report_error(
+        "Test error",
+        )
+assert exc_info.type is SystemExit
 assert exc_info.value.code == 1
-print("exc_info:", exc_info.value.code)
 
 ```
 

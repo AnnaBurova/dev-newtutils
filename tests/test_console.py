@@ -81,14 +81,14 @@ class TestConvertToStr:
         """Ensure convert_to_str() raises TypeError for a non-bool recursive value."""
         func_name = newt_print_function_name()
 
-        with pytest.raises(
-                TypeError,
-                match=r"`recursive` must be <class 'bool'>, got <class '\w+'>",
-                ):
+        with pytest.raises(TypeError) as exc_info:
             NewtCons.convert_to_str(
                 "hello",
                 recursive=invalid_example,  # pyright: ignore[reportArgumentType]
             )
+        assert exc_info.type is TypeError
+        assert exc_info.match(r"`recursive` must be <class 'bool'>, got <class '\w+'>")
+        assert str(exc_info.value) == f"`recursive` must be {bool}, got {type(invalid_example)}"
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -100,8 +100,8 @@ class TestConvertToStr:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -179,8 +179,8 @@ class TestReportError:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -197,14 +197,14 @@ class TestReportError:
         """Ensure report_error() requires a real bool stop flag."""
         func_name = newt_print_function_name()
 
-        with pytest.raises(
-                TypeError,
-                match=r"`stop` must be <class 'bool'>, got <class '\w+'>",
-                ):
+        with pytest.raises(TypeError) as exc_info:
             NewtCons.report_error(
                 "Error",
                 stop=invalid_example,  # pyright: ignore[reportArgumentType]
             )
+        assert exc_info.type is TypeError
+        assert exc_info.match(r"`stop` must be <class 'bool'>, got <class '\w+'>")
+        assert str(exc_info.value) == f"`stop` must be {bool}, got {type(invalid_example)}"
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -216,8 +216,8 @@ class TestReportError:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -231,15 +231,14 @@ class TestReportError:
         """Ensure report_error() prints to stderr and exits with code 1 by default."""
         func_name = newt_print_function_name()
 
-        exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
             NewtCons.report_error(
                 "Test error",
                 "Test error",
                 "Test error",
             )
+        assert exc_info.type is SystemExit
         assert exc_info.value.code == 1
-        print("exc_info:", exc_info.value.code)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -249,12 +248,10 @@ class TestReportError:
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
-            "exc_info: 1"
-            "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -373,14 +370,14 @@ class TestReportSuccess:
         """Ensure report_success() raises TypeError for a non-bool add_symbols value."""
         func_name = newt_print_function_name()
 
-        with pytest.raises(
-                TypeError,
-                match=r"`add_symbols` must be <class 'bool'>, got <class '\w+'>",
-                ):
+        with pytest.raises(TypeError) as exc_info:
             NewtCons.report_success(
                 "Done.",
                 add_symbols=invalid_example,  # pyright: ignore[reportArgumentType]
             )
+        assert exc_info.type is TypeError
+        assert exc_info.match(r"`add_symbols` must be <class 'bool'>, got <class '\w+'>")
+        assert str(exc_info.value) == f"`add_symbols` must be {bool}, got {type(invalid_example)}"
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -392,8 +389,8 @@ class TestReportSuccess:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -551,15 +548,15 @@ class TestValidateObject:
         """Ensure validate_object() requires a real bool forbid_empty flag."""
         func_name = newt_print_function_name()
 
-        with pytest.raises(
-                TypeError,
-                match=r"`forbid_empty` must be <class 'bool'>, got <class '\w+'>",
-                ):
+        with pytest.raises(TypeError) as exc_info:
             NewtCons.validate_object(
                 "hello",
                 str,
                 forbid_empty=invalid_example,  # pyright: ignore[reportArgumentType]
             )
+        assert exc_info.type is TypeError
+        assert exc_info.match(r"`forbid_empty` must be <class 'bool'>, got <class '\w+'>")
+        assert str(exc_info.value) == f"`forbid_empty` must be {bool}, got {type(invalid_example)}"
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -571,8 +568,8 @@ class TestValidateObject:
             "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) == 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -669,15 +666,14 @@ class TestValidateObject:
         """Ensure validate_object() rejects mismatches and malformed type specs."""
         func_name = newt_print_function_name()
 
-        exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
             NewtCons.validate_object(
                 given_value,
                 expected_type,
                 stop=True,
             )
+        assert exc_info.type is SystemExit
         assert exc_info.value.code == 1
-        print("exc_info:", exc_info.value.code)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -687,12 +683,10 @@ class TestValidateObject:
             f"Function: {func_name}\n"
             f"{'-' * 72}"
             "\n"
-            "exc_info: 1"
-            "\n"
         )
 
-        assert len(captured.out) == len(min_captured_out)
         assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -762,11 +756,13 @@ class TestCheckWorkspaceLocation:
         print("workspace_dir:", workspace_dir)
         print("expected_dir: ", expected_dir)
 
-        exc_info = 0
         with pytest.raises(SystemExit) as exc_info:
-            NewtCons.check_workspace_location(workspace_dir, expected_dir)  # pyright: ignore[reportArgumentType]
+            NewtCons.check_workspace_location(
+                workspace_dir,  # pyright: ignore[reportArgumentType]
+                expected_dir,  # pyright: ignore[reportArgumentType]
+            )
+        assert exc_info.type is SystemExit
         assert exc_info.value.code == 1
-        print("exc_info:", exc_info.value.code)
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
