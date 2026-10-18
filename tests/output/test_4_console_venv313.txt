@@ -1274,11 +1274,11 @@ result    =  42 > validate_object
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[None-None-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[None-None-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  None
 intype  =  <class 'NoneType'>
@@ -1297,11 +1297,11 @@ Expected type: <class 'NoneType'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[True-True-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[True-True-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  True
 intype  =  <class 'bool'>
@@ -1312,11 +1312,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[False-False-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[False-False-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  False
 intype  =  <class 'bool'>
@@ -1335,11 +1335,11 @@ Expected type: <class 'bool'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[hello-hello-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[hello-hello-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  hello
 intype  =  <class 'str'>
@@ -1350,11 +1350,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[it's nice-it's nice-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[it's nice-it's nice-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  it's nice
 intype  =  <class 'str'>
@@ -1365,11 +1365,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[--False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[--False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  
 intype  =  <class 'str'>
@@ -1388,11 +1388,11 @@ Expected type: <class 'str'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[42-42-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[42-42-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  42
 intype  =  <class 'int'>
@@ -1403,11 +1403,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[3.14-3.14-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[3.14-3.14-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  3.14
 intype  =  <class 'float'>
@@ -1418,11 +1418,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[0-0-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[0-0-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  0
 intype  =  <class 'int'>
@@ -1441,11 +1441,11 @@ Expected type: <class 'int'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value9-custom_repr-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value9-custom_repr-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  custom_repr
 intype  =  <class 'tests._helpers.CustomObject'>
@@ -1465,11 +1465,11 @@ Expected type: <class 'tests._helpers.CustomObject'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value10-()-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value10-()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ()
 intype  =  <class 'tuple'>
@@ -1488,11 +1488,11 @@ Expected type: <class 'tuple'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value11-(1,)-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value11-(1,)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  (1,)
 intype  =  <class 'tuple'>
@@ -1503,11 +1503,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value12-('only',)-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value12-('only',)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ('only',)
 intype  =  <class 'tuple'>
@@ -1518,11 +1518,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value13-(1, 2, 3)-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value13-(1, 2, 3)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  (1, 2, 3)
 intype  =  <class 'tuple'>
@@ -1533,11 +1533,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value14-('hello', 'hi', 42)-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value14-('hello', 'hi', 42)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ('hello', 'hi', 42)
 intype  =  <class 'tuple'>
@@ -1548,11 +1548,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value15-[]-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value15-[]-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  []
 intype  =  <class 'list'>
@@ -1571,11 +1571,11 @@ Expected type: <class 'list'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value16-[1, 2, 3]-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value16-[1, 2, 3]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  [1, 2, 3]
 intype  =  <class 'list'>
@@ -1586,11 +1586,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value17-['hello']-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value17-['hello']-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ['hello']
 intype  =  <class 'list'>
@@ -1601,11 +1601,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value18-['hello', 'hi', 42]-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value18-['hello', 'hi', 42]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ['hello', 'hi', 42]
 intype  =  <class 'list'>
@@ -1616,11 +1616,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ['hello, hi', 'hi', "it's nice", 42]
 intype  =  <class 'list'>
@@ -1631,11 +1631,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value20-{}-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value20-{}-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {}
 intype  =  <class 'dict'>
@@ -1654,11 +1654,11 @@ Expected type: <class 'dict'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value21-{'a': 1, 'b': 2}-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value21-{'a': 1, 'b': 2}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {'a': 1, 'b': 2}
 intype  =  <class 'dict'>
@@ -1669,11 +1669,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value22-{1: True, (2, 3): None}-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value22-{1: True, (2, 3): None}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {1: True, (2, 3): None}
 intype  =  <class 'dict'>
@@ -1684,11 +1684,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value23-{'hello': 42, 'hi': 3.14}-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value23-{'hello': 42, 'hi': 3.14}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {'hello': 42, 'hi': 3.14}
 intype  =  <class 'dict'>
@@ -1699,11 +1699,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value24-set()-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value24-set()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  set()
 intype  =  <class 'set'>
@@ -1722,11 +1722,11 @@ Expected type: <class 'set'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value25-frozenset()-False] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value25-frozenset()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  frozenset()
 intype  =  <class 'frozenset'>
@@ -1745,11 +1745,11 @@ Expected type: <class 'frozenset'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value26-{1, 2, 3}-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value26-{1, 2, 3}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {1, 2, 3}
 intype  =  <class 'set'>
@@ -1760,11 +1760,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value27-frozenset({'a', 'b'})-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value27-frozenset({'a', 'b'})-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  frozenset({'a', 'b'})
 intype  =  <class 'frozenset'>
@@ -1775,11 +1775,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value28-{10, 'a'}-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value28-{10, 'a'}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {10, 'a'}
 intype  =  <class 'set'>
@@ -1790,11 +1790,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_validates_supported_values_when_empty_forbidden[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
+test_console.py::TestValidateObject::test_validate_object_rejects_empty_by_default[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype  =  <class 'dict'>
@@ -1805,11 +1805,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[None-None-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[None-None-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  None
 intype  =  <class 'NoneType'>
@@ -1820,11 +1820,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[True-True-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[True-True-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  True
 intype  =  <class 'bool'>
@@ -1835,11 +1835,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[False-False-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[False-False-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  False
 intype  =  <class 'bool'>
@@ -1850,11 +1850,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[hello-hello-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[hello-hello-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  hello
 intype  =  <class 'str'>
@@ -1865,11 +1865,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[it's nice-it's nice-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[it's nice-it's nice-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  it's nice
 intype  =  <class 'str'>
@@ -1880,11 +1880,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[--False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[--False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  
 intype  =  <class 'str'>
@@ -1895,11 +1895,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[42-42-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[42-42-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  42
 intype  =  <class 'int'>
@@ -1910,11 +1910,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[3.14-3.14-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[3.14-3.14-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  3.14
 intype  =  <class 'float'>
@@ -1925,11 +1925,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[0-0-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[0-0-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  0
 intype  =  <class 'int'>
@@ -1940,11 +1940,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value9-custom_repr-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value9-custom_repr-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  custom_repr
 intype  =  <class 'tests._helpers.CustomObject'>
@@ -1955,11 +1955,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value10-()-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value10-()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ()
 intype  =  <class 'tuple'>
@@ -1970,11 +1970,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value11-(1,)-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value11-(1,)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  (1,)
 intype  =  <class 'tuple'>
@@ -1985,11 +1985,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value12-('only',)-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value12-('only',)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ('only',)
 intype  =  <class 'tuple'>
@@ -2000,11 +2000,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value13-(1, 2, 3)-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value13-(1, 2, 3)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  (1, 2, 3)
 intype  =  <class 'tuple'>
@@ -2015,11 +2015,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value14-('hello', 'hi', 42)-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value14-('hello', 'hi', 42)-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ('hello', 'hi', 42)
 intype  =  <class 'tuple'>
@@ -2030,11 +2030,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value15-[]-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value15-[]-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  []
 intype  =  <class 'list'>
@@ -2045,11 +2045,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value16-[1, 2, 3]-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value16-[1, 2, 3]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  [1, 2, 3]
 intype  =  <class 'list'>
@@ -2060,11 +2060,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value17-['hello']-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value17-['hello']-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ['hello']
 intype  =  <class 'list'>
@@ -2075,11 +2075,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value18-['hello', 'hi', 42]-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value18-['hello', 'hi', 42]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ['hello', 'hi', 42]
 intype  =  <class 'list'>
@@ -2090,11 +2090,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value19-['hello, hi', 'hi', "it's nice", 42]-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ['hello, hi', 'hi', "it's nice", 42]
 intype  =  <class 'list'>
@@ -2105,11 +2105,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value20-{}-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value20-{}-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {}
 intype  =  <class 'dict'>
@@ -2120,11 +2120,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value21-{'a': 1, 'b': 2}-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value21-{'a': 1, 'b': 2}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {'a': 1, 'b': 2}
 intype  =  <class 'dict'>
@@ -2135,11 +2135,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value22-{1: True, (2, 3): None}-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value22-{1: True, (2, 3): None}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {1: True, (2, 3): None}
 intype  =  <class 'dict'>
@@ -2150,11 +2150,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value23-{'hello': 42, 'hi': 3.14}-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value23-{'hello': 42, 'hi': 3.14}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {'hello': 42, 'hi': 3.14}
 intype  =  <class 'dict'>
@@ -2165,11 +2165,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value24-set()-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value24-set()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  set()
 intype  =  <class 'set'>
@@ -2180,11 +2180,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value25-frozenset()-False] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value25-frozenset()-False] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  frozenset()
 intype  =  <class 'frozenset'>
@@ -2195,11 +2195,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value26-{1, 2, 3}-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value26-{1, 2, 3}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {1, 2, 3}
 intype  =  <class 'set'>
@@ -2210,11 +2210,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value27-frozenset({'a', 'b'})-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value27-frozenset({'a', 'b'})-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  frozenset({'a', 'b'})
 intype  =  <class 'frozenset'>
@@ -2225,11 +2225,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value28-{10, 'a'}-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value28-{10, 'a'}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {10, 'a'}
 intype  =  <class 'set'>
@@ -2240,11 +2240,11 @@ result  =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_allows_empty_values_when_empty_forbidden_disabled[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
+test_console.py::TestValidateObject::test_validate_object_allows_empty_values[given_value29-{'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}-True] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype  =  <class 'dict'>
@@ -2322,11 +2322,11 @@ result         =  True
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping[True-int] 
+test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_without_stopping[True-int] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+Function: test_validate_object_rejects_mismatches_without_stopping
 ------------------------------------------------------------------------
 given_value    =  True
 
@@ -2346,11 +2346,11 @@ Expected type: <class 'int'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping[hello-expected_type1] 
+test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_without_stopping[hello-expected_type1] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+Function: test_validate_object_rejects_mismatches_without_stopping
 ------------------------------------------------------------------------
 given_value    =  hello
 
@@ -2370,11 +2370,11 @@ Received type: <class 'tuple'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping[hello-expected_type2] 
+test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_without_stopping[hello-expected_type2] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+Function: test_validate_object_rejects_mismatches_without_stopping
 ------------------------------------------------------------------------
 given_value    =  hello
 
@@ -2394,11 +2394,11 @@ Expected type: <class 'type'> or <class 'tuple'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting[True-int] 
+test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_by_exiting[True-int] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+Function: test_validate_object_rejects_mismatches_by_exiting
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -2412,11 +2412,11 @@ Expected type: <class 'int'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting[hello-expected_type1] 
+test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_by_exiting[hello-expected_type1] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+Function: test_validate_object_rejects_mismatches_by_exiting
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -2430,11 +2430,11 @@ Received type: <class 'tuple'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting[hello-expected_type2] 
+test_console.py::TestValidateObject::test_validate_object_rejects_mismatches_by_exiting[hello-expected_type2] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+Function: test_validate_object_rejects_mismatches_by_exiting
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -2448,11 +2448,11 @@ Expected type: <class 'type'> or <class 'tuple'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_success_for_matching_directories[path/to/workspace] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_matching_dirs[path/to/workspace] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path/to/workspace
 expected_dir   =  path/to/workspace
@@ -2464,11 +2464,11 @@ expected_dir   =  path/to/workspace
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_success_for_matching_directories[path\\to\\workspace] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_matching_dirs[path\\to\\workspace] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path\to\workspace
 expected_dir   =  path\to\workspace
@@ -2480,11 +2480,11 @@ expected_dir   =  path\to\workspace
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_success_for_matching_directories[example_dir2] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_matching_dirs[example_dir2] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path\to\workspace
 expected_dir   =  path\to\workspace
@@ -2496,11 +2496,11 @@ expected_dir   =  path\to\workspace
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_success_for_matching_directories[example_dir3] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_matching_dirs[example_dir3] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path\to\workspace
 expected_dir   =  path\to\workspace
@@ -2512,11 +2512,11 @@ expected_dir   =  path\to\workspace
 (no stderr captured)
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_mismatch_and_exits[workspace-expected] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_rejects_invalid_dirs[workspace-expected] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  workspace
 expected_dir   =  expected
@@ -2532,11 +2532,11 @@ Expected:  expected
 
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_mismatch_and_exits[-expected] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_rejects_invalid_dirs[-expected] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  
 expected_dir   =  expected
@@ -2553,11 +2553,11 @@ Expected type: <class 'str'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_mismatch_and_exits[workspace-] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_rejects_invalid_dirs[workspace-] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  workspace
 expected_dir   =  
@@ -2574,11 +2574,11 @@ Expected type: <class 'str'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_mismatch_and_exits[123-expected] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_rejects_invalid_dirs[123-expected] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  123
 expected_dir   =  expected
@@ -2594,11 +2594,11 @@ Expected type: <class 'str'>
 
 ======================================================================== END
 PASSED
-test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_reports_mismatch_and_exits[workspace-123] 
+test_console.py::TestCheckWorkspaceLocation::test_check_workspace_location_rejects_invalid_dirs[workspace-123] 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  workspace
 expected_dir   =  123

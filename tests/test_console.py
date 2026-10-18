@@ -454,7 +454,7 @@ class TestValidateObject:
     """Tests for the validate_object() function."""
 
     @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), TEST_DATA)
-    def test_validate_object_validates_supported_values_when_empty_forbidden(
+    def test_validate_object_rejects_empty_by_default(
             self,
             given_value: object,
             expected_str: str,
@@ -503,7 +503,7 @@ class TestValidateObject:
 
 
     @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), TEST_DATA)
-    def test_validate_object_allows_empty_values_when_empty_forbidden_disabled(
+    def test_validate_object_allows_empty_values(
             self,
             given_value: object,
             expected_str: str,
@@ -632,7 +632,7 @@ class TestValidateObject:
         ("hello", (str, 42)),
         ("hello", []),
     ])
-    def test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping(
+    def test_validate_object_rejects_mismatches_without_stopping(
             self,
             given_value: object,
             expected_type: tuple,
@@ -677,7 +677,7 @@ class TestValidateObject:
         ("hello", (str, 42)),
         ("hello", []),
     ])
-    def test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting(
+    def test_validate_object_rejects_mismatches_by_exiting(
             self,
             given_value: object,
             expected_type: tuple,
@@ -722,7 +722,7 @@ class TestCheckWorkspaceLocation:
         (Path("path/to/workspace")),
         (Path(r"path\to\workspace")),
     ])
-    def test_check_workspace_location_reports_success_for_matching_directories(
+    def test_check_workspace_location_reports_matching_dirs(
             self,
             example_dir: str | Path,
             capsys: pytest.CaptureFixture[str],
@@ -765,7 +765,7 @@ class TestCheckWorkspaceLocation:
         (123, "expected"),
         ("workspace", 123),
     ])
-    def test_check_workspace_location_reports_mismatch_and_exits(
+    def test_check_workspace_location_rejects_invalid_dirs(
             self,
             workspace_dir: object,
             expected_dir: object,

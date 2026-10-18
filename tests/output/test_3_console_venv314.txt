@@ -1195,7 +1195,7 @@ result    =  42 > validate_object
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  None
 intype  =  <class 'NoneType'>
@@ -1217,7 +1217,7 @@ Expected type: <class 'NoneType'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  True
 intype  =  <class 'bool'>
@@ -1231,7 +1231,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  False
 intype  =  <class 'bool'>
@@ -1253,7 +1253,7 @@ Expected type: <class 'bool'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  hello
 intype  =  <class 'str'>
@@ -1267,7 +1267,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  it's nice
 intype  =  <class 'str'>
@@ -1281,7 +1281,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  
 intype  =  <class 'str'>
@@ -1303,7 +1303,7 @@ Expected type: <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  42
 intype  =  <class 'int'>
@@ -1317,7 +1317,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  3.14
 intype  =  <class 'float'>
@@ -1331,7 +1331,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  0
 intype  =  <class 'int'>
@@ -1353,7 +1353,7 @@ Expected type: <class 'int'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  custom_repr
 intype  =  <class 'tests._helpers.CustomObject'>
@@ -1376,7 +1376,7 @@ Expected type: <class 'tests._helpers.CustomObject'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ()
 intype  =  <class 'tuple'>
@@ -1398,7 +1398,7 @@ Expected type: <class 'tuple'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  (1,)
 intype  =  <class 'tuple'>
@@ -1412,7 +1412,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ('only',)
 intype  =  <class 'tuple'>
@@ -1426,7 +1426,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  (1, 2, 3)
 intype  =  <class 'tuple'>
@@ -1440,7 +1440,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ('hello', 'hi', 42)
 intype  =  <class 'tuple'>
@@ -1454,7 +1454,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  []
 intype  =  <class 'list'>
@@ -1476,7 +1476,7 @@ Expected type: <class 'list'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  [1, 2, 3]
 intype  =  <class 'list'>
@@ -1490,7 +1490,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ['hello']
 intype  =  <class 'list'>
@@ -1504,7 +1504,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ['hello', 'hi', 42]
 intype  =  <class 'list'>
@@ -1518,7 +1518,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  ['hello, hi', 'hi', "it's nice", 42]
 intype  =  <class 'list'>
@@ -1532,7 +1532,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {}
 intype  =  <class 'dict'>
@@ -1554,7 +1554,7 @@ Expected type: <class 'dict'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {'a': 1, 'b': 2}
 intype  =  <class 'dict'>
@@ -1568,7 +1568,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {1: True, (2, 3): None}
 intype  =  <class 'dict'>
@@ -1582,7 +1582,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {'hello': 42, 'hi': 3.14}
 intype  =  <class 'dict'>
@@ -1596,7 +1596,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  set()
 intype  =  <class 'set'>
@@ -1618,7 +1618,7 @@ Expected type: <class 'set'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  frozenset()
 intype  =  <class 'frozenset'>
@@ -1640,7 +1640,7 @@ Expected type: <class 'frozenset'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {1, 2, 3}
 intype  =  <class 'set'>
@@ -1654,7 +1654,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  frozenset({'a', 'b'})
 intype  =  <class 'frozenset'>
@@ -1668,7 +1668,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {10, 'a'}
 intype  =  <class 'set'>
@@ -1682,7 +1682,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_validates_supported_values_when_empty_forbidden
+Function: test_validate_object_rejects_empty_by_default
 ------------------------------------------------------------------------
 input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype  =  <class 'dict'>
@@ -1696,7 +1696,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  None
 intype  =  <class 'NoneType'>
@@ -1710,7 +1710,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  True
 intype  =  <class 'bool'>
@@ -1724,7 +1724,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  False
 intype  =  <class 'bool'>
@@ -1738,7 +1738,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  hello
 intype  =  <class 'str'>
@@ -1752,7 +1752,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  it's nice
 intype  =  <class 'str'>
@@ -1766,7 +1766,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  
 intype  =  <class 'str'>
@@ -1780,7 +1780,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  42
 intype  =  <class 'int'>
@@ -1794,7 +1794,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  3.14
 intype  =  <class 'float'>
@@ -1808,7 +1808,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  0
 intype  =  <class 'int'>
@@ -1822,7 +1822,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  custom_repr
 intype  =  <class 'tests._helpers.CustomObject'>
@@ -1836,7 +1836,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ()
 intype  =  <class 'tuple'>
@@ -1850,7 +1850,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  (1,)
 intype  =  <class 'tuple'>
@@ -1864,7 +1864,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ('only',)
 intype  =  <class 'tuple'>
@@ -1878,7 +1878,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  (1, 2, 3)
 intype  =  <class 'tuple'>
@@ -1892,7 +1892,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ('hello', 'hi', 42)
 intype  =  <class 'tuple'>
@@ -1906,7 +1906,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  []
 intype  =  <class 'list'>
@@ -1920,7 +1920,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  [1, 2, 3]
 intype  =  <class 'list'>
@@ -1934,7 +1934,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ['hello']
 intype  =  <class 'list'>
@@ -1948,7 +1948,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ['hello', 'hi', 42]
 intype  =  <class 'list'>
@@ -1962,7 +1962,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  ['hello, hi', 'hi', "it's nice", 42]
 intype  =  <class 'list'>
@@ -1976,7 +1976,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {}
 intype  =  <class 'dict'>
@@ -1990,7 +1990,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {'a': 1, 'b': 2}
 intype  =  <class 'dict'>
@@ -2004,7 +2004,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {1: True, (2, 3): None}
 intype  =  <class 'dict'>
@@ -2018,7 +2018,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {'hello': 42, 'hi': 3.14}
 intype  =  <class 'dict'>
@@ -2032,7 +2032,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  set()
 intype  =  <class 'set'>
@@ -2046,7 +2046,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  frozenset()
 intype  =  <class 'frozenset'>
@@ -2060,7 +2060,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {1, 2, 3}
 intype  =  <class 'set'>
@@ -2074,7 +2074,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  frozenset({'a', 'b'})
 intype  =  <class 'frozenset'>
@@ -2088,7 +2088,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {10, 'a'}
 intype  =  <class 'set'>
@@ -2102,7 +2102,7 @@ result  =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_allows_empty_values_when_empty_forbidden_disabled
+Function: test_validate_object_allows_empty_values
 ------------------------------------------------------------------------
 input   =  {'list': [1, (2,), {3, 4}], 'nested_dict': {'empty_tuple': (), 'frozen': frozenset({5})}}
 intype  =  <class 'dict'>
@@ -2178,7 +2178,7 @@ result         =  True
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+Function: test_validate_object_rejects_mismatches_without_stopping
 ------------------------------------------------------------------------
 given_value    =  True
 
@@ -2201,7 +2201,7 @@ Expected type: <class 'int'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+Function: test_validate_object_rejects_mismatches_without_stopping
 ------------------------------------------------------------------------
 given_value    =  hello
 
@@ -2224,7 +2224,7 @@ Received type: <class 'tuple'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_without_stopping
+Function: test_validate_object_rejects_mismatches_without_stopping
 ------------------------------------------------------------------------
 given_value    =  hello
 
@@ -2247,7 +2247,7 @@ Expected type: <class 'type'> or <class 'tuple'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+Function: test_validate_object_rejects_mismatches_by_exiting
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -2264,7 +2264,7 @@ Expected type: <class 'int'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+Function: test_validate_object_rejects_mismatches_by_exiting
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -2281,7 +2281,7 @@ Received type: <class 'tuple'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_validate_object_rejects_mismatches_and_malformed_specs_by_exiting
+Function: test_validate_object_rejects_mismatches_by_exiting
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -2298,7 +2298,7 @@ Expected type: <class 'type'> or <class 'tuple'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path/to/workspace
 expected_dir   =  path/to/workspace
@@ -2313,7 +2313,7 @@ expected_dir   =  path/to/workspace
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path\to\workspace
 expected_dir   =  path\to\workspace
@@ -2328,7 +2328,7 @@ expected_dir   =  path\to\workspace
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path\to\workspace
 expected_dir   =  path\to\workspace
@@ -2343,7 +2343,7 @@ expected_dir   =  path\to\workspace
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_success_for_matching_directories
+Function: test_check_workspace_location_reports_matching_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  path\to\workspace
 expected_dir   =  path\to\workspace
@@ -2358,7 +2358,7 @@ expected_dir   =  path\to\workspace
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  workspace
 expected_dir   =  expected
@@ -2377,7 +2377,7 @@ Expected:  expected
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  
 expected_dir   =  expected
@@ -2397,7 +2397,7 @@ Expected type: <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  workspace
 expected_dir   =  
@@ -2417,7 +2417,7 @@ Expected type: <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  123
 expected_dir   =  expected
@@ -2436,7 +2436,7 @@ Expected type: <class 'str'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_check_workspace_location_reports_mismatch_and_exits
+Function: test_check_workspace_location_rejects_invalid_dirs
 ------------------------------------------------------------------------
 workspace_dir  =  workspace
 expected_dir   =  123
