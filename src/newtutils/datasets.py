@@ -9,8 +9,15 @@ Functions:
         seq_value: object,
         *,
         location: str = "",
-    ) -> bool
-
+        ) -> bool
+    def _sort_sequence_items(
+        data_sequence: Sequence[object],
+        *,
+        remove_duplicates: bool,
+        sort_all_as_str: bool,
+        reverse: bool,
+        location: str,
+        ) -> list[object]
     def sorting_sequence(
         data_sequence: Sequence[object],
         *,
@@ -20,7 +27,7 @@ Functions:
         reverse: bool = False,
         location: str = "",
         stop: bool = True,
-    ) -> list[object]
+        ) -> list[object]
 """
 
 from __future__ import annotations
@@ -72,6 +79,68 @@ def _is_valid_seq_value(
         location=NewtCons.add_route_to_location(location, "_is_valid_seq_value"),
         stop=False,
     )
+
+
+def _sort_sequence_items(
+        data_sequence: Sequence[object],
+        *,
+        remove_duplicates: bool,
+        sort_all_as_str: bool,
+        reverse: bool,
+        ) -> list[object]:
+    """Group, deduplicate, and sort validated sequence items."""
+    val_lists_none: list[None] = []
+    val_lists_bool: list[bool] = []
+    val_lists_int: list[int] = []
+    val_lists_float: list[float] = []
+    val_lists_str: list[str] = []
+    val_lists_tuple: list[tuple[object, ...]] = []
+    val_lists_else: list[object] = []
+
+    for item in data_sequence:
+        if sort_all_as_str:
+            val_lists_str.append(NewtCons.convert_to_str(item))
+        elif item is None:
+            val_lists_none.append(item)
+        elif type(item) is bool:
+            val_lists_bool.append(item)
+        elif type(item) is int:
+            val_lists_int.append(item)
+        elif type(item) is float:
+            val_lists_float.append(item)
+        elif type(item) is str:
+            val_lists_str.append(item)
+        elif isinstance(item, tuple):
+            val_lists_tuple.append(item)
+        else:
+            val_lists_else.append(item)
+
+    if remove_duplicates:
+        val_lists_none = list(dict.fromkeys(val_lists_none))
+        val_lists_bool = list(dict.fromkeys(val_lists_bool))
+        val_lists_int = list(dict.fromkeys(val_lists_int))
+        val_lists_float = list(dict.fromkeys(val_lists_float))
+        val_lists_str = list(dict.fromkeys(val_lists_str))
+        val_lists_tuple = list(dict.fromkeys(val_lists_tuple))
+        val_lists_else = list(dict.fromkeys(val_lists_else))
+
+    val_lists_none.sort(key=NewtCons.convert_to_str, reverse=reverse)
+    val_lists_bool.sort(key=NewtCons.convert_to_str, reverse=reverse)
+    val_lists_int.sort(reverse=reverse)
+    val_lists_float.sort(reverse=reverse)
+    val_lists_str.sort(reverse=reverse)
+    val_lists_tuple.sort(key=NewtCons.convert_to_str, reverse=reverse)
+    val_lists_else.sort(key=NewtCons.convert_to_str, reverse=reverse)
+
+    return [
+        *val_lists_none,
+        *val_lists_bool,
+        *val_lists_int,
+        *val_lists_float,
+        *val_lists_str,
+        *val_lists_tuple,
+        *val_lists_else,
+    ]
 
 
 def sorting_sequence(
@@ -178,55 +247,9 @@ def sorting_sequence(
         )
         return []
 
-    val_lists_none: list[None] = []
-    val_lists_bool: list[bool] = []
-    val_lists_int: list[int] = []
-    val_lists_float: list[float] = []
-    val_lists_str: list[str] = []
-    val_lists_tuple: list[tuple[object, ...]] = []
-    val_lists_else: list[object] = []
-
-    for item in data_sequence:
-        if sort_all_as_str:
-            val_lists_str.append(NewtCons.convert_to_str(item))
-        elif item is None:
-            val_lists_none.append(item)
-        elif type(item) is bool:
-            val_lists_bool.append(item)
-        elif type(item) is int:
-            val_lists_int.append(item)
-        elif type(item) is float:
-            val_lists_float.append(item)
-        elif type(item) is str:
-            val_lists_str.append(item)
-        elif isinstance(item, tuple):
-            val_lists_tuple.append(item)
-        else:
-            val_lists_else.append(item)
-
-    if remove_duplicates:
-        val_lists_none = list(dict.fromkeys(val_lists_none))
-        val_lists_bool = list(dict.fromkeys(val_lists_bool))
-        val_lists_int = list(dict.fromkeys(val_lists_int))
-        val_lists_float = list(dict.fromkeys(val_lists_float))
-        val_lists_str = list(dict.fromkeys(val_lists_str))
-        val_lists_tuple = list(dict.fromkeys(val_lists_tuple))
-        val_lists_else = list(dict.fromkeys(val_lists_else))
-
-    val_lists_none.sort(key=NewtCons.convert_to_str, reverse=reverse)
-    val_lists_bool.sort(key=NewtCons.convert_to_str, reverse=reverse)
-    val_lists_int.sort(reverse=reverse)
-    val_lists_float.sort(reverse=reverse)
-    val_lists_str.sort(reverse=reverse)
-    val_lists_tuple.sort(key=NewtCons.convert_to_str, reverse=reverse)
-    val_lists_else.sort(key=NewtCons.convert_to_str, reverse=reverse)
-
-    return [
-        *val_lists_none,
-        *val_lists_bool,
-        *val_lists_int,
-        *val_lists_float,
-        *val_lists_str,
-        *val_lists_tuple,
-        *val_lists_else,
-    ]
+    return _sort_sequence_items(
+        data_sequence,
+        remove_duplicates=remove_duplicates,
+        sort_all_as_str=sort_all_as_str,
+        reverse=reverse,
+    )
