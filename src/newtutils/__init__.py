@@ -18,6 +18,7 @@ from .console import (
 
 from .datasets import (
     sorting_sequence,
+    counting_sequence,
 )
 
 # ===== Metadata ====================================================== =======
@@ -26,6 +27,7 @@ __all__ = [
     "add_route_to_location",  # ----- console
     "check_workspace_location",  # ----- console
     "convert_to_str",  # ----- console
+    "counting_sequence",  # ----- datasets
     "report_error",  # ----- console
     "report_success",  # ----- console
     "sorting_sequence",  # ----- datasets
@@ -34,7 +36,7 @@ __all__ = [
 
 # ===== Project ======================================================= =======
 
-__version__ = "0.7.1"
+__version__ = "0.8.0"
 __author__ = "Anna Burova"
 __email__ = "burova.anna+git@gmail.com"
 __description__ = (

@@ -6,6 +6,26 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.8.0] Dataset Sequence Counting
+
+**Date:** 2026-10-20
+
+### Added
+
+- Add `counting_sequence()` to `newtutils.datasets` and the top-level `newtutils` API
+to count unique supported values in deterministic type order.
+- Return zero-padded frequency strings matching the width of the highest count.
+- Support string-based counting with `count_all_as_str=True`.
+
+### Notes
+
+- `counting_sequence()` supports `None`, `bool`, `int`, `float`, `str`, and nested tuples
+containing those values.
+- Set `reverse=True` to reverse values within each type group.
+- Set `forbid_empty=True` to reject empty list or tuple inputs.
+
+---
+
 ## [0.7.1] Sequence Sorting Maintenance
 
 **Date:** 2026-10-19
