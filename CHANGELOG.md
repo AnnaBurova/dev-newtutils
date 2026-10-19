@@ -6,6 +6,24 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.7.1] Sequence Sorting Maintenance
+
+**Date:** 2026-10-19
+
+### Changed
+
+- Refactor sequence sorting internals to separate grouping and sorting logic.
+- Improve parameter handling and error-message wording in sequence sorting.
+- Improve public docstrings and documentation guidance.
+
+### Notes
+
+- Public behavior remains compatible with 0.7.0.
+- The sequence sorting API continues to accept supported list or tuple values,
+preserve type-group ordering, and optionally remove duplicates or sort all values as strings.
+
+---
+
 ## [0.7.0] Dataset Sequence Utilities
 
 **Date:** 2026-10-17
