@@ -13,9 +13,8 @@ Functions:
     def _group_and_sort_sequence(
         data_sequence: Sequence[object],
         *,
-        sort_all_as_str: bool,
-        reverse: bool,
-        location: str,
+        sort_all_as_str: bool = False,
+        reverse: bool = False,
         ) -> tuple[
             list[None],
             list[bool],
@@ -91,9 +90,8 @@ def _is_valid_sequence_value(
 def _group_and_sort_sequence(
         data_sequence: Sequence[object],
         *,
-        sort_all_as_str: bool,
-        reverse: bool,
-        location: str,
+        sort_all_as_str: bool = False,
+        reverse: bool = False,
         ) -> tuple[
             list[None],
             list[bool],
@@ -112,8 +110,6 @@ def _group_and_sort_sequence(
             Whether to convert every item to a string before sorting.
         reverse (bool):
             Whether to reverse the order within each type group.
-        location (str):
-            Caller location context for error reporting.
 
     Returns:
         out (tuple):
@@ -261,7 +257,6 @@ def sorting_sequence(
         data_sequence,
         sort_all_as_str=sort_all_as_str,
         reverse=reverse,
-        location=location,
     )
 
     if remove_duplicates:
