@@ -1,5 +1,5 @@
 ============================= test session starts =============================
-platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0
+platform win32 -- Python 3.14.11, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
