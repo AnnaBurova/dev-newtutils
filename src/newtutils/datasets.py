@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Anna Burova
-"""Utilities for deterministic sequence sorting and deduplication.
+"""Utilities for deterministic sequence sorting, deduplication, and counting.
 
 Author: NewtCode Anna Burova
 Created: 2026-10
@@ -34,11 +34,21 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> list[object]
+    def counting_sequence(
+        data_sequence: Sequence[object],
+        *,
+        count_all_as_str: bool = False,
+        reverse: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> list[tuple[str, object]]
 """
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from collections import Counter
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -263,3 +273,111 @@ def sorting_sequence(
         data_groups = tuple(list(dict.fromkeys(group)) for group in data_groups)
 
     return [item for group in data_groups for item in group]
+
+
+def counting_sequence(
+        data_sequence: Sequence[object],
+        *,
+        count_all_as_str: bool = False,
+        reverse: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> list[tuple[str, object]]:
+    """## Count occurrences of each unique item in deterministic type order.
+
+    Values are grouped by exact type before counting unless
+    `count_all_as_str=True`, in which case values are converted to strings
+    and counted together.
+    Supported values include nested tuples containing
+    `None`, `bool`, `int`, `float`, and `str`.
+    Counts are returned as zero-padded strings matching the width of the
+    highest frequency count.
+
+    Args:
+        data_sequence (Sequence[object]):
+            The data sequence to process.<br>
+            Must be a list or tuple.
+        count_all_as_str (bool):
+            If True, converts all elements to strings and counts them together.<br>
+            Defaults to False.
+        reverse (bool):
+            If True, sort values in descending order within each type group.<br>
+            Defaults to False.
+        forbid_empty (bool):
+            Whether to reject an empty sequence.<br>
+            Defaults to False.
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+        stop (bool):
+            If True, raises `SystemExit(1)` when data validation fails.<br>
+            If False, reports data validation errors and returns an empty list.<br>
+            Defaults to True.
+
+    Returns:
+        out (list[tuple[str, object]]):
+            A list of `(padded_count, value)` tuples ordered by type group
+            and sorted value.
+
+    Raises:
+        SystemExit:
+            If data validation fails and `stop=True`.<br>
+            Terminates with code 1.
+
+    """
+    location = NewtCons.add_route_to_location(location, "Newt.datasets.counting_sequence")
+
+    for validate_bool in (
+        count_all_as_str,
+        reverse,
+    ):
+        NewtCons.validate_object(
+            validate_bool,
+            bool,
+            forbid_empty=False,
+            location=NewtCons.add_route_to_location(location, "validate_bool"),
+            stop=True,
+        )
+
+    if not NewtCons.validate_object(
+        data_sequence,
+        (list, tuple),
+        forbid_empty=forbid_empty,
+        location=NewtCons.add_route_to_location(location, "data_sequence"),
+        stop=stop,
+    ):
+        return []
+
+    if not all(_is_valid_sequence_value(item, location=location) for item in data_sequence):
+        NewtCons.report_error(
+            "`data_sequence` must contain only supported types",
+            f"data_sequence: {data_sequence}",
+            location=NewtCons.add_route_to_location(location, "unsupported_element"),
+            stop=stop,
+        )
+        return []
+
+    if not data_sequence:
+        return []
+
+    data_groups = _group_and_sort_sequence(
+        data_sequence,
+        sort_all_as_str=count_all_as_str,
+        reverse=reverse,
+        location=location,
+    )
+
+    counted_pairs: list[tuple[object, int]] = []
+    for group in data_groups:
+        if not group:
+            continue
+        for val, freq in Counter(group).items():
+            counted_pairs.append((val, freq))
+
+    max_width = len(str(max(freq for _, freq in counted_pairs)))
+
+    return [
+        (str(freq).zfill(max_width), val)
+        for val, freq in counted_pairs
+    ]
