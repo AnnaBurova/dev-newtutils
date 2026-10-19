@@ -302,7 +302,7 @@ def add_route_to_location(
         location: str,
         route: str,
         ) -> str:
-    """## Join a location and route using ` > `separator.
+    """## Join a location and route using the ` > ` separator.
 
     Empty values are omitted.
     Truthy non-string values are converted before joining.
