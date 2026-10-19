@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 6 items
+collecting ... collected 13 items
 
 test_datasets.py::TestSortingSequence::test_sorting_sequence_groups_and_sorts_supported_types 
 ======================================================================== START
@@ -114,5 +114,126 @@ Expected type: (<class 'list'>, <class 'tuple'>)
 
 ======================================================================== END
 PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_groups_counts_and_pads_values 
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================== 6 passed ==============================
+Function: test_counting_sequence_groups_counts_and_pads_values
+------------------------------------------------------------------------
+data_sequence  =  [2, 1, 2, 'a', 'a', True, False, None, (1,), (1,)]
+result         =  [('1', None), ('1', False), ('1', True), ('1', 1), ('2', 2), ('2', 'a'), ('2', (1,))]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_counts_mixed_types_as_strings 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_counts_mixed_types_as_strings
+------------------------------------------------------------------------
+data_sequence  =  [3, 'a', 1, '1', 3]
+result         =  [('2', '1'), ('2', '3'), ('1', 'a')]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_reverses_within_groups 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_reverses_within_groups
+------------------------------------------------------------------------
+data_sequence  =  [2, 1, 2, 'z', 'z', 'a']
+result         =  [('2', 2), ('1', 1), ('2', 'z'), ('1', 'a')]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_nested_invalid_values 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_nested_invalid_values
+------------------------------------------------------------------------
+data_sequence  =  [(1, {'unsupported': True})]
+result         =  []
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
+::: ERROR :::
+Value:         {'unsupported': True}
+Received type: <class 'dict'>
+Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+[0m
+[1m[31m
+Location: Newt.datasets.counting_sequence > unsupported_element
+::: ERROR :::
+`data_sequence` must contain only supported types
+data_sequence: [(1, {'unsupported': True})]
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_exits_for_invalid_values_by_default 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_exits_for_invalid_values_by_default
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
+::: ERROR :::
+Value:         {'unsupported': True}
+Received type: <class 'dict'>
+Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+[0m
+[1m[31m
+Location: Newt.datasets.counting_sequence > unsupported_element
+::: ERROR :::
+`data_sequence` must contain only supported types
+data_sequence: [{'unsupported': True}]
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_empty_sequence_when_requested 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_empty_sequence_when_requested
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > data_sequence > Newt.console.validate_object > is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCountingSequence::test_counting_sequence_accepts_empty_sequence 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_accepts_empty_sequence
+------------------------------------------------------------------------
+data_sequence  =  []
+result         =  []
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+
+============================= 13 passed ==============================

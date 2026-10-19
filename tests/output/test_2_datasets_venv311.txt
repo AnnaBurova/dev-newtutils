@@ -4,13 +4,20 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 6 items
+collecting ... collected 13 items
 
-test_datasets.py::TestSortingSequence::test_sorting_sequence_groups_and_sorts_supported_types PASSED [ 16%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_reverses_within_groups PASSED [ 33%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_strings_and_deduplicates PASSED [ 50%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_nested_invalid_values PASSED [ 66%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_exits_for_invalid_values_by_default PASSED [ 83%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_empty_sequence_when_requested PASSED [100%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_groups_and_sorts_supported_types PASSED [  7%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_reverses_within_groups PASSED [ 15%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_strings_and_deduplicates PASSED [ 23%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_nested_invalid_values PASSED [ 30%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_exits_for_invalid_values_by_default PASSED [ 38%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_empty_sequence_when_requested PASSED [ 46%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_groups_counts_and_pads_values PASSED [ 53%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_counts_mixed_types_as_strings PASSED [ 61%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_reverses_within_groups PASSED [ 69%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_nested_invalid_values PASSED [ 76%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_exits_for_invalid_values_by_default PASSED [ 84%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_empty_sequence_when_requested PASSED [ 92%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_accepts_empty_sequence PASSED [100%]
 
-============================== 6 passed ==============================
+============================= 13 passed ==============================
