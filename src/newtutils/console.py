@@ -492,7 +492,7 @@ def validate_object(
                 f"Value:         {obj_content_str}",
                 f"Received type: {type(obj)}",
                 f"Expected type: {expected_type}",
-                location=add_route_to_location(location, "is_empty"),
+                location=add_route_to_location(location, "value_is_empty"),
                 stop=stop,
             )
 

@@ -1213,7 +1213,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         None
@@ -1249,7 +1249,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         False
@@ -1299,7 +1299,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         
@@ -1349,7 +1349,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         0
@@ -1394,7 +1394,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         ()
@@ -1472,7 +1472,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         []
@@ -1550,7 +1550,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         {}
@@ -1614,7 +1614,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         set()
@@ -1636,7 +1636,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > is_empty
+Location: Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         frozenset()
@@ -2396,7 +2396,7 @@ expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > workspace_dir_is_wrong > Newt.console.validate_object > is_empty
+Location: Newt.console.check_workspace_location > workspace_dir_is_wrong > Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         
@@ -2416,7 +2416,7 @@ expected_dir   =
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > expected_dir_is_wrong > Newt.console.validate_object > is_empty
+Location: Newt.console.check_workspace_location > expected_dir_is_wrong > Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         
