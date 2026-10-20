@@ -547,14 +547,14 @@ def check_workspace_location(
         workspace_dir,
         str,
         forbid_empty=True,
-        location=add_route_to_location(location, "workspace_dir"),
+        location=add_route_to_location(location, "workspace_dir_is_wrong"),
     )
 
     validate_object(
         expected_dir,
         str,
         forbid_empty=True,
-        location=add_route_to_location(location, "expected_dir"),
+        location=add_route_to_location(location, "expected_dir_is_wrong"),
     )
 
     if workspace_dir == expected_dir:
@@ -565,5 +565,5 @@ def check_workspace_location(
             "Current directory does not match the expected directory.",
             f"Workspace: {workspace_dir}",
             f"Expected:  {expected_dir}",
-            location=add_route_to_location(location, "workspace_dir != expected_dir"),
+            location=add_route_to_location(location, "workspace_dir_not_expected_dir"),
         )

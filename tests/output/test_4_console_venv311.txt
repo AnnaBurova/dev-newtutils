@@ -2535,7 +2535,7 @@ expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > workspace_dir != expected_dir
+Location: Newt.console.check_workspace_location > workspace_dir_not_expected_dir
 ::: ERROR :::
 Current directory does not match the expected directory.
 Workspace: workspace
@@ -2555,7 +2555,7 @@ expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > workspace_dir > Newt.console.validate_object > is_empty
+Location: Newt.console.check_workspace_location > workspace_dir_is_wrong > Newt.console.validate_object > is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         
@@ -2576,7 +2576,7 @@ expected_dir   =
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > expected_dir > Newt.console.validate_object > is_empty
+Location: Newt.console.check_workspace_location > expected_dir_is_wrong > Newt.console.validate_object > is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         
@@ -2597,7 +2597,7 @@ expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > workspace_dir > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.console.check_workspace_location > workspace_dir_is_wrong > Newt.console.validate_object > type_obj not in expected_tuple
 ::: ERROR :::
 Value:         123
 Received type: <class 'int'>
@@ -2617,7 +2617,7 @@ expected_dir   =  123
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > expected_dir > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.console.check_workspace_location > expected_dir_is_wrong > Newt.console.validate_object > type_obj not in expected_tuple
 ::: ERROR :::
 Value:         123
 Received type: <class 'int'>
