@@ -1371,7 +1371,7 @@ result  =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > empty_type is None
+Location: Newt.console.validate_object > empty_type_not_supported
 ::: ERROR :::
 Cannot be checked for emptiness:
 This type is not supported.

@@ -479,7 +479,7 @@ def validate_object(
                     f"Value:         {obj_content_str}",
                     f"Received type: {type(obj)}",
                     f"Expected type: {expected_type}",
-                    location=add_route_to_location(location, "empty_type is None"),
+                    location=add_route_to_location(location, "empty_type_not_supported"),
                     stop=stop,
                 )
                 return False
