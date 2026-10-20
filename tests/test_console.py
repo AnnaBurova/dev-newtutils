@@ -412,16 +412,13 @@ class TestReportSuccess:
 class TestAddRouteToLocation:
     """Tests for the add_route_to_location() function."""
 
-    @pytest.mark.parametrize(
-            ("location", "route", "expected"),
-            [
-                ("Newt.console", "validate_object", "Newt.console > validate_object"),
-                ("validate_object", "", "validate_object"),
-                ("", "validate_object", "validate_object"),
-                ("", 42, "42"),
-                (42, "validate_object", "42 > validate_object"),
-            ],
-    )
+    @pytest.mark.parametrize(("location", "route", "expected"), [
+        ("Newt.console", "validate_object", "Newt.console > validate_object"),
+        ("validate_object", "", "validate_object"),
+        ("", "validate_object", "validate_object"),
+        ("", 42, "42"),
+        (42, "validate_object", "42 > validate_object"),
+    ])
     def test_add_route_to_location_combines_or_converts_values(
             self,
             location: object,
