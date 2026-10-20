@@ -1080,6 +1080,7 @@ test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[yes]
 
 Function: test_report_error_rejects_non_bool_stop
 ------------------------------------------------------------------------
+`stop` must be <class 'bool'>, got <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1091,6 +1092,7 @@ test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[1]
 
 Function: test_report_error_rejects_non_bool_stop
 ------------------------------------------------------------------------
+`stop` must be <class 'bool'>, got <class 'int'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1102,6 +1104,7 @@ test_console.py::TestReportError::test_report_error_rejects_non_bool_stop[None]
 
 Function: test_report_error_rejects_non_bool_stop
 ------------------------------------------------------------------------
+`stop` must be <class 'bool'>, got <class 'NoneType'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)

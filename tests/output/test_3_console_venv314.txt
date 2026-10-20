@@ -1012,6 +1012,7 @@ Location: tests.test_console
 
 Function: test_report_error_rejects_non_bool_stop
 ------------------------------------------------------------------------
+`stop` must be <class 'bool'>, got <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1022,6 +1023,7 @@ Function: test_report_error_rejects_non_bool_stop
 
 Function: test_report_error_rejects_non_bool_stop
 ------------------------------------------------------------------------
+`stop` must be <class 'bool'>, got <class 'int'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1032,6 +1034,7 @@ Function: test_report_error_rejects_non_bool_stop
 
 Function: test_report_error_rejects_non_bool_stop
 ------------------------------------------------------------------------
+`stop` must be <class 'bool'>, got <class 'NoneType'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
