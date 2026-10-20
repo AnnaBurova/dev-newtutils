@@ -21,6 +21,7 @@ from pathlib import Path
 import pytest
 
 from ._helpers import (
+    WRONG_BOOL,
     TEST_DATA,
     newt_print_function_name,
     newt_print_captured,
@@ -74,7 +75,7 @@ class TestConvertToStr:
         assert captured.err.count("::: ERROR :::") == 0
 
 
-    @pytest.mark.parametrize(("invalid_example"), ["yes", 1, None])
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_convert_to_str_rejects_non_bool_recursive(
             self,
             invalid_example: object,
@@ -196,7 +197,7 @@ class TestReportError:
         assert expected_str in captured.err
 
 
-    @pytest.mark.parametrize(("invalid_example"), ["yes", 1, None])
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_report_error_rejects_non_bool_stop(
             self,
             invalid_example: object,
@@ -363,7 +364,7 @@ class TestReportSuccess:
         assert "\n::: SUCCESS :::\nDone.\n" in captured.out
 
 
-    @pytest.mark.parametrize(("invalid_example"), ["yes", 1, None])
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_report_success_rejects_non_bool_add_symbols(
             self,
             invalid_example: object,
@@ -547,7 +548,7 @@ class TestValidateObject:
         assert captured.err.count("::: ERROR :::") == 0
 
 
-    @pytest.mark.parametrize(("invalid_example"), ["yes", 1, None])
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_validate_object_rejects_non_bool_forbid_empty(
             self,
             invalid_example: object,
