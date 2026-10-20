@@ -444,7 +444,7 @@ def validate_object(
             f"Value:         {obj_content_str}",
             f"Received type: {type(obj)}",
             f"Expected type: {expected_type}",
-            location=add_route_to_location(location, "type_obj not in expected_tuple"),
+            location=add_route_to_location(location, "type_not_in_expected_tuple"),
             stop=stop,
         )
         return False

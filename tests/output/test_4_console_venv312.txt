@@ -2349,7 +2349,7 @@ result         =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         True
 Received type: <class 'bool'>
@@ -2415,7 +2415,7 @@ Function: test_validate_object_rejects_mismatches_by_exiting
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         True
 Received type: <class 'bool'>
@@ -2597,7 +2597,7 @@ expected_dir   =  expected
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > workspace_dir_is_wrong > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.console.check_workspace_location > workspace_dir_is_wrong > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         123
 Received type: <class 'int'>
@@ -2617,7 +2617,7 @@ expected_dir   =  123
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.check_workspace_location > expected_dir_is_wrong > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.console.check_workspace_location > expected_dir_is_wrong > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         123
 Received type: <class 'int'>
