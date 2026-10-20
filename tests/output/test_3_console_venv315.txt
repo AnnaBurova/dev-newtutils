@@ -461,6 +461,7 @@ outtype  =  <class 'str'>
 
 Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
+`recursive` must be <class 'bool'>, got <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -471,6 +472,7 @@ Function: test_convert_to_str_rejects_non_bool_recursive
 
 Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
+`recursive` must be <class 'bool'>, got <class 'int'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -481,6 +483,7 @@ Function: test_convert_to_str_rejects_non_bool_recursive
 
 Function: test_convert_to_str_rejects_non_bool_recursive
 ------------------------------------------------------------------------
+`recursive` must be <class 'bool'>, got <class 'NoneType'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
