@@ -1103,6 +1103,7 @@ Done.
 
 Function: test_report_success_rejects_non_bool_add_symbols
 ------------------------------------------------------------------------
+`add_symbols` must be <class 'bool'>, got <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1113,6 +1114,7 @@ Function: test_report_success_rejects_non_bool_add_symbols
 
 Function: test_report_success_rejects_non_bool_add_symbols
 ------------------------------------------------------------------------
+`add_symbols` must be <class 'bool'>, got <class 'int'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -1123,6 +1125,7 @@ Function: test_report_success_rejects_non_bool_add_symbols
 
 Function: test_report_success_rejects_non_bool_add_symbols
 ------------------------------------------------------------------------
+`add_symbols` must be <class 'bool'>, got <class 'NoneType'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
