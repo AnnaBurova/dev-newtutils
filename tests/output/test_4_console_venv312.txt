@@ -2397,7 +2397,7 @@ result         =  False
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > type(expected_type)
+Location: Newt.console.validate_object > expected_type_not_in
 ::: ERROR :::
 Value:         []
 Received type: <class 'list'>
@@ -2451,7 +2451,7 @@ Function: test_validate_object_rejects_mismatches_by_exiting
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.console.validate_object > type(expected_type)
+Location: Newt.console.validate_object > expected_type_not_in
 ::: ERROR :::
 Value:         []
 Received type: <class 'list'>
