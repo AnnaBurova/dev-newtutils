@@ -114,7 +114,7 @@ class TestConvertToStr:
         assert captured.err.count("::: ERROR :::") == 0
 
 
-    @pytest.mark.parametrize(("given_value", "expected_str", "is_valid"), [
+    @pytest.mark.parametrize(("given_value", "expected_str", "recursive"), [
         ("hello", "'hello'", True),
         ("hello", "hello", False),
         ("it's nice", "\"it's nice\"", True),
@@ -124,17 +124,17 @@ class TestConvertToStr:
             self,
             given_value: object,
             expected_str: str,
-            is_valid: bool,
+            recursive: bool,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure convert_to_str() applies repr() to strings when recursive=True."""
         func_name = newt_print_function_name()
 
-        result = NewtCons.convert_to_str(given_value, recursive=is_valid)
+        result = NewtCons.convert_to_str(given_value, recursive=recursive)
         assert result == expected_str
         assert type(result) is str
 
-        print("recursive  = ", is_valid)
+        print("recursive  = ", recursive)
         print()
         print("input      = ", given_value)
         print("intype     = ", type(given_value))
