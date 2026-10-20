@@ -2270,6 +2270,7 @@ test_console.py::TestValidateObject::test_validate_object_rejects_non_bool_forbi
 
 Function: test_validate_object_rejects_non_bool_forbid_empty
 ------------------------------------------------------------------------
+`forbid_empty` must be <class 'bool'>, got <class 'str'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -2281,6 +2282,7 @@ test_console.py::TestValidateObject::test_validate_object_rejects_non_bool_forbi
 
 Function: test_validate_object_rejects_non_bool_forbid_empty
 ------------------------------------------------------------------------
+`forbid_empty` must be <class 'bool'>, got <class 'int'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -2292,6 +2294,7 @@ test_console.py::TestValidateObject::test_validate_object_rejects_non_bool_forbi
 
 Function: test_validate_object_rejects_non_bool_forbid_empty
 ------------------------------------------------------------------------
+`forbid_empty` must be <class 'bool'>, got <class 'NoneType'>
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)

@@ -575,6 +575,7 @@ class TestValidateObject:
         assert exc_info.type is TypeError
         assert exc_info.match(r"`forbid_empty` must be <class 'bool'>, got <class '\w+'>")
         assert str(exc_info.value) == f"`forbid_empty` must be {bool}, got {type(invalid_example)}"
+        print(str(exc_info.value))
 
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
@@ -583,6 +584,8 @@ class TestValidateObject:
             "\n"
             f"Function: {func_name}\n"
             f"{'-' * 72}"
+            "\n"
+            f"{exc_info.value!s}"
             "\n"
         )
 
