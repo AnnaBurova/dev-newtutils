@@ -410,7 +410,7 @@ def validate_object(
             f"Value:         {expected_type}",
             f"Received type: {type(expected_type)}",
             f"Expected type: {type} or {tuple}",
-            location=add_route_to_location(location, "expected_type_not_in"),
+            location=add_route_to_location(location, "expected_type_not_type_or_tuple"),
             stop=stop,
         )
         return False
