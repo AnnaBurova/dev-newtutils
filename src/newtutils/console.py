@@ -383,7 +383,7 @@ def validate_object(
         ```python
         result = NewtCons.validate_object(
             "hello",
-            (str, int),
+            (int, str),
             forbid_empty=True,
             location=f"{__file__} > {__name__}",
             stop=False,
@@ -461,9 +461,9 @@ def validate_object(
 
         else:
             type_lookup = {
-                str: lambda item: not item.strip(),
                 int: lambda item: item == 0,
                 float: lambda item: item == 0.0,
+                str: lambda item: not item.strip(),
                 tuple: lambda item: not item,
                 list: lambda item: not item,
                 dict: lambda item: not item,
