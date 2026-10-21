@@ -349,6 +349,9 @@ def counting_sequence(
     ):
         return []
 
+    if not data_sequence:
+        return []
+
     if not all(_is_valid_sequence_value(item, location=location) for item in data_sequence):
         NewtCons.report_error(
             "`data_sequence` must contain only supported types",
@@ -356,9 +359,6 @@ def counting_sequence(
             location=NewtCons.add_route_to_location(location, "unsupported_element"),
             stop=stop,
         )
-        return []
-
-    if not data_sequence:
         return []
 
     data_groups = _group_and_sort_sequence(
