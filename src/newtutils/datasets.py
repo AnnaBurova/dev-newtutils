@@ -368,7 +368,6 @@ def counting_sequence(
         data_sequence,
         sort_all_as_str=count_all_as_str,
         reverse=reverse,
-        location=location,
     )
 
     counted_pairs: list[tuple[object, int]] = []
