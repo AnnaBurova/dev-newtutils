@@ -253,6 +253,9 @@ def sorting_sequence(
     ):
         return []
 
+    if not data_sequence:
+        return []
+
     # Ensure every item has a supported type.
     if not all(_is_valid_sequence_value(item, location=location) for item in data_sequence):
         NewtCons.report_error(
