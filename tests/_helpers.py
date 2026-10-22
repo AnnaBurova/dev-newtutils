@@ -16,6 +16,7 @@ Classes:
 Constants:
     CAPTURE_RESULT_LENGTH: int
     WRONG_BOOL: list[object]
+    TEST_LIST: list[object]
     TEST_DATA: list[tuple[object, str, bool]]
 
 Functions:
@@ -53,6 +54,23 @@ class CustomObject:
 CAPTURE_RESULT_LENGTH: int = 2
 
 WRONG_BOOL: list[object] = ["yes", 1, None]
+
+TEST_LIST: list[object] = [
+    "z",
+    2.5,
+    "True",
+    (2,),
+    True,
+    2,
+    None,
+    "a",
+    "2",
+    1.5,
+    (1,),
+    "a",
+    False,
+    1,
+]
 
 # Tuple elements: given_value, expected_str, is_valid
 TEST_DATA: list[tuple[object, str, bool]] = [
