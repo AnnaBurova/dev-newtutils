@@ -1067,7 +1067,7 @@ class TestCountValuesByPosition:
             self,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure forbid_empty reports an empty input and returns an empty list."""
+        """Ensure forbid_empty reports an empty input and returns an empty dict."""
         func_name = newt_print_function_name()
 
         result = NewtData.count_values_by_position(
@@ -1163,11 +1163,11 @@ class TestCountValuesByPosition:
         assert captured.err.count("::: ERROR :::") == 1
 
 
-    def test_count_values_by_position_rejects_non_sequence_rows(
+    def test_count_values_by_position_rejects_non_list_or_tuple_rows(
             self,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure count_values_by_position() rejects rows that are not sequences."""
+        """Ensure count_values_by_position() rejects rows that are not list or tuple."""
         func_name = newt_print_function_name()
 
         data_sequence = [
@@ -1211,7 +1211,7 @@ class TestCountValuesByPosition:
             self,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure count_values_by_position() rejects a position outside the rows."""
+        """Ensure count_values_by_position() rejects a position outside the row range."""
         func_name = newt_print_function_name()
 
         with pytest.raises(SystemExit) as exc_info:

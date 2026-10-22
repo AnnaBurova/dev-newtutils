@@ -127,7 +127,7 @@ class TestConvertToStr:
             recursive: bool,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure convert_to_str() applies repr() to strings when recursive=True."""
+        """Ensure convert_to_str() applies repr() only when recursive=True."""
         func_name = newt_print_function_name()
 
         result = NewtCons.convert_to_str(given_value, recursive=recursive)
@@ -601,7 +601,7 @@ class TestValidateObject:
     def test_validate_object_accepts_exact_type_from_allowed_tuple(
             self,
             given_value: object,
-            expected_type: tuple,
+            expected_type: tuple[type, ...],
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure validate_object() accepts an exact type from an allowed tuple."""
@@ -645,7 +645,7 @@ class TestValidateObject:
     def test_validate_object_rejects_mismatches_without_stopping(
             self,
             given_value: object,
-            expected_type: tuple,
+            expected_type: object,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure validate_object() rejects mismatches and malformed type specs."""
@@ -653,7 +653,7 @@ class TestValidateObject:
 
         result = NewtCons.validate_object(
             given_value,
-            expected_type,
+            expected_type,  # pyright: ignore[reportArgumentType]
             stop=False,
         )
         assert result is False
@@ -690,7 +690,7 @@ class TestValidateObject:
     def test_validate_object_rejects_mismatches_by_exiting(
             self,
             given_value: object,
-            expected_type: tuple,
+            expected_type: object,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure validate_object() rejects mismatches and malformed type specs."""
@@ -699,7 +699,7 @@ class TestValidateObject:
         with pytest.raises(SystemExit) as exc_info:
             NewtCons.validate_object(
                 given_value,
-                expected_type,
+                expected_type,  # pyright: ignore[reportArgumentType]
                 stop=True,
             )
         assert exc_info.type is SystemExit

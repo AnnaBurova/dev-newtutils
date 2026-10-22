@@ -439,15 +439,21 @@ def _extract_column_values(
         data_sequence (Sequence[Sequence[object]]):
             The sequence of rows to validate.
         position (int):
-            The zero-based column position to extract.
+            The zero-based column position to extract.<br>
+            Defaults to 0.
         count_all_as_str (bool):
-            Whether to skip exact-type validation for selected values.
+            Whether to skip exact-type validation for selected values.<br>
+            Defaults to False.
         forbid_empty (bool):
-            Whether to reject empty rows.
+            Whether to reject empty rows.<br>
+            Defaults to False.
         location (str):
-            Caller location context for error reporting.
+            Caller location context for error reporting.<br>
+            Defaults to an empty string.
         stop (bool):
-            Whether validation failures should return None after reporting.
+            If True, raise `SystemExit(1)` for validation failures.<br>
+            If False, report validation failures and return None.<br>
+            Defaults to True.
 
     Returns:
         out (list[object] | None):
@@ -560,8 +566,8 @@ def count_values_by_position(
             Additional context to include in error locations.<br>
             Defaults to an empty string.
         stop (bool):
-            If True, raise `SystemExit(1)` for row validation failures.<br>
-            If False, report row validation failures and return an empty dict.<br>
+            If True, raise `SystemExit(1)` for input validation failures.<br>
+            If False, report input validation failures and return an empty dict.<br>
             Defaults to True.
 
     Returns:
@@ -571,7 +577,8 @@ def count_values_by_position(
     Raises:
         SystemExit:
             If input validation fails and `stop=True`.<br>
-            Invalid option types, position, and unsupported values always terminate.
+            Invalid option types, position, and unsupported values always terminate.<br>
+            Terminates with code 1.
 
     Examples:
         ```python
