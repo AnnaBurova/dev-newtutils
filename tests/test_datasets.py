@@ -299,6 +299,7 @@ class TestSortingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -352,6 +353,7 @@ class TestSortingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -403,6 +405,7 @@ class TestSortingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -455,6 +458,7 @@ class TestSortingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -508,6 +512,7 @@ class TestSortingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -767,6 +772,7 @@ class TestCountingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -817,6 +823,7 @@ class TestCountingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -869,6 +876,7 @@ class TestCountingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
@@ -920,6 +928,7 @@ class TestCountingSequence:
         ]
         assert result is not TEST_LIST
         assert original == TEST_LIST
+        assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
         print("result         = ", result)
