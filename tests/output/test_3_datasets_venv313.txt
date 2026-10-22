@@ -3,66 +3,22 @@ platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 13 items
+collected 32 items
 
 test_datasets.py 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_groups_and_sorts_supported_types
+Function: test_sorting_sequence_rejects_non_bool_sort_all_as_str
 ------------------------------------------------------------------------
-data_sequence  =  ['z', 2.5, (2,), True, 2, None, 'a', 1.5, (1,), False, 1]
-result         =  [None, False, True, 1, 2, 1.5, 2.5, 'a', 'z', (1,), (2,)]
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_sorting_sequence_reverses_within_groups
-------------------------------------------------------------------------
-data_sequence  =  [False, True, 1, 2, 'a', 'z', (1,), (2,)]
-result         =  [True, False, 2, 1, 'z', 'a', (2,), (1,)]
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_sorting_sequence_sorts_strings_and_deduplicates
-------------------------------------------------------------------------
-data_sequence  =  [3, 'a', 1, 'a', '3']
-result         =  ['1', '3', 'a']
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_sorting_sequence_rejects_nested_invalid_values
-------------------------------------------------------------------------
-data_sequence  =  [(1, {'unsupported': True})]
-result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.sorting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
-Value:         {'unsupported': True}
-Received type: <class 'dict'>
-Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
-[0m
-[1m[31m
-Location: Newt.datasets.sorting_sequence > unsupported_element
-::: ERROR :::
-`data_sequence` must contain only supported types
-data_sequence: [(1, {'unsupported': True})]
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
 [0m
 
 ======================================================================== END
@@ -70,22 +26,135 @@ data_sequence: [(1, {'unsupported': True})]
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_exits_for_invalid_values_by_default
+Function: test_sorting_sequence_rejects_non_bool_sort_all_as_str
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.sorting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
-Value:         {'unsupported': True}
-Received type: <class 'dict'>
-Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
 [0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_sort_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.sorting_sequence > unsupported_element
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
-`data_sequence` must contain only supported types
-data_sequence: [{'unsupported': True}]
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_remove_duplicates
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_remove_duplicates
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_remove_duplicates
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
 [0m
 
 ======================================================================== END
@@ -98,7 +167,7 @@ Function: test_sorting_sequence_rejects_empty_sequence_when_requested
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.sorting_sequence > data_sequence > Newt.console.validate_object > is_empty
+Location: Newt.datasets.sorting_sequence > data_sequence > Newt.console.validate_object > value_is_empty
 ::: ERROR :::
 Value must not be empty
 Value:         []
@@ -111,10 +180,8 @@ Expected type: (<class 'list'>, <class 'tuple'>)
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_groups_counts_and_pads_values
+Function: test_sorting_sequence_rejects_empty_sequence_by_default
 ------------------------------------------------------------------------
-data_sequence  =  [2, 1, 2, 'a', 'a', True, False, None, (1,), (1,)]
-result         =  [('1', None), ('1', False), ('1', True), ('1', 1), ('2', 2), ('2', 'a'), ('2', (1,))]
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
@@ -123,38 +190,250 @@ result         =  [('1', None), ('1', False), ('1', True), ('1', 1), ('2', 2), (
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_counts_mixed_types_as_strings
+Function: test_sorting_sequence_exits_for_invalid_values_by_default
 ------------------------------------------------------------------------
-data_sequence  =  [3, 'a', 1, '1', 3]
-result         =  [('2', '1'), ('2', '3'), ('1', 'a')]
 
 ----------------------------------------------------- captured.err -----
-(no stderr captured)
+[1m[31m
+Location: Newt.datasets.sorting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         {'unsupported': True}
+Received type: <class 'dict'>
+Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_sequence > unsupported_element
+::: ERROR :::
+`data_sequence` must contain only supported types
+data_sequence: [(1, {'unsupported': True})]
+[0m
+
 ======================================================================== END
 .
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_reverses_within_groups
-------------------------------------------------------------------------
-data_sequence  =  [2, 1, 2, 'z', 'z', 'a']
-result         =  [('2', 2), ('1', 1), ('2', 'z'), ('1', 'a')]
-
------------------------------------------------------ captured.err -----
-(no stderr captured)
-======================================================================== END
-.
-======================================================================== START
------------------------------------------------------ captured.out -----
-
-Function: test_counting_sequence_rejects_nested_invalid_values
+Function: test_sorting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
 data_sequence  =  [(1, {'unsupported': True})]
 result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.counting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.datasets.sorting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         {'unsupported': True}
+Received type: <class 'dict'>
+Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float'>, <class 'str'>)
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_sequence > unsupported_element
+::: ERROR :::
+`data_sequence` must contain only supported types
+data_sequence: [(1, {'unsupported': True})]
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_groups_and_sorts_supported_types
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  [None, False, True, 1, 2, 1.5, 2.5, '2', 'True', 'a', 'a', 'z', (1,), (2,)]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_sorts_strings
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  ['(1,)', '(2,)', '1', '1.5', '2', '2', '2.5', 'False', 'None', 'True', 'True', 'a', 'a', 'z']
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_sorts_strings_and_deduplicates
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  ['(1,)', '(2,)', '1', '1.5', '2', '2.5', 'False', 'None', 'True', 'a', 'z']
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_reverses_within_groups
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  ['z', 'a', 'True', 'None', 'False', '2.5', '2', '1.5', '1', '(2,)', '(1,)']
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_sequence_reverses_within_groups2
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  [None, True, False, 2, 1, 2.5, 1.5, 'z', 'a', 'True', '2', (2,), (1,)]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_non_bool_count_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_non_bool_count_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_non_bool_count_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_empty_sequence_when_requested
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > data_sequence > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_rejects_empty_sequence_by_default
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_exits_for_invalid_values_by_default
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.counting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         {'unsupported': True}
 Received type: <class 'dict'>
@@ -172,12 +451,14 @@ data_sequence: [(1, {'unsupported': True})]
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_exits_for_invalid_values_by_default
+Function: test_counting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
+data_sequence  =  [(1, {'unsupported': True})]
+result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.counting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_obj not in expected_tuple
+Location: Newt.datasets.counting_sequence > _is_valid_sequence_value > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         {'unsupported': True}
 Received type: <class 'dict'>
@@ -187,7 +468,7 @@ Expected type: (<class 'NoneType'>, <class 'bool'>, <class 'int'>, <class 'float
 Location: Newt.datasets.counting_sequence > unsupported_element
 ::: ERROR :::
 `data_sequence` must contain only supported types
-data_sequence: [{'unsupported': True}]
+data_sequence: [(1, {'unsupported': True})]
 [0m
 
 ======================================================================== END
@@ -195,32 +476,50 @@ data_sequence: [{'unsupported': True}]
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_rejects_empty_sequence_when_requested
+Function: test_counting_sequence_groups_counts_and_pads_values
 ------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  [('1', None), ('1', False), ('1', True), ('1', 1), ('1', 2), ('1', 1.5), ('1', 2.5), ('1', '2'), ('1', 'True'), ('2', 'a'), ('1', 'z'), ('1', (1,)), ('1', (2,))]
 
 ----------------------------------------------------- captured.err -----
-[1m[31m
-Location: Newt.datasets.counting_sequence > data_sequence > Newt.console.validate_object > is_empty
-::: ERROR :::
-Value must not be empty
-Value:         []
-Received type: <class 'list'>
-Expected type: (<class 'list'>, <class 'tuple'>)
-[0m
-
+(no stderr captured)
 ======================================================================== END
 .
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_accepts_empty_sequence
+Function: test_counting_sequence_counts_mixed_types_as_strings
 ------------------------------------------------------------------------
-data_sequence  =  []
-result         =  []
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  [('1', '(1,)'), ('1', '(2,)'), ('1', '1'), ('1', '1.5'), ('2', '2'), ('1', '2.5'), ('1', 'False'), ('1', 'None'), ('2', 'True'), ('2', 'a'), ('1', 'z')]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_reverses_within_groups
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  [('1', None), ('1', True), ('1', False), ('1', 2), ('1', 1), ('1', 2.5), ('1', 1.5), ('1', 'z'), ('2', 'a'), ('1', 'True'), ('1', '2'), ('1', (2,)), ('1', (1,))]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_counting_sequence_reverses_within_groups2
+------------------------------------------------------------------------
+data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
+result         =  [('1', 'z'), ('2', 'a'), ('2', 'True'), ('1', 'None'), ('1', 'False'), ('1', '2.5'), ('2', '2'), ('1', '1.5'), ('1', '1'), ('1', '(2,)'), ('1', '(1,)')]
 
 ----------------------------------------------------- captured.err -----
 (no stderr captured)
 ======================================================================== END
 .
 
-============================= 13 passed ==============================
+============================= 32 passed ==============================

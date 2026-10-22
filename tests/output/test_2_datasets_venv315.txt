@@ -4,20 +4,39 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 13 items
+collecting ... collected 32 items
 
-test_datasets.py::TestSortingSequence::test_sorting_sequence_groups_and_sorts_supported_types PASSED [  7%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_reverses_within_groups PASSED [ 15%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_strings_and_deduplicates PASSED [ 23%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_nested_invalid_values PASSED [ 30%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_exits_for_invalid_values_by_default PASSED [ 38%]
-test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_empty_sequence_when_requested PASSED [ 46%]
-test_datasets.py::TestCountingSequence::test_counting_sequence_groups_counts_and_pads_values PASSED [ 53%]
-test_datasets.py::TestCountingSequence::test_counting_sequence_counts_mixed_types_as_strings PASSED [ 61%]
-test_datasets.py::TestCountingSequence::test_counting_sequence_reverses_within_groups PASSED [ 69%]
-test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_nested_invalid_values PASSED [ 76%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[yes] PASSED [  3%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[1] PASSED [  6%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[None] PASSED [  9%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_remove_duplicates[yes] PASSED [ 12%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_remove_duplicates[1] PASSED [ 15%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_remove_duplicates[None] PASSED [ 18%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_reverse[yes] PASSED [ 21%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_reverse[1] PASSED [ 25%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_reverse[None] PASSED [ 28%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_empty_sequence_when_requested PASSED [ 31%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_empty_sequence_by_default PASSED [ 34%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_exits_for_invalid_values_by_default PASSED [ 37%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_nested_invalid_values PASSED [ 40%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_groups_and_sorts_supported_types PASSED [ 43%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_strings PASSED [ 46%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_sorts_strings_and_deduplicates PASSED [ 50%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_reverses_within_groups PASSED [ 53%]
+test_datasets.py::TestSortingSequence::test_sorting_sequence_reverses_within_groups2 PASSED [ 56%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_non_bool_count_all_as_str[yes] PASSED [ 59%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_non_bool_count_all_as_str[1] PASSED [ 62%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_non_bool_count_all_as_str[None] PASSED [ 65%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_non_bool_reverse[yes] PASSED [ 68%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_non_bool_reverse[1] PASSED [ 71%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_non_bool_reverse[None] PASSED [ 75%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_empty_sequence_when_requested PASSED [ 78%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_empty_sequence_by_default PASSED [ 81%]
 test_datasets.py::TestCountingSequence::test_counting_sequence_exits_for_invalid_values_by_default PASSED [ 84%]
-test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_empty_sequence_when_requested PASSED [ 92%]
-test_datasets.py::TestCountingSequence::test_counting_sequence_accepts_empty_sequence PASSED [100%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_nested_invalid_values PASSED [ 87%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_groups_counts_and_pads_values PASSED [ 90%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_counts_mixed_types_as_strings PASSED [ 93%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_reverses_within_groups PASSED [ 96%]
+test_datasets.py::TestCountingSequence::test_counting_sequence_reverses_within_groups2 PASSED [100%]
 
-============================= 13 passed ==============================
+============================= 32 passed ==============================
