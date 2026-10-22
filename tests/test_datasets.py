@@ -8,6 +8,7 @@ Module: datasets
 Functions:
 - sorting_sequence
 - counting_sequence
+- count_values_by_position
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from ._helpers import (
     newt_print_captured,
 )
 
+import newtutils.console as NewtCons
 import newtutils.datasets as NewtData
 
 
@@ -931,6 +933,604 @@ class TestCountingSequence:
         assert id(original) != id(TEST_LIST)
 
         print("data_sequence  = ", TEST_LIST)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+class TestCountValuesByPosition:
+    """Tests for the count_values_by_position() function."""
+
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
+    def test_count_values_by_position_rejects_non_bool_count_all_as_str(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() requires a real bool for count_all_as_str."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.count_values_by_position(
+                [["hello"]],
+                count_all_as_str=invalid_example,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
+    def test_count_values_by_position_rejects_non_bool_sort_by_amount(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() requires a real bool for sort_by_amount."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.count_values_by_position(
+                [["hello"]],
+                sort_by_amount=invalid_example,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
+    def test_count_values_by_position_rejects_non_bool_reverse(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() requires a real bool for reverse."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.count_values_by_position(
+                [["hello"]],
+                reverse=invalid_example,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_rejects_empty_when_requested(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure forbid_empty reports an empty input and returns an empty list."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.count_values_by_position(
+            [],
+            forbid_empty=True,
+            stop=False,
+        )
+        assert result == {}
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_allows_empty_if_not_forbidden(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() allows an empty sequence when forbid_empty=False."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.count_values_by_position(
+            [],
+            forbid_empty=False,
+            stop=False,
+        )
+        assert result == {}
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize(("invalid_example"), ["1", True, None])
+    def test_count_values_by_position_rejects_non_int_position(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() requires a real int for position."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.count_values_by_position(
+                [["hello"]],
+                position=invalid_example,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_rejects_non_sequence_rows(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() rejects rows that are not sequences."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            "a",
+            "b",
+            "a",
+        ]
+        original = data_sequence.copy()
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            position=0,
+            stop=False,
+        )
+
+        assert result == {}
+        assert original == data_sequence
+        assert id(original) != id(data_sequence)
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_rejects_position_out_of_range(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() rejects a position outside the rows."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.count_values_by_position(
+                [["hello"]],
+                position=10,
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_rejects_mixed_row_types(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() rejects rows with mixed container types."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            ("a", 10),
+            ["b", 20],
+            ["a", 30],
+        ]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            stop=False,
+        )
+
+        assert result == {}
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_rejects_unequal_row_lengths(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() rejects rows with unequal lengths."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            ["a", 10, 35],
+            ["b", 20],
+            ["a", 30],
+        ]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            stop=False,
+        )
+
+        assert result == {}
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_rejects_mixed_selected_types(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() rejects mixed selected value types."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            ["a", "10"],
+            ["b", 20],
+            ["a", 30],
+        ]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            position=1,
+            stop=False,
+        )
+
+        assert result == {}
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
+    def test_count_values_by_position_counts_selected_column(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() counts values at the selected position."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            ["c", 40],
+            ["a", 10],
+            ["b", 20],
+            ["b", 20],
+            ["b", 20],
+            ["b", 20],
+            ["a", 30],
+        ]
+        original = [row.copy() for row in data_sequence]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            position=0,
+        )
+
+        assert NewtCons.convert_to_str(result) == "{'a': 2, 'b': 4, 'c': 1}"
+        assert original == data_sequence
+        assert id(original) != id(data_sequence)
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_count_values_by_position_sorts_by_amount(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure count_values_by_position() sorts frequency from highest to lowest."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            ["c", 40],
+            ["a", 10],
+            ["b", 20],
+            ["b", 20],
+            ["b", 20],
+            ["b", 20],
+            ["a", 30],
+        ]
+        original = [row.copy() for row in data_sequence]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            sort_by_amount=True,
+            position=0,
+        )
+
+        assert NewtCons.convert_to_str(result) == "{'b': 4, 'a': 2, 'c': 1}"
+        assert original == data_sequence
+        assert id(original) != id(data_sequence)
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_count_values_by_position_sorts_amount_and_reverses(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure reverse changes the frequency sort to ascending order."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            ["c", 40],
+            ["a", 10],
+            ["b", 20],
+            ["b", 20],
+            ["b", 20],
+            ["b", 20],
+            ["a", 30],
+        ]
+        original = [row.copy() for row in data_sequence]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            sort_by_amount=True,
+            reverse=True,
+            position=0,
+        )
+
+        assert NewtCons.convert_to_str(result) == "{'c': 1, 'a': 2, 'b': 4}"
+        assert original == data_sequence
+        assert id(original) != id(data_sequence)
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_count_values_by_position_counts_mixed_as_strings(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure string mode combines equal representations from mixed types."""
+        func_name = newt_print_function_name()
+
+        data_sequence = [
+            [1],
+            [True],
+            [1],
+            ["1"],
+        ]
+        original = [row.copy() for row in data_sequence]
+
+        result = NewtData.count_values_by_position(
+            data_sequence,
+            count_all_as_str=True,
+        )
+
+        assert NewtCons.convert_to_str(result) == "{'1': 3, 'True': 1}"
+        assert original == data_sequence
+        assert id(original) != id(data_sequence)
+
+        print("data_sequence  = ", data_sequence)
         print("result         = ", result)
 
         captured = capsys.readouterr()
