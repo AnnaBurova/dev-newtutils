@@ -245,6 +245,7 @@ def sorting_sequence(
     Raises:
         SystemExit:
             If data validation fails and `stop=True`.<br>
+            Invalid option types always terminate.<br>
             Terminates with code 1.
 
     Examples:
@@ -357,6 +358,7 @@ def counting_sequence(
     Raises:
         SystemExit:
             If data validation fails and `stop=True`.<br>
+            Invalid option types always terminate.<br>
             Terminates with code 1.
 
     Examples:
@@ -452,6 +454,11 @@ def _extract_column_values(
             The selected values,<br>
             or None when validation fails.
 
+    Raises:
+        SystemExit:
+            If `position` is outside the first row.<br>
+            Terminates with code 1.
+
     """
     first_row = data_sequence[0]
     if not NewtCons.validate_object(
@@ -525,9 +532,9 @@ def count_values_by_position(
         ) -> dict[object, int]:
     """## Count values at a position in a sequence of uniform rows.
 
-    The outer sequence and every row must use the same exact container type.
-    Rows must have equal lengths. When `count_all_as_str=False`, every selected
-    value must have the same exact supported type.
+    The outer sequence must be a list or tuple.
+    Every row must use the same exact container type and have an equal length.
+    When `count_all_as_str=False`, every selected value must have the same exact supported type.
 
     Args:
         data_sequence (Sequence[Sequence[object]]):
@@ -540,7 +547,7 @@ def count_values_by_position(
             If True, convert selected values to strings before counting.<br>
             Defaults to False.
         sort_by_amount (bool):
-            If True, sort results by frequency in ascending order.<br>
+            If True, sort results by frequency in descending order (most frequent first).<br>
             Defaults to False.
         reverse (bool):
             If True, reverse the final result order.<br>
@@ -563,7 +570,7 @@ def count_values_by_position(
     Raises:
         SystemExit:
             If input validation fails and `stop=True`.<br>
-            Invalid position and unsupported values always terminate.
+            Invalid option types, position, and unsupported values always terminate.
 
     Examples:
         ```python
