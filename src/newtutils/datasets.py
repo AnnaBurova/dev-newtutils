@@ -43,6 +43,34 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> list[tuple[str, object]]
+    def _extract_column_values(
+        data_sequence: Sequence[Sequence[object]],
+        position: int = 0,
+        *,
+        count_all_as_str: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> list[object] | None
+    def _sort_counted_items(
+        counted_items: list[tuple[object, int]],
+        *,
+        sort_by_amount: bool = False,
+        sort_by_name: bool = False,
+        reverse: bool = False,
+        ) -> list[tuple[object, int]]
+    def count_values_by_position(
+        data_sequence: Sequence[Sequence[object]],
+        position: int = 0,
+        *,
+        count_all_as_str: bool = False,
+        sort_by_amount: bool = False,
+        sort_by_name: bool = False,
+        reverse: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> dict[object, int]
 """
 
 from __future__ import annotations
@@ -400,3 +428,271 @@ def counting_sequence(
         (str(freq).zfill(max_width), val)
         for val, freq in counted_pairs
     ]
+
+
+def _extract_column_values(
+        data_sequence: Sequence[Sequence[object]],
+        position: int = 0,
+        *,
+        count_all_as_str: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> list[object] | None:
+    """## Validate uniform rows and extract values at a selected position.
+
+    Args:
+        data_sequence (Sequence[Sequence[object]]):
+            The sequence of rows to validate.
+        position (int):
+            The zero-based column position to extract.
+        count_all_as_str (bool):
+            Whether to skip exact-type validation for selected values.
+        forbid_empty (bool):
+            Whether to reject empty rows.
+        location (str):
+            Caller location context for error reporting.
+        stop (bool):
+            Whether validation failures should return None after reporting.
+
+    Returns:
+        out (list[object] | None):
+            The selected values,<br>
+            or None when validation fails.
+
+    """
+    first_row = data_sequence[0]
+    if not NewtCons.validate_object(
+        first_row,
+        (list, tuple),
+        forbid_empty=forbid_empty,
+        location=NewtCons.add_route_to_location(location, "first_row"),
+        stop=stop,
+    ):
+        return None
+
+    first_row_type = type(first_row)
+    first_row_len = len(first_row)
+
+    if not 0 <= position < first_row_len:
+        NewtCons.report_error(
+            f"Position {position} out of range",
+            f"Valid range: 0 to {first_row_len - 1}",
+            location=NewtCons.add_route_to_location(location, "position_out_of_range"),
+            stop=True,
+        )
+        return None
+
+    position_type = type(first_row[position])
+    selected_values: list[object] = []
+
+    for another_row in data_sequence:
+        if not NewtCons.validate_object(
+            another_row,
+            first_row_type,
+            forbid_empty=forbid_empty,
+            location=NewtCons.add_route_to_location(location, "another_row_in_data_sequence"),
+            stop=stop,
+        ):
+            return None
+
+        if len(another_row) != first_row_len:
+            NewtCons.report_error(
+                f"All rows must have the same length: {first_row_len}",
+                f"Received length: {len(another_row)}",
+                location=NewtCons.add_route_to_location(location, "row_length"),
+                stop=stop,
+            )
+            return None
+
+        if not count_all_as_str \
+        and not NewtCons.validate_object(
+            another_row[position],
+            position_type,
+            forbid_empty=forbid_empty,
+            location=NewtCons.add_route_to_location(location, "another_row__position"),
+            stop=stop,
+        ):
+            return None
+
+        selected_values.append(another_row[position])
+
+    return selected_values
+
+
+def _sort_counted_items(
+        counted_items: list[tuple[object, int]],
+        *,
+        sort_by_amount: bool = False,
+        sort_by_name: bool = False,
+        reverse: bool = False,
+        ) -> list[tuple[object, int]]:
+    """## Sort counted value pairs in place according to requested flags.
+
+    Args:
+        counted_items (list[tuple[object, int]]):
+            The `(value, count)` pairs to sort.
+        sort_by_amount (bool):
+            Whether to sort pairs by frequency.
+        sort_by_name (bool):
+            Whether to sort pairs by their string representation.
+        reverse (bool):
+            Whether to reverse the final order.
+
+    Returns:
+        out (list[tuple[object, int]]):
+            The same list after sorting.
+
+    """
+    if sort_by_amount and sort_by_name:
+        counted_items.sort(
+            key=lambda item: (item[1], str(item[0])),
+        )
+    elif sort_by_amount:
+        counted_items.sort(
+            key=lambda item: item[1],
+        )
+    elif sort_by_name:
+        counted_items.sort(
+            key=lambda item: str(item[0]),
+        )
+
+    if reverse:
+        counted_items.reverse()
+
+    return counted_items
+
+
+def count_values_by_position(
+        data_sequence: Sequence[Sequence[object]],
+        position: int = 0,
+        *,
+        count_all_as_str: bool = False,
+        sort_by_amount: bool = False,
+        sort_by_name: bool = False,
+        reverse: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> dict[object, int]:
+    """## Count values at a position in a sequence of uniform rows.
+
+    The outer sequence and every row must use the same exact container type.
+    Rows must have equal lengths. When `count_all_as_str=False`, every selected
+    value must have the same exact supported type.
+
+    Args:
+        data_sequence (Sequence[Sequence[object]]):
+            The sequence of rows to analyze.<br>
+            Must be a list or tuple containing list or tuple rows.
+        position (int):
+            The zero-based position to count within each row.<br>
+            Defaults to 0.
+        count_all_as_str (bool):
+            If True, convert selected values to strings before counting.<br>
+            Defaults to False.
+        sort_by_amount (bool):
+            If True, sort results by frequency in ascending order.<br>
+            Defaults to False.
+        sort_by_name (bool):
+            If True, sort results by the string representation of each value.<br>
+            Defaults to False.
+        reverse (bool):
+            If True, reverse the final result order.<br>
+            Defaults to False.
+        forbid_empty (bool):
+            Whether to reject an empty outer sequence or empty rows.<br>
+            Defaults to False.
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+        stop (bool):
+            If True, raise `SystemExit(1)` for row validation failures.<br>
+            If False, report row validation failures and return an empty dict.<br>
+            Defaults to True.
+
+    Returns:
+        out (dict[object, int]):
+            A dictionary mapping each selected value to its frequency.
+
+    Raises:
+        SystemExit:
+            If input validation fails and `stop=True`.<br>
+            Invalid position and unsupported values always terminate.
+
+    Examples:
+        ```python
+        NewtData.count_values_by_position(
+            [["a", 10], ["b", 20], ["a", 30]],
+            position=0,
+        )
+        # Output: {"a": 2, "b": 1}
+        ```
+
+    """
+    location = NewtCons.add_route_to_location(location, "Newt.datasets.count_values_by_position")
+
+    for validate_bool in (
+        count_all_as_str,
+        sort_by_amount,
+        sort_by_name,
+        reverse,
+    ):
+        NewtCons.validate_object(
+            validate_bool,
+            bool,
+            forbid_empty=False,
+            location=NewtCons.add_route_to_location(location, "validate_bool"),
+            stop=True,
+        )
+
+    if not NewtCons.validate_object(
+        data_sequence,
+        (list, tuple),
+        forbid_empty=forbid_empty,
+        location=NewtCons.add_route_to_location(location, "data_sequence"),
+        stop=stop,
+    ):
+        return {}
+
+    if not data_sequence:
+        return {}
+
+    if not NewtCons.validate_object(
+        position,
+        int,
+        forbid_empty=False,
+        location=NewtCons.add_route_to_location(location, "position"),
+        stop=True,
+    ):
+        return {}
+
+    selected_values = _extract_column_values(
+        data_sequence,
+        position,
+        count_all_as_str=count_all_as_str,
+        forbid_empty=forbid_empty,
+        location=location,
+        stop=stop,
+    )
+    if selected_values is None:
+        return {}
+
+    counted_pairs = counting_sequence(
+        selected_values,
+        count_all_as_str=count_all_as_str,
+        location=location,
+    )
+    counted_items = [
+        (value, int(count))
+        for count, value in counted_pairs
+    ]
+
+    sorted_items = _sort_counted_items(
+        counted_items,
+        sort_by_amount=sort_by_amount,
+        sort_by_name=sort_by_name,
+        reverse=reverse,
+    )
+
+    return dict(sorted_items)

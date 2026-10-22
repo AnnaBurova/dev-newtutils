@@ -19,6 +19,7 @@ from .console import (
 from .datasets import (
     sorting_sequence,
     counting_sequence,
+    count_values_by_position,
 )
 
 # ===== Metadata ====================================================== =======
@@ -27,6 +28,7 @@ __all__ = [
     "add_route_to_location",  # ----- console
     "check_workspace_location",  # ----- console
     "convert_to_str",  # ----- console
+    "count_values_by_position",  # ----- datasets
     "counting_sequence",  # ----- datasets
     "report_error",  # ----- console
     "report_success",  # ----- console
