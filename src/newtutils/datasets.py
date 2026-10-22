@@ -61,7 +61,7 @@ def _is_valid_sequence_value(
         *,
         location: str = "",
         ) -> bool:
-    """## Recursively check if a value's type is supported for sequence sorting.
+    """## Check whether a value and any nested tuple items have supported types.
 
     Args:
         sequence_value (object):
@@ -117,12 +117,14 @@ def _group_and_sort_sequence(
         data_sequence (Sequence[object]):
             The validated sequence to group.
         sort_all_as_str (bool):
-            Whether to convert every item to a string before sorting.
+            Whether to convert every item to a string before sorting.<br>
+            Defaults to False.
         reverse (bool):
-            Whether to reverse the order within each type group.
+            Whether to reverse the order within each type group.<br>
+            Defaults to False.
 
     Returns:
-        out (tuple):
+        out (tuple[list[object]]):
             Seven sorted lists for `None`, `bool`, `int`, `float`,
             `str`, `tuple`, and unsupported items.
 
@@ -182,7 +184,7 @@ def sorting_sequence(
         location: str = "",
         stop: bool = True,
         ) -> list[object]:
-    """## Sort a sequence and optionally remove duplicate entries.
+    """## Sort supported sequence values and optionally remove duplicates.
 
     Values are grouped by exact type before sorting unless `sort_all_as_str=True`,
     in which case values are converted to strings and sorted together.
@@ -199,7 +201,7 @@ def sorting_sequence(
             If True, converts all elements to strings and sorts them together.<br>
             Defaults to False.
         remove_duplicates (bool):
-            If True, duplicate entries are removed.<br>
+            If True, duplicate entries are removed within each exact-type group.<br>
             Defaults to False.
         reverse (bool):
             If True, sort values in descending order within each type group.<br>
@@ -224,6 +226,15 @@ def sorting_sequence(
         SystemExit:
             If data validation fails and `stop=True`.<br>
             Terminates with code 1.
+
+    Examples:
+        ```python
+        Newt.datasets.sorting_sequence([3, 1, 2])
+        # Output: [1, 2, 3]
+
+        Newt.datasets.sorting_sequence([1, "2", 3], sort_all_as_str=True)
+        # Output: ["1", "2", "3"]
+        ```
 
     """
     location = NewtCons.add_route_to_location(location, "Newt.datasets.sorting_sequence")
@@ -327,6 +338,12 @@ def counting_sequence(
         SystemExit:
             If data validation fails and `stop=True`.<br>
             Terminates with code 1.
+
+    Examples:
+        ```python
+        Newt.datasets.counting_sequence([2, 1, 2])
+        # Output: [("1", 1), ("2", 2)]
+        ```
 
     """
     location = NewtCons.add_route_to_location(location, "Newt.datasets.counting_sequence")
