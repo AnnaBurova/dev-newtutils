@@ -480,7 +480,6 @@ def _extract_column_values(
             location=NewtCons.add_route_to_location(location, "position_out_of_range"),
             stop=True,
         )
-        return None
 
     position_type = type(first_row[position])
     selected_values: list[object] = []
@@ -497,8 +496,10 @@ def _extract_column_values(
 
         if len(another_row) != first_row_len:
             NewtCons.report_error(
-                f"All rows must have the same length: {first_row_len}",
+                "All rows must have the same length",
                 f"Received length: {len(another_row)}",
+                f"Expected length: {first_row_len}",
+                f"Row: {another_row}",
                 location=NewtCons.add_route_to_location(location, "row_length"),
                 stop=stop,
             )
@@ -609,14 +610,13 @@ def count_values_by_position(
     if not data_sequence:
         return {}
 
-    if not NewtCons.validate_object(
+    NewtCons.validate_object(
         position,
         int,
         forbid_empty=False,
         location=NewtCons.add_route_to_location(location, "position"),
         stop=True,
-    ):
-        return {}
+    )
 
     selected_values = _extract_column_values(
         data_sequence,
