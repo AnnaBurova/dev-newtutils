@@ -6,6 +6,27 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.9.0] Dataset Position Counting
+
+**Date:** 2026-10-23
+
+### Added
+
+- Add `count_values_by_position()` to `newtutils.datasets` and the package-level
+`newtutils` API to count values at a selected position across uniform rows.
+
+### Notes
+
+- The outer sequence must be a `list` or `tuple`, with rows of the same exact
+container type and equal length.
+- Selected values must have the same exact supported type unless
+`count_all_as_str=True`.
+- Set `sort_by_amount=True` to order frequencies from highest to lowest, and
+`reverse=True` to reverse the final result order.
+- Set `forbid_empty=True` to reject empty outer sequences or rows.
+
+---
+
 ## [0.8.1] Validation Error Location Maintenance
 
 **Date:** 2026-10-20
