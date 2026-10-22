@@ -229,10 +229,10 @@ def sorting_sequence(
 
     Examples:
         ```python
-        Newt.datasets.sorting_sequence([3, 1, 2])
+        NewtData.sorting_sequence([3, 1, 2])
         # Output: [1, 2, 3]
 
-        Newt.datasets.sorting_sequence([1, "2", 3], sort_all_as_str=True)
+        NewtData.sorting_sequence([1, "2", 3], sort_all_as_str=True)
         # Output: ["1", "2", "3"]
         ```
 
@@ -341,7 +341,7 @@ def counting_sequence(
 
     Examples:
         ```python
-        Newt.datasets.counting_sequence([2, 1, 2])
+        NewtData.counting_sequence([2, 1, 2])
         # Output: [("1", 1), ("2", 2)]
         ```
 
