@@ -781,7 +781,7 @@ class TestCheckWorkspaceLocation:
             expected_dir: object,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure different directories produce an error report and exit."""
+        """Ensure mismatched, empty, or non-path directories produce an error and exit."""
         func_name = newt_print_function_name()
 
         print("workspace_dir  = ", workspace_dir)
