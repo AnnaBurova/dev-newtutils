@@ -8,13 +8,13 @@ Functions:
     def _is_valid_sequence_value(
         sequence_value: object,
         *,
-        location: str = "",
+        location: str,
         ) -> bool
     def _group_and_sort_sequence(
         data_sequence: Sequence[object],
         *,
-        sort_all_as_str: bool = False,
-        reverse: bool = False,
+        sort_all_as_str: bool,
+        reverse: bool,
         ) -> tuple[
             list[None],
             list[bool],
@@ -45,12 +45,12 @@ Functions:
         ) -> list[tuple[str, object]]
     def _extract_column_values(
         data_sequence: Sequence[Sequence[object]],
-        position: int = 0,
+        position: int,
         *,
-        count_all_as_str: bool = False,
-        forbid_empty: bool = False,
-        location: str = "",
-        stop: bool = True,
+        count_all_as_str: bool,
+        forbid_empty: bool,
+        location: str,
+        stop: bool,
         ) -> list[object] | None
     def count_values_by_position(
         data_sequence: Sequence[Sequence[object]],
@@ -79,7 +79,7 @@ import newtutils.console as NewtCons
 def _is_valid_sequence_value(
         sequence_value: object,
         *,
-        location: str = "",
+        location: str,
         ) -> bool:
     """## Check whether a value and any nested tuple items have supported types.
 
@@ -87,8 +87,7 @@ def _is_valid_sequence_value(
         sequence_value (object):
             The value or nested tuple to validate.
         location (str):
-            Caller location context for error reporting.<br>
-            Defaults to an empty string.
+            Caller location context for error reporting.
 
     Returns:
         out (bool):
@@ -120,8 +119,8 @@ def _is_valid_sequence_value(
 def _group_and_sort_sequence(
         data_sequence: Sequence[object],
         *,
-        sort_all_as_str: bool = False,
-        reverse: bool = False,
+        sort_all_as_str: bool,
+        reverse: bool,
         ) -> tuple[
             list[None],
             list[bool],
@@ -137,11 +136,9 @@ def _group_and_sort_sequence(
         data_sequence (Sequence[object]):
             The validated sequence to group.
         sort_all_as_str (bool):
-            Whether to convert every item to a string before sorting.<br>
-            Defaults to False.
+            Whether to convert every item to a string before sorting.
         reverse (bool):
-            Whether to reverse the order within each type group.<br>
-            Defaults to False.
+            Whether to reverse the order within each type group.
 
     Returns:
         out (tuple[list[object]]):
@@ -426,12 +423,12 @@ def counting_sequence(
 
 def _extract_column_values(
         data_sequence: Sequence[Sequence[object]],
-        position: int = 0,
+        position: int,
         *,
-        count_all_as_str: bool = False,
-        forbid_empty: bool = False,
-        location: str = "",
-        stop: bool = True,
+        count_all_as_str: bool,
+        forbid_empty: bool,
+        location: str,
+        stop: bool,
         ) -> list[object] | None:
     """## Validate uniform rows and extract values at a selected position.
 
@@ -439,21 +436,16 @@ def _extract_column_values(
         data_sequence (Sequence[Sequence[object]]):
             The sequence of rows to validate.
         position (int):
-            The zero-based column position to extract.<br>
-            Defaults to 0.
+            The zero-based column position to extract.
         count_all_as_str (bool):
-            Whether to skip exact-type validation for selected values.<br>
-            Defaults to False.
+            Whether to skip exact-type validation for selected values.
         forbid_empty (bool):
-            Whether to reject empty rows.<br>
-            Defaults to False.
+            Whether to reject empty rows.
         location (str):
-            Caller location context for error reporting.<br>
-            Defaults to an empty string.
+            Caller location context for error reporting.
         stop (bool):
             If True, raise `SystemExit(1)` for validation failures.<br>
-            If False, report validation failures and return None.<br>
-            Defaults to True.
+            If False, report validation failures and return None.
 
     Returns:
         out (list[object] | None):
