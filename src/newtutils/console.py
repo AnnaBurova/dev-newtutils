@@ -345,7 +345,8 @@ def validate_object(
     """## Validate an object's exact type and optionally reject empty values.
 
     Type matching rejects subclasses and does not treat `bool` as `int`.
-    Empty values include False, zero, whitespace-only strings, and empty built-in collections.
+    Empty values include None, False, zero, whitespace-only strings,
+    and empty built-in collections.
 
     Args:
         obj (object):
