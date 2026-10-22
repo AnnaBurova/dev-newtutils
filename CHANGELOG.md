@@ -6,6 +6,23 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.8.1] Validation Error Location Maintenance
+
+**Date:** 2026-10-20
+
+### Changed
+
+- Improve error-location routes emitted by `validate_object()` and
+`check_workspace_location()` to identify the precise failed validation step.
+
+### Notes
+
+- Validation failures now use descriptive route names such as
+`expected_type_not_type_or_tuple`, `type_not_in_expected_tuple`, and
+`workspace_dir_not_expected_dir`.
+
+---
+
 ## [0.8.0] Dataset Sequence Counting
 
 **Date:** 2026-10-20
@@ -99,7 +116,8 @@ mismatches or invalid values produce `report_error()` output and raise `SystemEx
 ### Added
 
 - Add `validate_object()` to `newtutils.console` and the top-level `newtutils` API
-to validate exact object types, optionally reject empty values, and report failures through `report_error()`.
+to validate exact object types, optionally reject empty values,
+and report failures through `report_error()`.
 
 ### Notes
 
@@ -148,7 +166,8 @@ to print one or more success messages in bright green to `sys.stdout`.
 ### Notes
 
 - Passing no positional arguments prints `"Successfully!"` as a fallback success message.
-- Each positional argument is serialized with `convert_to_str()` and separated by newline characters (`\n`).
+- Each positional argument is serialized with `convert_to_str()`
+and separated by newline characters (`\n`).
 - Set `add_symbols=False` to replace the check-mark decoration with a structured `::: SUCCESS :::` header.
 
 ---
