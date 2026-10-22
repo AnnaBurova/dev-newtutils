@@ -52,20 +52,12 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> list[object] | None
-    def _sort_counted_items(
-        counted_items: list[tuple[object, int]],
-        *,
-        sort_by_amount: bool = False,
-        sort_by_name: bool = False,
-        reverse: bool = False,
-        ) -> list[tuple[object, int]]
     def count_values_by_position(
         data_sequence: Sequence[Sequence[object]],
         position: int = 0,
         *,
         count_all_as_str: bool = False,
         sort_by_amount: bool = False,
-        sort_by_name: bool = False,
         reverse: bool = False,
         forbid_empty: bool = False,
         location: str = "",
@@ -520,56 +512,12 @@ def _extract_column_values(
     return selected_values
 
 
-def _sort_counted_items(
-        counted_items: list[tuple[object, int]],
-        *,
-        sort_by_amount: bool = False,
-        sort_by_name: bool = False,
-        reverse: bool = False,
-        ) -> list[tuple[object, int]]:
-    """## Sort counted value pairs in place according to requested flags.
-
-    Args:
-        counted_items (list[tuple[object, int]]):
-            The `(value, count)` pairs to sort.
-        sort_by_amount (bool):
-            Whether to sort pairs by frequency.
-        sort_by_name (bool):
-            Whether to sort pairs by their string representation.
-        reverse (bool):
-            Whether to reverse the final order.
-
-    Returns:
-        out (list[tuple[object, int]]):
-            The same list after sorting.
-
-    """
-    if sort_by_amount and sort_by_name:
-        counted_items.sort(
-            key=lambda item: (item[1], str(item[0])),
-        )
-    elif sort_by_amount:
-        counted_items.sort(
-            key=lambda item: item[1],
-        )
-    elif sort_by_name:
-        counted_items.sort(
-            key=lambda item: str(item[0]),
-        )
-
-    if reverse:
-        counted_items.reverse()
-
-    return counted_items
-
-
 def count_values_by_position(
         data_sequence: Sequence[Sequence[object]],
         position: int = 0,
         *,
         count_all_as_str: bool = False,
         sort_by_amount: bool = False,
-        sort_by_name: bool = False,
         reverse: bool = False,
         forbid_empty: bool = False,
         location: str = "",
@@ -593,9 +541,6 @@ def count_values_by_position(
             Defaults to False.
         sort_by_amount (bool):
             If True, sort results by frequency in ascending order.<br>
-            Defaults to False.
-        sort_by_name (bool):
-            If True, sort results by the string representation of each value.<br>
             Defaults to False.
         reverse (bool):
             If True, reverse the final result order.<br>
@@ -635,7 +580,6 @@ def count_values_by_position(
     for validate_bool in (
         count_all_as_str,
         sort_by_amount,
-        sort_by_name,
         reverse,
     ):
         NewtCons.validate_object(
@@ -688,11 +632,10 @@ def count_values_by_position(
         for count, value in counted_pairs
     ]
 
-    sorted_items = _sort_counted_items(
-        counted_items,
-        sort_by_amount=sort_by_amount,
-        sort_by_name=sort_by_name,
-        reverse=reverse,
-    )
+    if sort_by_amount:
+        counted_items.sort(key=lambda item: item[1], reverse=True)
 
-    return dict(sorted_items)
+    if reverse:
+        counted_items.reverse()
+
+    return dict(counted_items)
