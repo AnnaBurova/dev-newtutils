@@ -3,7 +3,7 @@ platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 32 items
+collected 55 items
 
 test_datasets.py 
 ======================================================================== START
@@ -180,7 +180,7 @@ Expected type: (<class 'list'>, <class 'tuple'>)
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_rejects_empty_sequence_by_default
+Function: test_sorting_sequence_allows_empty_when_not_forbidden
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -190,7 +190,7 @@ Function: test_sorting_sequence_rejects_empty_sequence_by_default
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_exits_for_invalid_values_by_default
+Function: test_sorting_sequence_exits_for_invalid_values
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -250,7 +250,7 @@ result         =  [None, False, True, 1, 2, 1.5, 2.5, '2', 'True', 'a', 'a', 'z'
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_sorts_strings
+Function: test_sorting_sequence_sorts_mixed_values_as_strings
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  ['(1,)', '(2,)', '1', '1.5', '2', '2', '2.5', 'False', 'None', 'True', 'True', 'a', 'a', 'z']
@@ -262,7 +262,7 @@ result         =  ['(1,)', '(2,)', '1', '1.5', '2', '2', '2.5', 'False', 'None',
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_sorts_strings_and_deduplicates
+Function: test_sorting_sequence_deduplicates_mixed_string_values
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  ['(1,)', '(2,)', '1', '1.5', '2', '2.5', 'False', 'None', 'True', 'a', 'z']
@@ -274,7 +274,7 @@ result         =  ['(1,)', '(2,)', '1', '1.5', '2', '2.5', 'False', 'None', 'Tru
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_reverses_within_groups
+Function: test_sorting_sequence_reverses_string_values
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  ['z', 'a', 'True', 'None', 'False', '2.5', '2', '1.5', '1', '(2,)', '(1,)']
@@ -286,7 +286,7 @@ result         =  ['z', 'a', 'True', 'None', 'False', '2.5', '2', '1.5', '1', '(
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_sorting_sequence_reverses_within_groups2
+Function: test_sorting_sequence_reverses_typed_groups
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  [None, True, False, 2, 1, 2.5, 1.5, 'z', 'a', 'True', '2', (2,), (1,)]
@@ -418,7 +418,7 @@ Expected type: (<class 'list'>, <class 'tuple'>)
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_rejects_empty_sequence_by_default
+Function: test_counting_sequence_allows_empty_when_not_forbidden
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -428,7 +428,7 @@ Function: test_counting_sequence_rejects_empty_sequence_by_default
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_exits_for_invalid_values_by_default
+Function: test_counting_sequence_exits_for_invalid_values
 ------------------------------------------------------------------------
 
 ----------------------------------------------------- captured.err -----
@@ -476,7 +476,7 @@ data_sequence: [(1, {'unsupported': True})]
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_groups_counts_and_pads_values
+Function: test_counting_sequence_groups_counts_and_formats_values
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  [('1', None), ('1', False), ('1', True), ('1', 1), ('1', 2), ('1', 1.5), ('1', 2.5), ('1', '2'), ('1', 'True'), ('2', 'a'), ('1', 'z'), ('1', (1,)), ('1', (2,))]
@@ -500,7 +500,7 @@ result         =  [('1', '(1,)'), ('1', '(2,)'), ('1', '1'), ('1', '1.5'), ('2',
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_reverses_within_groups
+Function: test_counting_sequence_reverses_typed_groups
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  [('1', None), ('1', True), ('1', False), ('1', 2), ('1', 1), ('1', 2.5), ('1', 1.5), ('1', 'z'), ('2', 'a'), ('1', 'True'), ('1', '2'), ('1', (2,)), ('1', (1,))]
@@ -512,7 +512,7 @@ result         =  [('1', None), ('1', True), ('1', False), ('1', 2), ('1', 1), (
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_counting_sequence_reverses_within_groups2
+Function: test_counting_sequence_reverses_string_values
 ------------------------------------------------------------------------
 data_sequence  =  ['z', 2.5, 'True', (2,), True, 2, None, 'a', '2', 1.5, (1,), 'a', False, 1]
 result         =  [('1', 'z'), ('2', 'a'), ('2', 'True'), ('1', 'None'), ('1', 'False'), ('1', '2.5'), ('2', '2'), ('1', '1.5'), ('1', '1'), ('1', '(2,)'), ('1', '(1,)')]
@@ -521,5 +521,378 @@ result         =  [('1', 'z'), ('2', 'a'), ('2', 'True'), ('1', 'None'), ('1', '
 (no stderr captured)
 ======================================================================== END
 .
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 32 passed ==============================
+Function: test_count_values_by_position_rejects_non_bool_count_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_count_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_count_all_as_str
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_sort_by_amount
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_sort_by_amount
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_sort_by_amount
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_empty_when_requested
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > data_sequence > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_allows_empty_if_not_forbidden
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_int_position
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > position > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'str'>
+Expected type: <class 'int'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_int_position
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > position > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         True
+Received type: <class 'bool'>
+Expected type: <class 'int'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_int_position
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > position > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'int'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_non_sequence_rows
+------------------------------------------------------------------------
+data_sequence  =  ['a', 'b', 'a']
+result         =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > first_row > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         a
+Received type: <class 'str'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_position_out_of_range
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > position_out_of_range
+::: ERROR :::
+Position 10 out of range
+Valid range: 0 to 0
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_mixed_row_types
+------------------------------------------------------------------------
+data_sequence  =  [('a', 10), ['b', 20], ['a', 30]]
+result         =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > another_row_in_data_sequence > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         ['b', 20]
+Received type: <class 'list'>
+Expected type: <class 'tuple'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_unequal_row_lengths
+------------------------------------------------------------------------
+data_sequence  =  [['a', 10, 35], ['b', 20], ['a', 30]]
+result         =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > row_length
+::: ERROR :::
+All rows must have the same length
+Received length: 2
+Expected length: 3
+Row: ['b', 20]
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_rejects_mixed_selected_types
+------------------------------------------------------------------------
+data_sequence  =  [['a', '10'], ['b', 20], ['a', 30]]
+result         =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.count_values_by_position > another_row__position > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         20
+Received type: <class 'int'>
+Expected type: <class 'str'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_counts_selected_column
+------------------------------------------------------------------------
+data_sequence  =  [['c', 40], ['a', 10], ['b', 20], ['b', 20], ['b', 20], ['b', 20], ['a', 30]]
+result         =  {'a': 2, 'b': 4, 'c': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_sorts_by_amount
+------------------------------------------------------------------------
+data_sequence  =  [['c', 40], ['a', 10], ['b', 20], ['b', 20], ['b', 20], ['b', 20], ['a', 30]]
+result         =  {'b': 4, 'a': 2, 'c': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_sorts_amount_and_reverses
+------------------------------------------------------------------------
+data_sequence  =  [['c', 40], ['a', 10], ['b', 20], ['b', 20], ['b', 20], ['b', 20], ['a', 30]]
+result         =  {'c': 1, 'a': 2, 'b': 4}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_count_values_by_position_counts_mixed_as_strings
+------------------------------------------------------------------------
+data_sequence  =  [[1], [True], [1], ['1']]
+result         =  {'1': 3, 'True': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+
+============================= 55 passed ==============================
