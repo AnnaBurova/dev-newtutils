@@ -52,7 +52,7 @@ test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_allow
 test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_non_int_position[1] PASSED [ 80%]
 test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_non_int_position[True] PASSED [ 81%]
 test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_non_int_position[None] PASSED [ 83%]
-test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_non_sequence_rows PASSED [ 85%]
+test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_non_list_or_tuple_rows PASSED [ 85%]
 test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_position_out_of_range PASSED [ 87%]
 test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_mixed_row_types PASSED [ 89%]
 test_datasets.py::TestCountValuesByPosition::test_count_values_by_position_rejects_unequal_row_lengths PASSED [ 90%]

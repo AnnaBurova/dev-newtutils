@@ -756,7 +756,7 @@ Expected type: <class 'int'>
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
 
-Function: test_count_values_by_position_rejects_non_sequence_rows
+Function: test_count_values_by_position_rejects_non_list_or_tuple_rows
 ------------------------------------------------------------------------
 data_sequence  =  ['a', 'b', 'a']
 result         =  {}
