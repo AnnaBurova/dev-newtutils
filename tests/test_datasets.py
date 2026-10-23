@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Anna Burova
-"""Unit tests for deterministic sequence sorting, deduplication, and counting.
+"""Unit tests for list comparison and deterministic sequence processing.
 
 Author: NewtCode Anna Burova
 Created: 2026-10
@@ -9,6 +9,7 @@ Functions:
 - sorting_sequence
 - counting_sequence
 - count_values_by_position
+- compare_two_lists
 """
 
 from __future__ import annotations
@@ -1799,3 +1800,158 @@ class TestCountValuesByPosition:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+
+class TestCompareTwoLists:
+    """Tests for the compare_two_lists() function."""
+
+    def test_compare_two_lists_hides_success_output(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure display_success=False suppresses matching-list output."""
+        func_name = newt_print_function_name()
+
+        list_one = [3, 1, 2, 1]
+        list_two = [2, 3, 1]
+
+        result = NewtData.compare_two_lists(
+            list_one,
+            list_two,
+            display_success=False,
+        )
+
+        assert result is True
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_compare_two_lists_displays_success_output(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure display_success=True reports a decorated success message."""
+        func_name = newt_print_function_name()
+
+        list_one = [3, 1, 2, 1]
+        list_two = [2, 3, 1]
+
+        result = NewtData.compare_two_lists(
+            list_one,
+            list_two,
+            display_success=True,
+        )
+
+        assert result is True
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("\u2705") == 2  # noqa: PLR2004
+        assert "\n \u2705  Lists match: True  \u2705 \n" in captured.out
+
+
+    def test_compare_two_lists_exits_on_mismatch(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure stop=True reports a mismatch and raises SystemExit(1)."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.compare_two_lists(
+                [3, 1, 1],
+                [2, 3, 3],
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert "\nLocation: Newt.datasets.compare_two_lists\n" in captured.err
+        assert "\nLists match: False\n" in captured.err
+        assert "\nMissing elements: [1]\n" in captured.err
+        assert "\nExtra elements:   [2]\n" in captured.err
+
+
+    def test_compare_two_lists_reports_mismatch_details(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure stop=False reports location, missing, and extra values."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.compare_two_lists(
+            [3, 1, 1],
+            [2, 3, 3],
+            location=f"{__name__}",
+            stop=False,
+        )
+
+        assert result is False
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert "\nLocation: tests.test_datasets > Newt.datasets.compare_two_lists\n" in captured.err
+        assert "\nLists match: False\n" in captured.err
+        assert "\nMissing elements: [1]\n" in captured.err
+        assert "\nExtra elements:   [2]\n" in captured.err
