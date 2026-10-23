@@ -20,6 +20,7 @@ from .datasets import (
     sorting_sequence,
     counting_sequence,
     count_values_by_position,
+    compare_two_lists,
 )
 
 # ===== Metadata ====================================================== =======
@@ -27,6 +28,7 @@ from .datasets import (
 __all__ = [
     "add_route_to_location",  # ----- console
     "check_workspace_location",  # ----- console
+    "compare_two_lists",  # ----- datasets
     "convert_to_str",  # ----- console
     "count_values_by_position",  # ----- datasets
     "counting_sequence",  # ----- datasets

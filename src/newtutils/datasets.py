@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Anna Burova
-"""Utilities for deterministic sequence sorting, deduplication, and counting.
+"""Utilities for list comparison and deterministic sequence processing.
 
 Author: NewtCode Anna Burova
 Created: 2026-10
@@ -63,6 +63,13 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> dict[object, int]
+    def compare_two_lists(
+        list_one: list[int] | list[str],
+        list_two: list[int] | list[str],
+        *,
+        location: str = "",
+        stop: bool = True,
+        ) -> bool
 """
 
 from __future__ import annotations
@@ -647,3 +654,67 @@ def count_values_by_position(
         counted_items.reverse()
 
     return dict(counted_items)
+
+
+def compare_two_lists(
+        list_one: list[int] | list[str],
+        list_two: list[int] | list[str],
+        *,
+        location: str = "",
+        stop: bool = True,
+        ) -> bool:
+    """## Compare two homogeneous lists as sets of unique values.
+
+    Order and duplicates are ignored. Elements in both lists must be
+    mutually comparable (for example, all `int` or all `str`).
+
+    Args:
+        list_one (list[int] | list[str]):
+            The first list of values.
+        list_two (list[int] | list[str]):
+            The second list of values.
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+        stop (bool):
+            If True, raises `SystemExit(1)` when the lists do not match.<br>
+            Defaults to True.
+
+    Returns:
+        out (bool):
+            True if both lists contain the same unique values,<br>
+            otherwise False.
+
+    Raises:
+        SystemExit:
+            If the lists do not match and `stop=True`.<br>
+            Terminates with code 1.
+
+    """
+    location = NewtCons.add_route_to_location(
+        location,
+        "Newt.datasets.compare_two_lists",
+    )
+
+    set_one = set(list_one)
+    set_two = set(list_two)
+
+    missing_ids = sorted(set_one - set_two)
+    extra_ids = sorted(set_two - set_one)
+
+    if not missing_ids and not extra_ids:
+        NewtCons.report_success("Lists match: True")
+        return True
+
+    report_lines = ["Lists match: False"]
+    if missing_ids:
+        report_lines.append(f"Missing elements: {missing_ids}")
+    if extra_ids:
+        report_lines.append(f"Extra elements:   {extra_ids}")
+
+    NewtCons.report_error(
+        *report_lines,
+        location=location,
+        stop=stop,
+    )
+    return False
