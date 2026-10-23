@@ -1207,8 +1207,10 @@ class TestCountValuesByPosition:
         assert captured.err.count("::: ERROR :::") == 1
 
 
-    def test_count_values_by_position_rejects_position_out_of_range(
+    @pytest.mark.parametrize("position", [10, -2])
+    def test_count_values_by_position_rejects_bad_position(
             self,
+            position: int,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure count_values_by_position() rejects a position outside the row range."""
@@ -1217,7 +1219,7 @@ class TestCountValuesByPosition:
         with pytest.raises(SystemExit) as exc_info:
             NewtData.count_values_by_position(
                 [["hello"]],
-                position=10,
+                position=position,
                 stop=True,
             )
         assert exc_info.type is SystemExit
@@ -1362,30 +1364,40 @@ class TestCountValuesByPosition:
         assert captured.err.count("::: ERROR :::") == 1
 
 
+    @pytest.mark.parametrize(("position", "expected"), [
+        ( 0, "{'a': 2, 'b': 4, 'c': 1}"),
+        ( 1, "{'a': 3, 'b': 4}"),
+        ( 2, "{10: 1, 20: 4, 30: 1, 40: 1}"),
+        (-1, "{10: 1, 20: 4, 30: 1, 40: 1}"),
+        (-2, "{'a': 3, 'b': 4}"),
+        (-3, "{'a': 2, 'b': 4, 'c': 1}"),
+    ])
     def test_count_values_by_position_counts_selected_column(
             self,
+            position: int,
+            expected: str,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure count_values_by_position() counts values at the selected position."""
+        """Ensure positive and negative positions select the expected columns."""
         func_name = newt_print_function_name()
 
         data_sequence = [
-            ["c", 40],
-            ["a", 10],
-            ["b", 20],
-            ["b", 20],
-            ["b", 20],
-            ["b", 20],
-            ["a", 30],
+            ["c", "a", 40],
+            ["a", "a", 10],
+            ["b", "b", 20],
+            ["b", "b", 20],
+            ["b", "b", 20],
+            ["b", "b", 20],
+            ["a", "a", 30],
         ]
         original = [row.copy() for row in data_sequence]
 
         result = NewtData.count_values_by_position(
             data_sequence,
-            position=0,
+            position=position,
         )
 
-        assert NewtCons.convert_to_str(result) == "{'a': 2, 'b': 4, 'c': 1}"
+        assert NewtCons.convert_to_str(result) == expected
         assert original == data_sequence
         assert id(original) != id(data_sequence)
 
