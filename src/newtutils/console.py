@@ -125,13 +125,13 @@ def convert_to_str(
 
     Examples:
         ```python
-        convert_to_str("hello")
+        NewtCons.convert_to_str("hello")
         # Output: 'hello'
 
-        convert_to_str((1,))
+        NewtCons.convert_to_str((1,))
         # Output: '(1,)'
 
-        convert_to_str({3, 1, 2})
+        NewtCons.convert_to_str({3, 1, 2})
         # Output: '{1, 2, 3}'
         ```
 
