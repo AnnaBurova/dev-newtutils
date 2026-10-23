@@ -464,6 +464,8 @@ class TestSortingSequence:
         ([1], [1]),
         ([1, 1, 1, 1], [1]),
         ([100, 1, 50.0, 50, 1000, 5], [1, 5, 50, 100, 1000, 50.0]),
+        (["ab", "a", "b", "aa"], ["a", "aa", "ab", "b"]),
+        (["ab", "a", "aaaa", "aaa", "aa"], ["a", "aa", "aaa", "aaaa", "ab"]),
     ])
     def test_sorting_sequence_handles_small_repeated_inputs(
             self,
