@@ -6,6 +6,24 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.9.1] Negative Position Counting Fix
+
+**Date:** 2026-10-23
+
+### Fixed
+
+- Allow `count_values_by_position()` to accept negative positions, counting from
+the right.
+- Reject positions outside the valid inclusive range from `-row_length` to
+`row_length - 1`.
+
+### Notes
+
+- Existing zero-based positive position behavior remains unchanged.
+- Add test coverage for negative positions and out-of-range negative positions.
+
+---
+
 ## [0.9.0] Dataset Position Counting
 
 **Date:** 2026-10-23
