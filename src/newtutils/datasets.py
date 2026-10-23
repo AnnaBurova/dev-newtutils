@@ -436,7 +436,8 @@ def _extract_column_values(
         data_sequence (Sequence[Sequence[object]]):
             The sequence of rows to validate.
         position (int):
-            The zero-based column position to extract.
+            The zero-based column position to extract.<br>
+            Negative positions count from the right.
         count_all_as_str (bool):
             Whether to skip exact-type validation for selected values.
         forbid_empty (bool):
@@ -471,10 +472,10 @@ def _extract_column_values(
     first_row_type = type(first_row)
     first_row_len = len(first_row)
 
-    if not 0 <= position < first_row_len:
+    if not -first_row_len <= position < first_row_len:
         NewtCons.report_error(
             f"Position {position} out of range",
-            f"Valid range: 0 to {first_row_len - 1}",
+            f"Valid range: {-first_row_len} to {first_row_len - 1}",
             location=NewtCons.add_route_to_location(location, "position_out_of_range"),
             stop=True,
         )
@@ -541,6 +542,7 @@ def count_values_by_position(
             Must be a list or tuple containing list or tuple rows.
         position (int):
             The zero-based position to count within each row.<br>
+            Negative positions count from the right.<br>
             Defaults to 0.
         count_all_as_str (bool):
             If True, convert selected values to strings before counting.<br>
