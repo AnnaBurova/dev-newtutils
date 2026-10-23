@@ -460,6 +460,52 @@ class TestSortingSequence:
         assert captured.err.count("::: ERROR :::") == 0
 
 
+    @pytest.mark.parametrize(("data_sequence", "expected"), [
+        ([1], [1]),
+        ([1, 1, 1, 1], [1]),
+        ([100, 1, 50.0, 50, 1000, 5], [1, 5, 50, 100, 1000, 50.0]),
+    ])
+    def test_sorting_sequence_handles_small_repeated_inputs(
+            self,
+            data_sequence: list[int],
+            expected: list[int],
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure single and repeatedly duplicated inputs are handled."""
+        func_name = newt_print_function_name()
+
+        original = data_sequence.copy()
+
+        result = NewtData.sorting_sequence(
+            data_sequence,
+            remove_duplicates=True,
+        )
+
+        assert result == expected
+        assert result is not data_sequence
+        assert original == data_sequence
+        assert id(original) != id(data_sequence)
+
+        print("data_sequence  = ", data_sequence)
+        print("result         = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
     def test_sorting_sequence_reverses_string_values(
             self,
             capsys: pytest.CaptureFixture[str],
