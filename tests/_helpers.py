@@ -166,6 +166,7 @@ def newt_print_captured(
             A pytest `CaptureResult` object returned by `capsys.readouterr()`.
             Must provide `.out` and `.err` attributes representing captured
             standard output and standard error text.
+
         verbose (bool):
             Whether to print the raw `CaptureResult` object and stream lengths.
             Defaults to True.

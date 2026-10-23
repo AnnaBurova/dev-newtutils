@@ -94,6 +94,7 @@ def _is_valid_sequence_value(
     Args:
         sequence_value (object):
             The value or nested tuple to validate.
+
         location (str):
             Caller location context for error reporting.
 
@@ -143,8 +144,10 @@ def _group_and_sort_sequence(
     Args:
         data_sequence (Sequence[object]):
             The validated sequence to group.
+
         sort_all_as_str (bool):
             Whether to convert every item to a string before sorting.
+
         reverse (bool):
             Whether to reverse the order within each type group.
 
@@ -222,21 +225,27 @@ def sorting_sequence(
         data_sequence (Sequence[object]):
             The data sequence to process.<br>
             Must be a list or tuple.
+
         sort_all_as_str (bool):
             If True, converts all elements to strings and sorts them together.<br>
             Defaults to False.
+
         remove_duplicates (bool):
             If True, duplicate entries are removed within each exact-type group.<br>
             Defaults to False.
+
         reverse (bool):
             If True, sort values in descending order within each type group.<br>
             Defaults to False.
+
         forbid_empty (bool):
             Whether to reject an empty sequence.<br>
             Defaults to False.
+
         location (str):
             Additional context to include in error locations.<br>
             Defaults to an empty string.
+
         stop (bool):
             If True, raises `SystemExit(1)` when data validation fails.<br>
             If False, reports data validation errors and returns an empty list.<br>
@@ -338,18 +347,23 @@ def counting_sequence(
         data_sequence (Sequence[object]):
             The data sequence to process.<br>
             Must be a list or tuple.
+
         count_all_as_str (bool):
             If True, converts all elements to strings and counts them together.<br>
             Defaults to False.
+
         reverse (bool):
             If True, sort values in descending order within each type group.<br>
             Defaults to False.
+
         forbid_empty (bool):
             Whether to reject an empty sequence.<br>
             Defaults to False.
+
         location (str):
             Additional context to include in error locations.<br>
             Defaults to an empty string.
+
         stop (bool):
             If True, raises `SystemExit(1)` when data validation fails.<br>
             If False, reports data validation errors and returns an empty list.<br>
@@ -443,15 +457,20 @@ def _extract_column_values(
     Args:
         data_sequence (Sequence[Sequence[object]]):
             The sequence of rows to validate.
+
         position (int):
             The zero-based column position to extract.<br>
             Negative positions count from the right.
+
         count_all_as_str (bool):
             Whether to skip exact-type validation for selected values.
+
         forbid_empty (bool):
             Whether to reject empty rows.
+
         location (str):
             Caller location context for error reporting.
+
         stop (bool):
             If True, raise `SystemExit(1)` for validation failures.<br>
             If False, report validation failures and return None.
@@ -548,25 +567,32 @@ def count_values_by_position(
         data_sequence (Sequence[Sequence[object]]):
             The sequence of rows to analyze.<br>
             Must be a list or tuple containing list or tuple rows.
+
         position (int):
             The zero-based position to count within each row.<br>
             Negative positions count from the right.<br>
             Defaults to 0.
+
         count_all_as_str (bool):
             If True, convert selected values to strings before counting.<br>
             Defaults to False.
+
         sort_by_amount (bool):
             If True, sort results by frequency in descending order (most frequent first).<br>
             Defaults to False.
+
         reverse (bool):
             If True, reverse the final result order.<br>
             Defaults to False.
+
         forbid_empty (bool):
             Whether to reject an empty outer sequence or empty rows.<br>
             Defaults to False.
+
         location (str):
             Additional context to include in error locations.<br>
             Defaults to an empty string.
+
         stop (bool):
             If True, raise `SystemExit(1)` for input validation failures.<br>
             If False, report input validation failures and return an empty dict.<br>
@@ -673,14 +699,18 @@ def compare_two_lists(
     Args:
         list_one (list[int] | list[str]):
             The first list of values.
+
         list_two (list[int] | list[str]):
             The second list of values.
+
         display_success (bool):
             If True, reports a success message when the lists match.<br>
             Defaults to True.
+
         location (str):
             Additional context to include in error locations.<br>
             Defaults to an empty string.
+
         stop (bool):
             If True, raises `SystemExit(1)` when the lists do not match.<br>
             Defaults to True.

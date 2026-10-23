@@ -195,6 +195,7 @@ def report_error(
     Raises:
         TypeError:
             If `stop` is not a `bool`.
+
         SystemExit:
             If `stop=True` after the report is printed.<br>
             Terminates with code 1.
@@ -376,6 +377,7 @@ def validate_object(
     Raises:
         TypeError:
             If `forbid_empty` is not a `bool`.
+
         SystemExit:
             If validation fails and `stop=True`.<br>
             Terminates with code 1.
@@ -514,6 +516,7 @@ def check_workspace_location(
     Args:
         workspace_dir (str | Path):
             The actual workspace directory.
+
         expected_dir (str | Path):
             The expected workspace directory.
 
