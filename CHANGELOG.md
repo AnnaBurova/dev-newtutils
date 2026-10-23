@@ -6,6 +6,24 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.10.0] Dataset List Comparison
+
+**Date:** 2026-10-24
+
+### Added
+
+- Add `compare_two_lists()` to `newtutils.datasets` and the package-level API
+to compare homogeneous `int` or `str` lists as sets of unique values.
+
+### Notes
+
+- Comparison ignores list order and duplicate values.
+- Matching lists return `True`, while mismatches report missing
+and extra elements and raise `SystemExit(1)` by default.
+- Set `display_success=False` to suppress the success output for matching lists.
+
+---
+
 ## [0.9.1] Negative Position Counting Fix
 
 **Date:** 2026-10-23
