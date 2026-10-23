@@ -3,9 +3,9 @@ platform win32 -- Python 3.13.17, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 61 items
+collected 62 items
 
-test_datasets.py ....................................................... [ 90%]
-......                                                                   [100%]
+test_datasets.py ....................................................... [ 88%]
+.......                                                                  [100%]
 
-============================= 61 passed ==============================
+============================= 62 passed ==============================

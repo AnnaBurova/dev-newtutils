@@ -137,6 +137,37 @@ class TestSortingSequence:
         assert captured.err.count("::: ERROR :::") == 1
 
 
+    def test_sorting_sequence_rejects_non_list(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure sorting_sequence() rejects a string sequence non-fatally."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.sorting_sequence(
+            "not a list",
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+
     def test_sorting_sequence_rejects_empty_sequence_when_requested(
             self,
             capsys: pytest.CaptureFixture[str],
