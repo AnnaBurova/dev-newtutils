@@ -64,6 +64,12 @@ class TestSortingSequence:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_sorting_sequence_rejects_non_bool_remove_duplicates(
@@ -99,6 +105,12 @@ class TestSortingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
 
 
     @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
@@ -136,6 +148,12 @@ class TestSortingSequence:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     def test_sorting_sequence_rejects_non_list(
             self,
@@ -166,6 +184,12 @@ class TestSortingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > data_sequence > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
 
 
     def test_sorting_sequence_rejects_empty_sequence_when_requested(
@@ -198,6 +222,12 @@ class TestSortingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > data_sequence > "
+            "Newt.console.validate_object > value_is_empty\n"
+        ) in captured.err
 
 
     def test_sorting_sequence_allows_empty_when_not_forbidden(
@@ -266,6 +296,17 @@ class TestSortingSequence:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > _is_valid_sequence_value > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > unsupported_element\n"
+        ) in captured.err
+        assert "\n`data_sequence` must contain only supported types\n" in captured.err
+
 
     def test_sorting_sequence_rejects_nested_invalid_values(
             self,
@@ -301,6 +342,17 @@ class TestSortingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > _is_valid_sequence_value > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_sequence > unsupported_element\n"
+        ) in captured.err
+        assert "\n`data_sequence` must contain only supported types\n" in captured.err
 
 
     def test_sorting_sequence_groups_and_sorts_supported_types(
@@ -662,6 +714,12 @@ class TestCountingSequence:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_counting_sequence_rejects_non_bool_reverse(
@@ -698,6 +756,12 @@ class TestCountingSequence:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     def test_counting_sequence_rejects_empty_sequence_when_requested(
             self,
@@ -729,6 +793,12 @@ class TestCountingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > data_sequence > "
+            "Newt.console.validate_object > value_is_empty\n"
+        ) in captured.err
 
 
     def test_counting_sequence_allows_empty_when_not_forbidden(
@@ -797,6 +867,17 @@ class TestCountingSequence:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > _is_valid_sequence_value > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > unsupported_element\n"
+        ) in captured.err
+        assert "\n`data_sequence` must contain only supported types\n" in captured.err
+
 
     def test_counting_sequence_rejects_nested_invalid_values(
             self,
@@ -832,6 +913,17 @@ class TestCountingSequence:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > _is_valid_sequence_value > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.counting_sequence > unsupported_element\n"
+        ) in captured.err
+        assert "\n`data_sequence` must contain only supported types\n" in captured.err
 
 
     def test_counting_sequence_groups_counts_and_formats_values(
@@ -1078,6 +1170,12 @@ class TestCountValuesByPosition:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
     def test_count_values_by_position_rejects_non_bool_sort_by_amount(
@@ -1113,6 +1211,12 @@ class TestCountValuesByPosition:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
 
 
     @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
@@ -1150,6 +1254,12 @@ class TestCountValuesByPosition:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     def test_count_values_by_position_rejects_empty_when_requested(
             self,
@@ -1181,6 +1291,12 @@ class TestCountValuesByPosition:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > data_sequence > "
+            "Newt.console.validate_object > value_is_empty\n"
+        ) in captured.err
 
 
     def test_count_values_by_position_allows_empty_if_not_forbidden(
@@ -1250,6 +1366,12 @@ class TestCountValuesByPosition:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > position > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     def test_count_values_by_position_rejects_non_list_or_tuple_rows(
             self,
@@ -1294,6 +1416,12 @@ class TestCountValuesByPosition:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > first_row > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     @pytest.mark.parametrize("position", [10, -2])
     def test_count_values_by_position_rejects_bad_position(
@@ -1329,6 +1457,11 @@ class TestCountValuesByPosition:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > position_out_of_range\n"
+        ) in captured.err
 
 
     def test_count_values_by_position_rejects_mixed_row_types(
@@ -1370,6 +1503,12 @@ class TestCountValuesByPosition:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > another_row_in_data_sequence > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
 
     def test_count_values_by_position_rejects_unequal_row_lengths(
             self,
@@ -1409,6 +1548,12 @@ class TestCountValuesByPosition:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > row_length\n"
+        ) in captured.err
+        assert "\nAll rows must have the same length\n" in captured.err
 
 
     def test_count_values_by_position_rejects_mixed_selected_types(
@@ -1450,6 +1595,12 @@ class TestCountValuesByPosition:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.count_values_by_position > another_row__position > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
 
 
     @pytest.mark.parametrize(("position", "expected"), [
