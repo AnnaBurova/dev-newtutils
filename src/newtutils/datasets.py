@@ -67,6 +67,7 @@ Functions:
         list_one: list[int] | list[str],
         list_two: list[int] | list[str],
         *,
+        display_success: bool = True,
         location: str = "",
         stop: bool = True,
         ) -> bool
@@ -660,6 +661,7 @@ def compare_two_lists(
         list_one: list[int] | list[str],
         list_two: list[int] | list[str],
         *,
+        display_success: bool = True,
         location: str = "",
         stop: bool = True,
         ) -> bool:
@@ -673,6 +675,9 @@ def compare_two_lists(
             The first list of values.
         list_two (list[int] | list[str]):
             The second list of values.
+        display_success (bool):
+            If True, reports a success message when the lists match.<br>
+            Defaults to True.
         location (str):
             Additional context to include in error locations.<br>
             Defaults to an empty string.
@@ -700,7 +705,8 @@ def compare_two_lists(
     extra_ids = sorted(set_two - set_one)
 
     if not missing_ids and not extra_ids:
-        NewtCons.report_success("Lists match: True")
+        if display_success:
+            NewtCons.report_success("Lists match: True")
         return True
 
     report_lines = ["Lists match: False"]
