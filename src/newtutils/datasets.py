@@ -691,10 +691,7 @@ def compare_two_lists(
             Terminates with code 1.
 
     """
-    location = NewtCons.add_route_to_location(
-        location,
-        "Newt.datasets.compare_two_lists",
-    )
+    location = NewtCons.add_route_to_location(location, "Newt.datasets.compare_two_lists")
 
     set_one = set(list_one)
     set_two = set(list_two)
