@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 68 items
+collecting ... collected 72 items
 
 test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[yes] 
 ======================================================================== START
@@ -1127,5 +1127,66 @@ result         =  {'1': 3, 'True': 1}
 (no stderr captured)
 ======================================================================== END
 PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_hides_success_output 
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 68 passed ==============================
+Function: test_compare_two_lists_hides_success_output
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_displays_success_output 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_displays_success_output
+------------------------------------------------------------------------
+[1m[32m
+ ✅  Lists match: True  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_exits_on_mismatch 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_exits_on_mismatch
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.compare_two_lists
+::: ERROR :::
+Lists match: False
+Missing elements: [1]
+Extra elements:   [2]
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_reports_mismatch_details 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_reports_mismatch_details
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.compare_two_lists
+::: ERROR :::
+Lists match: False
+Missing elements: [1]
+Extra elements:   [2]
+[0m
+
+======================================================================== END
+PASSED
+
+============================= 72 passed ==============================
