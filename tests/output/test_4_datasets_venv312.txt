@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 72 items
+collecting ... collected 77 items
 
 test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[yes] 
 ======================================================================== START
@@ -1127,6 +1127,96 @@ result         =  {'1': 3, 'True': 1}
 (no stderr captured)
 ======================================================================== END
 PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_rejects_non_list_inputs[hello-list_two0] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_rejects_non_list_inputs
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.compare_two_lists > validate_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         hello
+Received type: <class 'str'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_rejects_non_list_inputs[list_one1-hello] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_rejects_non_list_inputs
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.compare_two_lists > validate_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         hello
+Received type: <class 'str'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_rejects_non_bool_display_success[yes] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_rejects_non_bool_display_success
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.compare_two_lists > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_rejects_non_bool_display_success[1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_rejects_non_bool_display_success
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.compare_two_lists > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCompareTwoLists::test_compare_two_lists_rejects_non_bool_display_success[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_compare_two_lists_rejects_non_bool_display_success
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.compare_two_lists > validate_bool > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+PASSED
 test_datasets.py::TestCompareTwoLists::test_compare_two_lists_hides_success_output 
 ======================================================================== START
 ----------------------------------------------------- captured.out -----
@@ -1189,4 +1279,4 @@ Extra elements:   [2]
 ======================================================================== END
 PASSED
 
-============================= 72 passed ==============================
+============================= 77 passed ==============================
