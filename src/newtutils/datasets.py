@@ -152,7 +152,15 @@ def _group_and_sort_sequence(
             Whether to reverse the order within each type group.
 
     Returns:
-        out (tuple[list[object]]):
+        out (tuple[
+            list[None],
+            list[bool],
+            list[int],
+            list[float],
+            list[str],
+            list[tuple[object, ...]],
+            list[object]
+        ]):
             Seven sorted lists for `None`, `bool`, `int`, `float`,
             `str`, `tuple`, and unsupported items.
 
