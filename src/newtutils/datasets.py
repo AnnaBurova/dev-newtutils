@@ -71,6 +71,14 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> bool
+    def check_dict_keys(
+        data_mapping: dict[str, object],
+        expected_keys: set[str] | list[str] | tuple[str, ...],
+        *,
+        display_success: bool = True,
+        location: str = "",
+        stop: bool = True,
+        ) -> bool
 """
 
 from __future__ import annotations
@@ -779,3 +787,74 @@ def compare_two_lists(
         stop=stop,
     )
     return False
+
+
+def check_dict_keys(
+        data_mapping: dict[str, object],
+        expected_keys: set[str] | list[str] | tuple[str, ...],
+        *,
+        display_success: bool = True,
+        location: str = "",
+        stop: bool = True,
+        ) -> bool:
+    """## Validate that a dictionary contains exactly the expected keys.
+
+    Compares the keys of `data_mapping` against `expected_keys` using
+    `compare_two_lists()`.
+
+    Args:
+        data_mapping (dict[str, object]):
+            Dictionary to validate.
+
+        expected_keys (set[str] | list[str] | tuple[str, ...]):
+            Collection of keys that must be present in the dictionary.
+
+        display_success (bool):
+            If True, prints a success message when keys match.<br>
+            Defaults to True.
+
+        location (str):
+            Additional location context for error reporting.<br>
+            Defaults to an empty string.
+
+        stop (bool):
+            If True, raises `SystemExit(1)` when validation fails.<br>
+            If False, reports validation errors and returns False.<br>
+            Defaults to True.
+
+    Returns:
+        out (bool):
+            True if the dictionary contains exactly the expected keys,<br>
+            otherwise False.
+
+    Raises:
+        SystemExit:
+            If input types are invalid, or if keys do not match and `stop=True`.<br>
+            Terminates with code 1.
+
+    """
+    location = NewtCons.add_route_to_location(location, "Newt.datasets.check_dict_keys")
+
+    NewtCons.validate_object(
+        data_mapping,
+        dict,
+        forbid_empty=False,
+        location=NewtCons.add_route_to_location(location, "data_mapping"),
+        stop=True,
+    )
+
+    NewtCons.validate_object(
+        expected_keys,
+        (set, list, tuple),
+        forbid_empty=False,
+        location=NewtCons.add_route_to_location(location, "expected_keys"),
+        stop=True,
+    )
+
+    return compare_two_lists(
+        list(expected_keys),
+        list(data_mapping.keys()),
+        display_success=display_success,
+        location=location,
+        stop=stop,
+    )
