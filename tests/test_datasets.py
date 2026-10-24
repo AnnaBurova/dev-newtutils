@@ -1805,6 +1805,95 @@ class TestCountValuesByPosition:
 class TestCompareTwoLists:
     """Tests for the compare_two_lists() function."""
 
+    @pytest.mark.parametrize(("list_one", "list_two"), [
+        ("hello", [1]),
+        ([1], "hello"),
+    ])
+    def test_compare_two_lists_rejects_non_list_inputs(
+            self,
+            list_one: object,
+            list_two: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure compare_two_lists() requires real list arguments."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.compare_two_lists(
+                list_one,  # pyright: ignore[reportArgumentType]
+                list_two,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.compare_two_lists > validate_list > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
+    def test_compare_two_lists_rejects_non_bool_display_success(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure compare_two_lists() requires a real bool for display_success."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.compare_two_lists(
+                ["hello"],
+                ["hello"],
+                display_success=invalid_example,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.compare_two_lists > validate_bool > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
     def test_compare_two_lists_hides_success_output(
             self,
             capsys: pytest.CaptureFixture[str],
