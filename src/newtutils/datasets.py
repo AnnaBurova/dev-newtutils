@@ -730,11 +730,31 @@ def compare_two_lists(
 
     Raises:
         SystemExit:
-            If the lists do not match and `stop=True`.<br>
+            If input types are invalid, or if the lists do not match and `stop=True`.<br>
             Terminates with code 1.
 
     """
     location = NewtCons.add_route_to_location(location, "Newt.datasets.compare_two_lists")
+
+    for validate_list in (
+        list_one,
+        list_two,
+    ):
+        NewtCons.validate_object(
+            validate_list,
+            list,
+            forbid_empty=False,
+            location=NewtCons.add_route_to_location(location, "validate_list"),
+            stop=True,
+        )
+
+    NewtCons.validate_object(
+        display_success,
+        bool,
+        forbid_empty=False,
+        location=NewtCons.add_route_to_location(location, "validate_bool"),
+        stop=True,
+    )
 
     set_one = set(list_one)
     set_two = set(list_two)
