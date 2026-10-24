@@ -428,10 +428,7 @@ def validate_object(
         else (expected_type,)
     )
 
-    if isinstance(expected_tuple, tuple) and any(
-            not isinstance(expected_item, type)
-            for expected_item in expected_tuple
-            ):
+    if any(not isinstance(expected_item, type) for expected_item in expected_tuple):
         report_error(
             "All Expected tuple items must be types",
             f"Value:         {expected_type}",
@@ -456,10 +453,10 @@ def validate_object(
     if forbid_empty:
         is_empty = False
 
-        if obj is None and type(None) in expected_tuple:
+        if obj is None:
             is_empty = True
 
-        elif type(obj) is bool and bool in expected_tuple:
+        elif type(obj) is bool:
             is_empty = obj is False
 
         else:
