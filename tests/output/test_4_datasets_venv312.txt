@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 77 items
+collecting ... collected 90 items
 
 test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[yes] 
 ======================================================================== START
@@ -1278,5 +1278,220 @@ Extra elements:   [2]
 
 ======================================================================== END
 PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_non_dict_data_mapping[not a dict] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 77 passed ==============================
+Function: test_check_dict_keys_rejects_non_dict_data_mapping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > data_mapping > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         not a dict
+Received type: <class 'str'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_non_dict_data_mapping[data_mapping1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_non_dict_data_mapping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > data_mapping > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         ['a']
+Received type: <class 'list'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_non_dict_data_mapping[123] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_non_dict_data_mapping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > data_mapping > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_non_dict_data_mapping[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_non_dict_data_mapping
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > data_mapping > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_invalid_expected_keys[abc] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_invalid_expected_keys
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > expected_keys > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         abc
+Received type: <class 'str'>
+Expected type: (<class 'set'>, <class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_invalid_expected_keys[expected_keys1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_invalid_expected_keys
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > expected_keys > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         {'a': 1}
+Received type: <class 'dict'>
+Expected type: (<class 'set'>, <class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_invalid_expected_keys[123] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_invalid_expected_keys
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > expected_keys > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: (<class 'set'>, <class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_rejects_invalid_expected_keys[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_rejects_invalid_expected_keys
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.check_dict_keys > expected_keys > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: (<class 'set'>, <class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_displays_success_output[expected_keys0] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_displays_success_output
+------------------------------------------------------------------------
+[1m[32m
+ ✅  Lists match: True  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_displays_success_output[expected_keys1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_displays_success_output
+------------------------------------------------------------------------
+[1m[32m
+ ✅  Lists match: True  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_displays_success_output[expected_keys2] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_displays_success_output
+------------------------------------------------------------------------
+[1m[32m
+ ✅  Lists match: True  ✅ 
+[0m
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_hides_success_output 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_hides_success_output
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestCheckDictKeys::test_check_dict_keys_reports_mismatch_details 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_check_dict_keys_reports_mismatch_details
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.check_dict_keys > Newt.datasets.compare_two_lists
+::: ERROR :::
+Lists match: False
+Missing elements: ['b']
+Extra elements:   ['c']
+[0m
+
+======================================================================== END
+PASSED
+
+============================= 90 passed ==============================
