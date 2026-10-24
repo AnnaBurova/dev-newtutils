@@ -693,7 +693,7 @@ class TestValidateObject:
             expected_type: object,
             capsys: pytest.CaptureFixture[str],
             ) -> None:
-        """Ensure validate_object() rejects mismatches and malformed type specs."""
+        """Ensure validate_object() exits with code 1 for mismatches and malformed type specs."""
         func_name = newt_print_function_name()
 
         with pytest.raises(SystemExit) as exc_info:
