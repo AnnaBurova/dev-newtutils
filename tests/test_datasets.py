@@ -10,6 +10,7 @@ Functions:
 - counting_sequence
 - count_values_by_position
 - compare_two_lists
+- check_dict_keys
 """
 
 from __future__ import annotations
@@ -2044,3 +2045,217 @@ class TestCompareTwoLists:
         assert "\nLists match: False\n" in captured.err
         assert "\nMissing elements: [1]\n" in captured.err
         assert "\nExtra elements:   [2]\n" in captured.err
+
+
+class TestCheckDictKeys:
+    """Tests for the check_dict_keys() function."""
+
+    @pytest.mark.parametrize(("data_mapping"), [
+        "not a dict",
+        ["a"],
+        123,
+        None,
+    ])
+    def test_check_dict_keys_rejects_non_dict_data_mapping(
+            self,
+            data_mapping: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure check_dict_keys() requires a real dict for data_mapping."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.check_dict_keys(
+                data_mapping,  # pyright: ignore[reportArgumentType]
+                {"a"},
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.check_dict_keys > data_mapping > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
+    @pytest.mark.parametrize(("expected_keys"), [
+        "abc",
+        {"a": 1},
+        123,
+        None,
+    ])
+    def test_check_dict_keys_rejects_invalid_expected_keys(
+            self,
+            expected_keys: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure check_dict_keys() requires set, list, or tuple for expected_keys."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.check_dict_keys(
+                {"a": 1},
+                expected_keys,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.check_dict_keys > expected_keys > "
+            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
+    @pytest.mark.parametrize(("expected_keys"), [
+        {"a", "b"},
+        ["b", "a"],
+        ("a", "b"),
+    ])
+    def test_check_dict_keys_displays_success_output(
+            self,
+            expected_keys: set[str] | list[str] | tuple[str, ...],
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure matching keys with set, list, or tuple report success by default."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.check_dict_keys(
+            {"a": 1, "b": 2},
+            expected_keys,
+            display_success=True,
+        )
+
+        assert result is True
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+        assert captured.out.count("\u2705") == 2  # noqa: PLR2004
+        assert "\n \u2705  Lists match: True  \u2705 \n" in captured.out
+
+
+    def test_check_dict_keys_hides_success_output(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure display_success=False suppresses matching-keys output."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.check_dict_keys(
+            {"a": 1, "b": 2},
+            {"b", "a"},
+            display_success=False,
+        )
+
+        assert result is True
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_check_dict_keys_reports_mismatch_details(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure stop=False reports location, missing, and extra keys."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.check_dict_keys(
+            {"a": 1, "c": 3},
+            {"a", "b"},
+            location=__name__,
+            stop=False,
+        )
+
+        assert result is False
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > Newt.datasets.check_dict_keys > "
+            "Newt.datasets.compare_two_lists\n"
+        ) in captured.err
+        assert "\nLists match: False\n" in captured.err
+        assert "\nMissing elements: ['b']\n" in captured.err
+        assert "\nExtra elements:   ['c']\n" in captured.err
