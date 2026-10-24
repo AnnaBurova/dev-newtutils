@@ -430,7 +430,7 @@ def validate_object(
 
     if any(not isinstance(expected_item, type) for expected_item in expected_tuple):
         report_error(
-            "All Expected tuple items must be types",
+            "All expected tuple items must be types",
             f"Value:         {expected_type}",
             f"Received type: {type(expected_type)}",
             location=add_route_to_location(location, "expected_types_are_not_types"),
