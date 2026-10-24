@@ -531,8 +531,8 @@ class TestSortingSequence:
     ])
     def test_sorting_sequence_handles_small_repeated_inputs(
             self,
-            data_sequence: list[int],
-            expected: list[int],
+            data_sequence: list[object],
+            expected: list[object],
             capsys: pytest.CaptureFixture[str],
             ) -> None:
         """Ensure single and repeatedly duplicated inputs are handled."""
