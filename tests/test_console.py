@@ -176,7 +176,7 @@ class TestReportError:
 
         NewtCons.report_error(
             given_value,
-            location=f"{__name__}",
+            location=__name__,
             stop=False,
         )
 

@@ -1928,7 +1928,7 @@ class TestCompareTwoLists:
         result = NewtData.compare_two_lists(
             [3, 1, 1],
             [2, 3, 3],
-            location=f"{__name__}",
+            location=__name__,
             stop=False,
         )
 
