@@ -2226,7 +2226,7 @@ result         =  False
 [1m[31m
 Location: Newt.console.validate_object > expected_types_are_not_types
 ::: ERROR :::
-All Expected tuple items must be types
+All expected tuple items must be types
 Value:         (<class 'str'>, 42)
 Received type: <class 'tuple'>
 [0m
@@ -2283,7 +2283,7 @@ Function: test_validate_object_rejects_mismatches_by_exiting
 [1m[31m
 Location: Newt.console.validate_object > expected_types_are_not_types
 ::: ERROR :::
-All Expected tuple items must be types
+All expected tuple items must be types
 Value:         (<class 'str'>, 42)
 Received type: <class 'tuple'>
 [0m
