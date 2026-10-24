@@ -40,7 +40,7 @@ __all__ = [
 
 # ===== Project ======================================================= =======
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 __author__ = "Anna Burova"
 __email__ = "burova.anna+git@gmail.com"
 __description__ = (

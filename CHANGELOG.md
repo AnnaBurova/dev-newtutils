@@ -6,6 +6,32 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.11.0] Dictionary Key Validation
+
+**Date:** 2026-10-25
+
+### Added
+
+- Add `check_dict_keys()` to `newtutils.datasets` to validate
+that a dictionary contains exactly the expected keys.
+
+### Fixed
+
+- Validate `compare_two_lists()` inputs before set conversion,
+rejecting non-list values and non-boolean display flags with structured errors.
+- Apply `forbid_empty=True` consistently to `None` and boolean values in `validate_object()`.
+- Correct the expected-type error wording in `validate_object()`.
+
+### Notes
+
+- `check_dict_keys()` accepts a `set`, `list`, or `tuple` of expected keys and
+ignores key order and duplicate values.
+- Matching keys return `True`, while mismatches report missing and extra keys
+and raise `SystemExit(1)` by default.
+- Set `display_success=False` to suppress success output for matching keys.
+
+---
+
 ## [0.10.0] Dataset List Comparison
 
 **Date:** 2026-10-24
