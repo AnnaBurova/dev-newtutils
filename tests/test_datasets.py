@@ -12,6 +12,7 @@ Functions:
 - compare_two_lists
 - check_dict_keys
 - reorder_dict
+- sorting_dict_by_keys
 """
 
 from __future__ import annotations
@@ -2511,3 +2512,699 @@ class TestReorderDict:
         assert captured.err.count("::: ERROR :::") == 1
 
         assert "\nLocation: tests.test_datasets > Newt.datasets.reorder_dict > " in captured.err
+
+
+class TestSortingDictByKeys:
+    """Tests for the sorting_dict_by_keys() function."""
+
+    @pytest.mark.parametrize(("invalid_example"), WRONG_BOOL)
+    def test_sorting_dict_by_keys_rejects_non_bool_reverse(
+            self,
+            invalid_example: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure sorting_dict_by_keys() requires a real bool for reverse."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.sorting_dict_by_keys(
+                [{"a": 1}],
+                "a",
+                reverse=invalid_example,  # pyright: ignore[reportArgumentType]
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "reverse > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
+    @pytest.mark.parametrize(("data_list"), [
+        "not a list",
+        {"a": 1},
+        ("a",),
+        123,
+        None,
+    ])
+    def test_sorting_dict_by_keys_exits_for_non_list_data_list(
+            self,
+            data_list: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure sorting_dict_by_keys() requires a real list for data_list."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.sorting_dict_by_keys(
+                data_list,  # pyright: ignore[reportArgumentType]
+                "a",
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "data_list > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
+    @pytest.mark.parametrize(("data_list"), [
+        "not a list",
+        {"a": 1},
+        ("a",),
+        123,
+        None,
+    ])
+    def test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally(
+            self,
+            data_list: object,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure sorting_dict_by_keys() rejects a non-list input non-fatally."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,  # pyright: ignore[reportArgumentType]
+            "a",
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "data_list > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+
+
+    def test_sorting_dict_by_keys_rejects_empty_list_when_requested(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure forbid_empty reports an empty input and returns an empty list."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.sorting_dict_by_keys(
+            [],
+            "a",
+            forbid_empty=True,
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "data_list > "
+            "Newt.console.validate_object > "
+            "value_is_empty\n"
+        ) in captured.err
+
+
+    def test_sorting_dict_by_keys_allows_empty_when_not_forbidden(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure sorting_dict_by_keys() allows an empty list when forbid_empty=False."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.sorting_dict_by_keys(
+            [],
+            "a",
+            forbid_empty=False,
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_sorting_dict_by_keys_exits_for_invalid_element_type(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure non-dict/non-None elements raise SystemExit(1) when stop=True."""
+        func_name = newt_print_function_name()
+
+        data_list: list[object] = [{"a": 1}, "invalid"]
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.sorting_dict_by_keys(
+                data_list,  # pyright: ignore[reportArgumentType]
+                "a",
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "element_in_data_list > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "invalid_element_type\n"
+        ) in captured.err
+        assert "\n`data_list` must contain only dicts or None\n" in captured.err
+
+
+    def test_sorting_dict_by_keys_rejects_invalid_element_type_non_fatally(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure non-dict/non-None elements return [] when stop=False."""
+        func_name = newt_print_function_name()
+
+        data_list: list[object] = [{"a": 1}, "invalid"]
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,  # pyright: ignore[reportArgumentType]
+            "a",
+            location=__name__,
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "element_in_data_list > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "invalid_element_type\n"
+        ) in captured.err
+        assert "\n`data_list` must contain only dicts or None\n" in captured.err
+
+
+    def test_sorting_dict_by_keys_exits_for_non_str_dict_key(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure non-string keys inside dicts raise SystemExit(1) when stop=True."""
+        func_name = newt_print_function_name()
+
+        data_list: list[object] = [{1: "value"}, {"a": 2}]
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.sorting_dict_by_keys(
+                data_list,  # pyright: ignore[reportArgumentType]
+                "a",
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "key_in_element > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "invalid_key_type\n"
+        ) in captured.err
+        assert "\nDictionary keys must be strings\n" in captured.err
+
+
+    def test_sorting_dict_by_keys_rejects_non_str_dict_key_non_fatally(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure non-string keys inside dicts return [] when stop=False."""
+        func_name = newt_print_function_name()
+
+        data_list: list[object] = [{1: "value"}, {"a": 2}]
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,  # pyright: ignore[reportArgumentType]
+            "a",
+            location=__name__,
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "key_in_element > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "_validate_dict_list > "
+            "invalid_key_type\n"
+        ) in captured.err
+        assert "\nDictionary keys must be strings\n" in captured.err
+
+
+    def test_sorting_dict_by_keys_rejects_non_str_sorting_keys(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure non-string sorting_keys report an error and return [] when stop=False."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [{"a": 2}, {"a": 1}]
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            "a",
+            123,  # pyright: ignore[reportArgumentType]
+            stop=False,
+        )
+        assert result == []
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 2  # noqa: PLR2004
+
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "sorting_keys > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
+        ) in captured.err
+        assert (
+            "\nLocation: "
+            "Newt.datasets.sorting_dict_by_keys > "
+            "invalid_sorting_keys\n"
+        ) in captured.err
+        assert "\nSorting keys must be strings\n" in captured.err
+
+
+    def test_sorting_dict_by_keys_orders_all_priority_groups(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure all documented type-priority groups (0..9) sort deterministically."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"b": 1},                # 9: missing key
+            {"a": [1, 2]},           # 8: other type (list)
+            {"a": (2,)},             # 7: tuple
+            {"a": (1,)},             # 7: tuple
+            {"a": "z"},              # 6: str
+            {"a": "a"},              # 6: str
+            {"a": 2.5},              # 5: float
+            {"a": 1.5},              # 5: float
+            {"a": 2},                # 4: int
+            {"a": 1},                # 4: int
+            {"a": True},             # 3: bool
+            {"a": False},            # 3: bool
+            {"a": None},             # 2: None value
+            {},                      # 1: empty dict
+            None,                    # 0: None element
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(data_list, "a")
+
+        assert result == [
+            None,
+            {},
+            {"a": None},
+            {"a": False},
+            {"a": True},
+            {"a": 1},
+            {"a": 2},
+            {"a": 1.5},
+            {"a": 2.5},
+            {"a": "a"},
+            {"a": "z"},
+            {"a": (1,)},
+            {"a": (2,)},
+            {"a": [1, 2]},
+            {"b": 1},
+        ]
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_sorting_dict_by_keys_sorts_by_multiple_keys_and_reverse(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure multiple sorting keys and reverse=True are applied in priority order."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"group": 2, "name": "b"},
+            {"group": 1, "name": "c"},
+            {"group": 1, "name": "a"},
+            {"group": 2, "name": "a"},
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            "group",
+            "name",
+            reverse=True,
+        )
+
+        assert result == [
+            {"group": 2, "name": "b"},
+            {"group": 2, "name": "a"},
+            {"group": 1, "name": "c"},
+            {"group": 1, "name": "a"},
+        ]
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_sorting_dict_by_keys_auto_detects_single_shared_key(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure a single shared key is auto-detected when no sorting_keys are passed."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"a": 2},
+            {"a": "x"},
+            {"a": 1},
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(data_list)
+
+        assert result == [
+            {"a": 1},
+            {"a": 2},
+            {"a": "x"},
+        ]
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize(("reverse", "expected"), [
+        (False, [{"a": 2}, {"b": 1}, {"a": 1}]),
+        (True, [{"a": 1}, {"b": 1}, {"a": 2}]),
+    ])
+    def test_sorting_dict_by_keys_preserves_or_reverses_when_no_shared_key(
+            self,
+            reverse: bool,
+            expected: list[dict[str, object] | None],
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure order is preserved (or reversed) when auto-detection cannot find one key."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"a": 2},
+            {"b": 1},
+            {"a": 1},
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            reverse=reverse,
+        )
+
+        assert result == expected
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("reverse    = ", reverse)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
