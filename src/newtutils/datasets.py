@@ -87,6 +87,10 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> dict[str, object]
+    def _build_dict_sort_key(
+        element: dict[str, object] | None,
+        sorting_keys: tuple[str, ...],
+        ) -> list[tuple[int, object]]
 """
 
 from __future__ import annotations
@@ -951,3 +955,69 @@ def reorder_dict(
             new_dict[key] = value
 
     return new_dict
+
+
+def _build_dict_sort_key(
+        element: dict[str, object] | None,
+        sorting_keys: tuple[str, ...],
+        ) -> list[tuple[int, object]]:
+    """## Build a comparable sort key for a dictionary item.
+
+    Produces a list of `(priority_group, comparable_value)` tuples
+    in the following deterministic ascending order:
+
+    0. `None` element (item in `data_list` is `None`).
+    1. Empty dict (`{}`).
+    2. `None` value (key exists and value is `None`).
+    3. `bool` (`False` < `True`).
+    4. `int` (sorted numerically).
+    5. `float` (sorted numerically).
+    6. `str` (sorted lexicographically).
+    7. `tuple` (sorted by deterministic string representation).
+    8. Other types (sorted by deterministic string representation).
+    9. Missing key (key does not exist in the dict).
+
+    Args:
+        element (dict[str, object] | None):
+            Dictionary entry or `None` from the input list.
+
+        sorting_keys (tuple[str, ...]):
+            Keys to extract from `element`, in priority order.
+
+    Returns:
+        out (list[tuple[int, object]]):
+            A list of comparable `(group_index, value)` tuples for `sorted()`.
+
+    """
+    if element is None:
+        return [(0, "")]
+
+    if not element:
+        return [(1, "")]
+
+    direct_types: dict[type, int] = {
+        bool: 3,
+        int: 4,
+        float: 5,
+        str: 6,
+    }
+
+    key_result: list[tuple[int, object]] = []
+    for key in sorting_keys:
+        if key not in element:
+            key_result.append((9, ""))
+            continue
+
+        val = element[key]
+        val_type = type(val)
+
+        if val is None:
+            key_result.append((2, NewtCons.convert_to_str(val)))
+        elif val_type in direct_types:
+            key_result.append((direct_types[val_type], val))
+        elif isinstance(val, tuple):
+            key_result.append((7, NewtCons.convert_to_str(val)))
+        else:
+            key_result.append((8, NewtCons.convert_to_str(val)))
+
+    return key_result
