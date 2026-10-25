@@ -11,6 +11,7 @@ Functions:
 - count_values_by_position
 - compare_two_lists
 - check_dict_keys
+- reorder_dict
 """
 
 from __future__ import annotations
@@ -2259,3 +2260,200 @@ class TestCheckDictKeys:
         assert "\nLists match: False\n" in captured.err
         assert "\nMissing elements: ['b']\n" in captured.err
         assert "\nExtra elements:   ['c']\n" in captured.err
+
+
+class TestReorderDict:
+    """Tests for the reorder_dict() function."""
+
+    @pytest.mark.parametrize(("old_dict", "order_list", "expected"), [
+        # list: partial order, remaining keys keep original order
+        (
+            {"c": 3, "a": 1, "b": 2},
+            ["b", "c"],
+            {"b": 2, "c": 3, "a": 1},
+        ),
+        # tuple: full order
+        (
+            {"c": 3, "a": 1, "b": 2},
+            ("a", "b", "c"),
+            {"a": 1, "b": 2, "c": 3},
+        ),
+        # keys in order_list missing in old_dict are ignored
+        (
+            {"c": 3, "a": 1, "b": 2},
+            ["missing", "b", "another_missing"],
+            {"b": 2, "c": 3, "a": 1},
+        ),
+        # duplicate keys in order_list keep first occurrence order
+        (
+            {"c": 3, "a": 1, "b": 2},
+            ["b", "c", "b", "a"],
+            {"b": 2, "c": 3, "a": 1},
+        ),
+        # empty inputs allowed by default (forbid_empty=False)
+        (
+            {},
+            ["a", "b"],
+            {},
+        ),
+        (
+            {"b": 2, "a": 1},
+            [],
+            {"b": 2, "a": 1},
+        ),
+        (
+            {},
+            (),
+            {},
+        ),
+    ])
+    def test_reorder_dict_valid(
+            self,
+            old_dict: dict[str, object],
+            order_list: list[str] | tuple[str, ...],
+            expected: dict[str, object],
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure NewtData.reorder_dict() reorders keys without mutating input."""
+        func_name = newt_print_function_name()
+
+        original_keys = list(old_dict.keys())
+        original_copy = old_dict.copy()
+
+        result = NewtData.reorder_dict(old_dict, order_list)
+
+        assert result == expected
+        assert list(result.keys()) == list(expected.keys())
+        assert result is not old_dict
+        assert old_dict == original_copy
+        assert list(old_dict.keys()) == original_keys
+
+        print("old_dict    = ", old_dict)
+        print("order_list  = ", order_list)
+        print("expected    = ", expected)
+        print("result      = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize(("old_dict", "order_list", "forbid_empty"), [
+        # invalid old_dict type
+        (["a", "b"], ["a"], False),
+        (None, ["a"], False),
+        # invalid order_list type
+        ({"a": 1}, "a", False),
+        ({"a": 1}, {"a"}, False),
+        ({"a": 1}, None, False),
+        # empty rejected when forbid_empty=True
+        ({}, ["a"], True),
+        ({"a": 1}, [], True),
+        ({"a": 1}, (), True),
+    ])
+    def test_reorder_dict_invalid_stop_false(
+            self,
+            old_dict: object,
+            order_list: object,
+            forbid_empty: bool,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure invalid inputs return {} and report error when stop=False."""
+        func_name = newt_print_function_name()
+
+        result = NewtData.reorder_dict(
+            old_dict,  # pyright: ignore[reportArgumentType]
+            order_list,  # pyright: ignore[reportArgumentType]
+            forbid_empty=forbid_empty,
+            location=__name__,
+            stop=False,
+        )
+
+        assert result == {}
+
+        print("old_dict    = ", old_dict)
+        print("order_list  = ", order_list)
+        print("result      = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > Newt.datasets.reorder_dict > "
+        ) in captured.err
+
+
+    @pytest.mark.parametrize(("old_dict", "order_list", "forbid_empty"), [
+        ("not_a_dict", ["a"], False),
+        ({"a": 1}, "not_a_list_or_tuple", False),
+        ({}, ["a"], True),
+        ({"a": 1}, [], True),
+    ])
+    def test_reorder_dict_invalid_stop_true(
+            self,
+            old_dict: object,
+            order_list: object,
+            forbid_empty: bool,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure invalid inputs raise SystemExit(1) when stop=True."""
+        func_name = newt_print_function_name()
+
+        with pytest.raises(SystemExit) as exc_info:
+            NewtData.reorder_dict(
+                old_dict,  # pyright: ignore[reportArgumentType]
+                order_list,  # pyright: ignore[reportArgumentType]
+                forbid_empty=forbid_empty,
+                location=__name__,
+                stop=True,
+            )
+        assert exc_info.type is SystemExit
+        assert exc_info.value.code == 1
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
+        assert len(captured.err) > 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 1
+
+        assert (
+            "\nLocation: "
+            "tests.test_datasets > Newt.datasets.reorder_dict > "
+        ) in captured.err
