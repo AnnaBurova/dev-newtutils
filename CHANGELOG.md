@@ -6,6 +6,24 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.12.0] Dictionary Reordering
+
+**Date:** 2026-10-25
+
+### Added
+
+- Add `reorder_dict()` to `newtutils.datasets` to create a new dictionary with
+keys ordered according to a specified list or tuple.
+
+### Notes
+
+- Keys listed first appear in the exact requested order.
+- Remaining dictionary keys retain their original order.
+- Keys absent from the original dictionary are ignored.
+- The original dictionary remains unchanged.
+
+---
+
 ## [0.11.0] Dictionary Key Validation
 
 **Date:** 2026-10-25
