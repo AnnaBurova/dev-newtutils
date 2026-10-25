@@ -906,7 +906,7 @@ result         =  {}
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.count_values_by_position > first_row > Newt.console.validate_object > type_not_in_expected_tuple
+Location: Newt.datasets.count_values_by_position > _extract_column_values > first_row > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         a
 Received type: <class 'str'>
@@ -924,7 +924,7 @@ Function: test_count_values_by_position_rejects_bad_position
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.count_values_by_position > position_out_of_range
+Location: Newt.datasets.count_values_by_position > _extract_column_values > position_out_of_range
 ::: ERROR :::
 Position 10 out of range
 Valid range: -1 to 0
@@ -941,7 +941,7 @@ Function: test_count_values_by_position_rejects_bad_position
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.count_values_by_position > position_out_of_range
+Location: Newt.datasets.count_values_by_position > _extract_column_values > position_out_of_range
 ::: ERROR :::
 Position -2 out of range
 Valid range: -1 to 0
@@ -960,7 +960,7 @@ result         =  {}
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.count_values_by_position > another_row_in_data_sequence > Newt.console.validate_object > type_not_in_expected_tuple
+Location: Newt.datasets.count_values_by_position > _extract_column_values > another_row_in_data_sequence > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         ['b', 20]
 Received type: <class 'list'>
@@ -980,7 +980,7 @@ result         =  {}
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.count_values_by_position > row_length
+Location: Newt.datasets.count_values_by_position > _extract_column_values > row_length
 ::: ERROR :::
 All rows must have the same length
 Received length: 2
@@ -1001,7 +1001,7 @@ result         =  {}
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
-Location: Newt.datasets.count_values_by_position > another_row__position > Newt.console.validate_object > type_not_in_expected_tuple
+Location: Newt.datasets.count_values_by_position > _extract_column_values > another_row__position > Newt.console.validate_object > type_not_in_expected_tuple
 ::: ERROR :::
 Value:         20
 Received type: <class 'int'>
