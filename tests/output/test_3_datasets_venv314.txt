@@ -232,8 +232,6 @@ data_sequence: [(1, {'unsupported': True})]
 
 Function: test_sorting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
-data_sequence  =  [(1, {'unsupported': True})]
-result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -542,8 +540,6 @@ data_sequence: [(1, {'unsupported': True})]
 
 Function: test_counting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
-data_sequence  =  [(1, {'unsupported': True})]
-result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m

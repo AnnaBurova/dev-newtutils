@@ -246,8 +246,6 @@ test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_nested_inva
 
 Function: test_sorting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
-data_sequence  =  [(1, {'unsupported': True})]
-result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
@@ -577,8 +575,6 @@ test_datasets.py::TestCountingSequence::test_counting_sequence_rejects_nested_in
 
 Function: test_counting_sequence_rejects_nested_invalid_values
 ------------------------------------------------------------------------
-data_sequence  =  [(1, {'unsupported': True})]
-result         =  []
 
 ----------------------------------------------------- captured.err -----
 [1m[31m
