@@ -1421,7 +1421,9 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > first_row > "
+            "Newt.datasets.count_values_by_position > "
+            "_extract_column_values > "
+            "first_row > "
             "Newt.console.validate_object > type_not_in_expected_tuple\n"
         ) in captured.err
 
@@ -1463,7 +1465,9 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > position_out_of_range\n"
+            "Newt.datasets.count_values_by_position > "
+            "_extract_column_values > "
+            "position_out_of_range\n"
         ) in captured.err
 
 
@@ -1508,7 +1512,9 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > another_row_in_data_sequence > "
+            "Newt.datasets.count_values_by_position "
+            "> _extract_column_values > "
+            "another_row_in_data_sequence > "
             "Newt.console.validate_object > type_not_in_expected_tuple\n"
         ) in captured.err
 
@@ -1554,7 +1560,9 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > row_length\n"
+            "Newt.datasets.count_values_by_position > "
+            "_extract_column_values > "
+            "row_length\n"
         ) in captured.err
         assert "\nAll rows must have the same length\n" in captured.err
 
@@ -1601,7 +1609,9 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > another_row__position > "
+            "Newt.datasets.count_values_by_position > "
+            "_extract_column_values > "
+            "another_row__position > "
             "Newt.console.validate_object > type_not_in_expected_tuple\n"
         ) in captured.err
 
