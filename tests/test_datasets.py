@@ -69,8 +69,10 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.sorting_sequence > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -111,8 +113,10 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.sorting_sequence > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -153,8 +157,10 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.sorting_sequence > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -190,8 +196,10 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > data_sequence > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.sorting_sequence > "
+            "data_sequence > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -228,8 +236,10 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > data_sequence > "
-            "Newt.console.validate_object > value_is_empty\n"
+            "Newt.datasets.sorting_sequence > "
+            "data_sequence > "
+            "Newt.console.validate_object > "
+            "value_is_empty\n"
         ) in captured.err
 
 
@@ -301,12 +311,15 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > _is_valid_sequence_value > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.sorting_sequence > "
+            "_is_valid_sequence_value > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > unsupported_element\n"
+            "Newt.datasets.sorting_sequence > "
+            "unsupported_element\n"
         ) in captured.err
         assert "\n`data_sequence` must contain only supported types\n" in captured.err
 
@@ -348,12 +361,15 @@ class TestSortingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > _is_valid_sequence_value > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.sorting_sequence > "
+            "_is_valid_sequence_value > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
         assert (
             "\nLocation: "
-            "Newt.datasets.sorting_sequence > unsupported_element\n"
+            "Newt.datasets.sorting_sequence > "
+            "unsupported_element\n"
         ) in captured.err
         assert "\n`data_sequence` must contain only supported types\n" in captured.err
 
@@ -719,8 +735,10 @@ class TestCountingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.counting_sequence > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -761,8 +779,10 @@ class TestCountingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.counting_sequence > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -799,8 +819,10 @@ class TestCountingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > data_sequence > "
-            "Newt.console.validate_object > value_is_empty\n"
+            "Newt.datasets.counting_sequence > "
+            "data_sequence > "
+            "Newt.console.validate_object > "
+            "value_is_empty\n"
         ) in captured.err
 
 
@@ -872,12 +894,15 @@ class TestCountingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > _is_valid_sequence_value > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.counting_sequence > "
+            "_is_valid_sequence_value > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > unsupported_element\n"
+            "Newt.datasets.counting_sequence > "
+            "unsupported_element\n"
         ) in captured.err
         assert "\n`data_sequence` must contain only supported types\n" in captured.err
 
@@ -919,12 +944,15 @@ class TestCountingSequence:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > _is_valid_sequence_value > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.counting_sequence > "
+            "_is_valid_sequence_value > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
         assert (
             "\nLocation: "
-            "Newt.datasets.counting_sequence > unsupported_element\n"
+            "Newt.datasets.counting_sequence > "
+            "unsupported_element\n"
         ) in captured.err
         assert "\n`data_sequence` must contain only supported types\n" in captured.err
 
@@ -1175,8 +1203,10 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.count_values_by_position > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1217,8 +1247,10 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.count_values_by_position > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1259,8 +1291,10 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.count_values_by_position > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1297,8 +1331,10 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > data_sequence > "
-            "Newt.console.validate_object > value_is_empty\n"
+            "Newt.datasets.count_values_by_position > "
+            "data_sequence > "
+            "Newt.console.validate_object > "
+            "value_is_empty\n"
         ) in captured.err
 
 
@@ -1371,8 +1407,10 @@ class TestCountValuesByPosition:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.count_values_by_position > position > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.count_values_by_position > "
+            "position > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1424,7 +1462,8 @@ class TestCountValuesByPosition:
             "Newt.datasets.count_values_by_position > "
             "_extract_column_values > "
             "first_row > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1515,7 +1554,8 @@ class TestCountValuesByPosition:
             "Newt.datasets.count_values_by_position "
             "> _extract_column_values > "
             "another_row_in_data_sequence > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1612,7 +1652,8 @@ class TestCountValuesByPosition:
             "Newt.datasets.count_values_by_position > "
             "_extract_column_values > "
             "another_row__position > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1858,8 +1899,10 @@ class TestCompareTwoLists:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.compare_two_lists > validate_list > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.compare_two_lists > "
+            "validate_list > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -1901,8 +1944,10 @@ class TestCompareTwoLists:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.compare_two_lists > validate_bool > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.compare_two_lists > "
+            "validate_bool > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -2103,8 +2148,10 @@ class TestCheckDictKeys:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.check_dict_keys > data_mapping > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.check_dict_keys > "
+            "data_mapping > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -2150,8 +2197,10 @@ class TestCheckDictKeys:
 
         assert (
             "\nLocation: "
-            "Newt.datasets.check_dict_keys > expected_keys > "
-            "Newt.console.validate_object > type_not_in_expected_tuple\n"
+            "Newt.datasets.check_dict_keys > "
+            "expected_keys > "
+            "Newt.console.validate_object > "
+            "type_not_in_expected_tuple\n"
         ) in captured.err
 
 
@@ -2264,7 +2313,8 @@ class TestCheckDictKeys:
 
         assert (
             "\nLocation: "
-            "tests.test_datasets > Newt.datasets.check_dict_keys > "
+            "tests.test_datasets > "
+            "Newt.datasets.check_dict_keys > "
             "Newt.datasets.compare_two_lists\n"
         ) in captured.err
         assert "\nLists match: False\n" in captured.err
@@ -2415,7 +2465,8 @@ class TestReorderDict:
 
         assert (
             "\nLocation: "
-            "tests.test_datasets > Newt.datasets.reorder_dict > "
+            "tests.test_datasets > "
+            "Newt.datasets.reorder_dict > "
         ) in captured.err
 
 
@@ -2463,7 +2514,4 @@ class TestReorderDict:
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 1
 
-        assert (
-            "\nLocation: "
-            "tests.test_datasets > Newt.datasets.reorder_dict > "
-        ) in captured.err
+        assert "\nLocation: tests.test_datasets > Newt.datasets.reorder_dict > " in captured.err
