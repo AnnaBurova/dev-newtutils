@@ -79,6 +79,14 @@ Functions:
         location: str = "",
         stop: bool = True,
         ) -> bool
+    def reorder_dict(
+        old_dict: dict[str, object],
+        order_list: list[str] | tuple[str, ...],
+        *,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> dict[str, object]
 """
 
 from __future__ import annotations
@@ -858,3 +866,88 @@ def check_dict_keys(
         location=location,
         stop=stop,
     )
+
+
+def reorder_dict(
+        old_dict: dict[str, object],
+        order_list: list[str] | tuple[str, ...],
+        *,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> dict[str, object]:
+    """## Reorder dictionary keys according to a specified list.
+
+    Keys present in `order_list` are placed first in that exact order.
+    Any remaining keys from `old_dict` are appended in their original order.
+    Keys in `order_list` that do not exist in `old_dict` are ignored.
+    The returned dictionary is new; `old_dict` is not modified.
+
+    Args:
+        old_dict (dict[str, object]):
+            The original dictionary to reorder.
+
+        order_list (list[str] | tuple[str, ...]):
+            List or tuple of keys defining the desired order.
+
+        forbid_empty (bool):
+            Whether to reject an empty `old_dict` or `order_list`.<br>
+            Defaults to False.
+
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+
+        stop (bool):
+            If True, raises `SystemExit(1)` when input validation fails.<br>
+            If False, reports validation errors and returns an empty dict.<br>
+            Defaults to True.
+
+    Returns:
+        out (dict[str, object]):
+            A new dictionary with reordered keys,<br>
+            or an empty dict if validation fails and `stop=False`.
+
+    Raises:
+        SystemExit:
+            If input validation fails and `stop=True`.<br>
+            Terminates with code 1.
+
+    Examples:
+        ```python
+        NewtData.reorder_dict({"c": 3, "a": 1, "b": 2}, ["b", "c"])
+        # Output: {'b': 2, 'c': 3, 'a': 1}
+        ```
+
+    """
+    location = NewtCons.add_route_to_location(location, "Newt.datasets.reorder_dict")
+
+    if not NewtCons.validate_object(
+        old_dict,
+        dict,
+        forbid_empty=forbid_empty,
+        location=NewtCons.add_route_to_location(location, "old_dict"),
+        stop=stop,
+    ):
+        return {}
+
+    if not NewtCons.validate_object(
+        order_list,
+        (list, tuple),
+        forbid_empty=forbid_empty,
+        location=NewtCons.add_route_to_location(location, "order_list"),
+        stop=stop,
+    ):
+        return {}
+
+    new_dict: dict[str, object] = {}
+
+    for key in order_list:
+        if key in old_dict:
+            new_dict[key] = old_dict[key]
+
+    for key, value in old_dict.items():
+        if key not in new_dict:
+            new_dict[key] = value
+
+    return new_dict
