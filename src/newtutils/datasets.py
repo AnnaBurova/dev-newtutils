@@ -97,6 +97,15 @@ Functions:
         element: dict[str, object] | None,
         sorting_keys: tuple[str, ...],
         ) -> list[tuple[int, object]]
+    def _split_dict_head_and_tail(
+        data_list: list[dict[str, object] | None],
+        sorting_keys: tuple[str, ...],
+        *,
+        tail_start_group: int = 6,
+        ) -> tuple[
+            list[dict[str, object] | None],
+            list[dict[str, object] | None],
+        ]
     def sorting_dict_by_keys(
         data_list: list[dict[str, object] | None],
         *sorting_keys: str,
@@ -1119,6 +1128,49 @@ def _build_dict_sort_key(
     return key_result
 
 
+def _split_dict_head_and_tail(
+        data_list: list[dict[str, object] | None],
+        sorting_keys: tuple[str, ...],
+        *,
+        tail_start_group: int = 6,
+        ) -> tuple[
+            list[dict[str, object] | None],
+            list[dict[str, object] | None],
+        ]:
+    """## Split items into sorted head (groups 0..5) and tail (groups 6..9).
+
+    Args:
+        data_list (list[dict[str, object] | None]):
+            Validated list of dictionaries or `None` entries.
+
+        sorting_keys (tuple[str, ...]):
+            Keys used to compute each item's primary priority group.
+
+        tail_start_group (int):
+            First priority group index placed in the tail.<br>
+            Defaults to 6.
+
+    Returns:
+        out (tuple[
+            list[dict[str, object] | None],
+            list[dict[str, object] | None]
+        ]):
+            A tuple of `(head_items, tail_items)`.
+
+    """
+    head_items: list[dict[str, object] | None] = []
+    tail_items: list[dict[str, object] | None] = []
+
+    for element in data_list:
+        sort_key = _build_dict_sort_key(element, sorting_keys)
+        if sort_key[0][0] < tail_start_group:
+            head_items.append(element)
+        else:
+            tail_items.append(element)
+
+    return head_items, tail_items
+
+
 def sorting_dict_by_keys(
         data_list: list[dict[str, object] | None],
         *sorting_keys: str,
@@ -1266,11 +1318,29 @@ def sorting_dict_by_keys(
             if len(common_keys) == 1:
                 sorting_keys = tuple(common_keys)
 
+    # No key provided and auto-detection did not find a single shared key:
+    # there is no tail to separate, so reverse simply flips the whole list.
     if not sorting_keys:
         return data_list[::-1] if reverse else data_list[:]
 
-    return sorted(
+    # Design choice: reverse only the sorted head
+    # (items whose primary key has a real value, groups 0..5).
+    # The tail (None value, missing key, {}, None; groups 6..9)
+    # always stays at the end in deterministic order
+    # so missing data never jumps to the top when reverse=True.
+    head_items, tail_items = _split_dict_head_and_tail(
         data_list,
+        sorting_keys,
+    )
+
+    sorted_head = sorted(
+        head_items,
         key=lambda element: _build_dict_sort_key(element, sorting_keys),
         reverse=reverse,
     )
+    sorted_tail = sorted(
+        tail_items,
+        key=lambda element: _build_dict_sort_key(element, sorting_keys),
+    )
+
+    return sorted_head + sorted_tail
