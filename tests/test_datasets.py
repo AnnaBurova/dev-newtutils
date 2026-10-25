@@ -340,9 +340,6 @@ class TestSortingSequence:
 
         assert result == []
 
-        print("data_sequence  = ", data_sequence)
-        print("result         = ", result)
-
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
@@ -353,7 +350,8 @@ class TestSortingSequence:
             "\n"
         )
 
-        assert len(captured.out) > len(min_captured_out)
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
@@ -923,9 +921,6 @@ class TestCountingSequence:
 
         assert result == []
 
-        print("data_sequence  = ", data_sequence)
-        print("result         = ", result)
-
         captured = capsys.readouterr()
         newt_print_captured(captured, verbose=False)
 
@@ -936,7 +931,8 @@ class TestCountingSequence:
             "\n"
         )
 
-        assert len(captured.out) > len(min_captured_out)
+        assert captured.out == min_captured_out
+        assert len(captured.out) == len(min_captured_out)
         assert len(captured.err) > 0
 
         assert captured.out.count("::: ERROR :::") == 0
