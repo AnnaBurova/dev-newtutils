@@ -97,6 +97,14 @@ Functions:
         location: str,
         stop: bool,
         ) -> bool
+    def sorting_dict_by_keys(
+        data_list: list[dict[str, object] | None],
+        *sorting_keys: str,
+        reverse: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> list[dict[str, object] | None]
 """
 
 from __future__ import annotations
@@ -1107,3 +1115,160 @@ def _validate_dict_list(
         return False
 
     return True
+
+
+def sorting_dict_by_keys(
+        data_list: list[dict[str, object] | None],
+        *sorting_keys: str,
+        reverse: bool = False,
+        forbid_empty: bool = False,
+        location: str = "",
+        stop: bool = True,
+        ) -> list[dict[str, object] | None]:
+    """## Sort a list of dictionaries by one or more keys.
+
+    Validates the input list and its elements,
+    ensuring each entry is a dictionary with string keys or `None`.
+    Supports sorting by multiple keys in priority order.
+
+    Values are sorted in the following deterministic ascending order:
+    0. `None` element (item in `data_list` is `None`).
+    1. Empty dict (`{}`).
+    2. `None` value (key exists and value is `None`).
+    3. `bool` (`False` < `True`).
+    4. `int` (sorted numerically).
+    5. `float` (sorted numerically).
+    6. `str` (sorted lexicographically).
+    7. `tuple` (sorted by deterministic string representation).
+    8. Other types (sorted by deterministic string representation).
+    9. Missing key (key does not exist in the dict).
+
+    If no sorting keys are provided and every element is a single-key dict
+    sharing the exact same key, that key is used automatically.
+    Otherwise, the original order is preserved (or reversed when `reverse=True`).
+
+    The returned list is new.
+    The original list is not modified.
+
+    Args:
+        data_list (list[dict[str, object] | None]):
+            List of dictionaries to sort.<br>
+            May contain `None` values or empty dicts.
+
+        *sorting_keys (str):
+            One or more dictionary keys to sort by, in priority order.
+
+        reverse (bool):
+            If True, sorts in descending order.<br>
+            Defaults to False.
+
+        forbid_empty (bool):
+            Whether to reject an empty list.<br>
+            Defaults to False.
+
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+
+        stop (bool):
+            If True, raises `SystemExit(1)` when data validation fails.<br>
+            If False, reports data validation errors and returns an empty list.<br>
+            Defaults to True.
+
+    Returns:
+        out (list[dict[str, object] | None]):
+            A new sorted list.<br>
+            The original list is not modified.
+
+    Raises:
+        SystemExit:
+            If data validation fails and `stop=True`.<br>
+            Invalid option types always terminate.<br>
+            Terminates with code 1.
+
+    Examples:
+        ```python
+        NewtData.sorting_dict_by_keys(
+            [{"a": 2}, {"a": 1}, {"a": "x"}],
+            "a",
+        )
+        # Output: [{'a': 1}, {'a': 2}, {'a': 'x'}]
+
+        NewtData.sorting_dict_by_keys([{"a": 2}, {"a": 1}])
+        # Output: [{'a': 1}, {'a': 2}]
+        ```
+
+    """
+    location = NewtCons.add_route_to_location(location, "Newt.datasets.sorting_dict_by_keys")
+
+    NewtCons.validate_object(
+        reverse,
+        bool,
+        forbid_empty=False,
+        location=NewtCons.add_route_to_location(location, "reverse"),
+        stop=True,
+    )
+
+    if not NewtCons.validate_object(
+        data_list,
+        list,
+        forbid_empty=forbid_empty,
+        location=NewtCons.add_route_to_location(location, "data_list"),
+        stop=stop,
+    ):
+        return []
+
+    if not data_list:
+        return []
+
+    if not _validate_dict_list(
+        data_list,
+        location=location,
+        stop=stop,
+    ):
+        return []
+
+    if not all(
+        NewtCons.validate_object(
+            key,
+            str,
+            forbid_empty=False,
+            location=NewtCons.add_route_to_location(location, "sorting_keys"),
+            stop=False,
+        )
+        for key in sorting_keys
+    ):
+        NewtCons.report_error(
+            "Sorting keys must be strings",
+            f"sorting_keys: {sorting_keys}",
+            location=NewtCons.add_route_to_location(location, "invalid_sorting_keys"),
+            stop=stop,
+        )
+        return []
+
+    # If no sorting keys are provided, attempt to auto-detect a single shared key.
+    # Condition: every element in the list must be a non-empty dict with exactly one key,
+    # and that key must be the same across all elements.
+    # If the condition is not met, sorting_keys remains empty and no sorting is applied.
+    if not sorting_keys:
+        single_key_dicts = [
+            element
+            for element in data_list
+            if element and len(element) == 1
+        ]
+        if len(single_key_dicts) == len(data_list):
+            # Return a new set with elements common to the set and all others.
+            common_keys = set.intersection(*(
+                set(d.keys()) for d in single_key_dicts
+            ))
+            if len(common_keys) == 1:
+                sorting_keys = tuple(common_keys)
+
+    if not sorting_keys:
+        return data_list[::-1] if reverse else data_list[:]
+
+    return sorted(
+        data_list,
+        key=lambda element: _build_dict_sort_key(element, sorting_keys),
+        reverse=reverse,
+    )
