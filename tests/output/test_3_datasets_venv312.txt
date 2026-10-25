@@ -3,7 +3,7 @@ platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 90 items
+collected 109 items
 
 test_datasets.py 
 ======================================================================== START
@@ -1403,5 +1403,336 @@ Extra elements:   ['c']
 
 ======================================================================== END
 .
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 90 passed ==============================
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {'c': 3, 'a': 1, 'b': 2}
+order_list  =  ['b', 'c']
+expected    =  {'b': 2, 'c': 3, 'a': 1}
+result      =  {'b': 2, 'c': 3, 'a': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {'c': 3, 'a': 1, 'b': 2}
+order_list  =  ('a', 'b', 'c')
+expected    =  {'a': 1, 'b': 2, 'c': 3}
+result      =  {'a': 1, 'b': 2, 'c': 3}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {'c': 3, 'a': 1, 'b': 2}
+order_list  =  ['missing', 'b', 'another_missing']
+expected    =  {'b': 2, 'c': 3, 'a': 1}
+result      =  {'b': 2, 'c': 3, 'a': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {'c': 3, 'a': 1, 'b': 2}
+order_list  =  ['b', 'c', 'b', 'a']
+expected    =  {'b': 2, 'c': 3, 'a': 1}
+result      =  {'b': 2, 'c': 3, 'a': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {}
+order_list  =  ['a', 'b']
+expected    =  {}
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {'b': 2, 'a': 1}
+order_list  =  []
+expected    =  {'b': 2, 'a': 1}
+result      =  {'b': 2, 'a': 1}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_valid
+------------------------------------------------------------------------
+old_dict    =  {}
+order_list  =  ()
+expected    =  {}
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  ['a', 'b']
+order_list  =  ['a']
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > old_dict > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         ['a', 'b']
+Received type: <class 'list'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  None
+order_list  =  ['a']
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > old_dict > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  {'a': 1}
+order_list  =  a
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         a
+Received type: <class 'str'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  {'a': 1}
+order_list  =  {'a'}
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         {'a'}
+Received type: <class 'set'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  {'a': 1}
+order_list  =  None
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  {}
+order_list  =  ['a']
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > old_dict > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         {}
+Received type: <class 'dict'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  {'a': 1}
+order_list  =  []
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_false
+------------------------------------------------------------------------
+old_dict    =  {'a': 1}
+order_list  =  ()
+result      =  {}
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         ()
+Received type: <class 'tuple'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_true
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > old_dict > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         not_a_dict
+Received type: <class 'str'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_true
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         not_a_list_or_tuple
+Received type: <class 'str'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_true
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > old_dict > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         {}
+Received type: <class 'dict'>
+Expected type: <class 'dict'>
+[0m
+
+======================================================================== END
+.
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_reorder_dict_invalid_stop_true
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.reorder_dict > order_list > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: (<class 'list'>, <class 'tuple'>)
+[0m
+
+======================================================================== END
+.
+
+============================= 109 passed =============================
