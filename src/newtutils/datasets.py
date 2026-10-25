@@ -528,6 +528,8 @@ def _extract_column_values(
             Terminates with code 1.
 
     """
+    location = NewtCons.add_route_to_location(location, "_extract_column_values")
+
     first_row = data_sequence[0]
     if not NewtCons.validate_object(
         first_row,
