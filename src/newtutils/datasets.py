@@ -91,6 +91,12 @@ Functions:
         element: dict[str, object] | None,
         sorting_keys: tuple[str, ...],
         ) -> list[tuple[int, object]]
+    def _validate_dict_list(
+        data_list: list[dict[str, object] | None],
+        *,
+        location: str,
+        stop: bool,
+        ) -> bool
 """
 
 from __future__ import annotations
@@ -1021,3 +1027,83 @@ def _build_dict_sort_key(
             key_result.append((8, NewtCons.convert_to_str(val)))
 
     return key_result
+
+
+def _validate_dict_list(
+        data_list: list[dict[str, object] | None],
+        *,
+        location: str,
+        stop: bool,
+        ) -> bool:
+    """## Validate that every item is a dict with string keys or `None`.
+
+    Args:
+        data_list (list[dict[str, object] | None]):
+            List of entries to validate.
+
+        location (str):
+            Caller location context for error reporting.
+
+        stop (bool):
+            If True, raises `SystemExit(1)` when validation fails.<br>
+            If False, reports validation errors and returns False.
+
+    Returns:
+        out (bool):
+            True if every item is `None` or a dict with string keys,<br>
+            otherwise False.
+
+    Raises:
+        SystemExit:
+            If validation fails and `stop=True`.<br>
+            Terminates with code 1.
+
+    """
+    location = NewtCons.add_route_to_location(location, "_validate_dict_list")
+
+    invalid_element_type = False
+    invalid_key_type = False
+
+    for element in data_list:
+        if not NewtCons.validate_object(
+            element,
+            (dict, type(None)),
+            forbid_empty=False,
+            location=NewtCons.add_route_to_location(location, "element_in_data_list"),
+            stop=False,
+        ):
+            invalid_element_type = True
+            continue
+
+        if element is None:
+            continue
+
+        for key in element:
+            if not NewtCons.validate_object(
+                key,
+                str,
+                forbid_empty=False,
+                location=NewtCons.add_route_to_location(location, "key_in_element"),
+                stop=False,
+            ):
+                invalid_key_type = True
+
+    if invalid_element_type:
+        NewtCons.report_error(
+            "`data_list` must contain only dicts or None",
+            f"data_list: {data_list}",
+            location=NewtCons.add_route_to_location(location, "invalid_element_type"),
+            stop=stop,
+        )
+        return False
+
+    if invalid_key_type:
+        NewtCons.report_error(
+            "Dictionary keys must be strings",
+            f"data_list: {data_list}",
+            location=NewtCons.add_route_to_location(location, "invalid_key_type"),
+            stop=stop,
+        )
+        return False
+
+    return True
