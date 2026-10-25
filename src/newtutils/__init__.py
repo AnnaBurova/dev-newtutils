@@ -23,6 +23,7 @@ from .datasets import (
     compare_two_lists,
     check_dict_keys,
     reorder_dict,
+    sorting_dict_by_keys,
 )
 
 # ===== Metadata ====================================================== =======
@@ -38,6 +39,7 @@ __all__ = [
     "reorder_dict",  # ----- datasets
     "report_error",  # ----- console
     "report_success",  # ----- console
+    "sorting_dict_by_keys",  # ----- datasets
     "sorting_sequence",  # ----- datasets
     "validate_object",  # ----- console
 ]
