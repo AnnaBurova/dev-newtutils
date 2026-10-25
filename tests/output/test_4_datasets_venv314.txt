@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 109 items
+collecting ... collected 134 items
 
 test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[yes] 
 ======================================================================== START
@@ -1839,5 +1839,456 @@ Expected type: (<class 'list'>, <class 'tuple'>)
 
 ======================================================================== END
 PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_bool_reverse[yes] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 109 passed =============================
+Function: test_sorting_dict_by_keys_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > reverse > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         yes
+Received type: <class 'str'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_bool_reverse[1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > reverse > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_bool_reverse[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_bool_reverse
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > reverse > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'bool'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_non_list_data_list[not a list] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_non_list_data_list
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         not a list
+Received type: <class 'str'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_non_list_data_list[data_list1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_non_list_data_list
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         {'a': 1}
+Received type: <class 'dict'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_non_list_data_list[data_list2] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_non_list_data_list
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         ('a',)
+Received type: <class 'tuple'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_non_list_data_list[123] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_non_list_data_list
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_non_list_data_list[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_non_list_data_list
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally[not a list] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         not a list
+Received type: <class 'str'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally[data_list1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         {'a': 1}
+Received type: <class 'dict'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally[data_list2] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         ('a',)
+Received type: <class 'tuple'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally[123] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally[None] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_list_data_list_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         None
+Received type: <class 'NoneType'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_empty_list_when_requested 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_empty_list_when_requested
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > data_list > Newt.console.validate_object > value_is_empty
+::: ERROR :::
+Value must not be empty
+Value:         []
+Received type: <class 'list'>
+Expected type: <class 'list'>
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_allows_empty_when_not_forbidden 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_allows_empty_when_not_forbidden
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_invalid_element_type 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_invalid_element_type
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > _validate_dict_list > element_in_data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         invalid
+Received type: <class 'str'>
+Expected type: (<class 'dict'>, <class 'NoneType'>)
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > _validate_dict_list > invalid_element_type
+::: ERROR :::
+`data_list` must contain only dicts or None
+data_list: [{'a': 1}, 'invalid']
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_invalid_element_type_non_fatally 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_invalid_element_type_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.sorting_dict_by_keys > _validate_dict_list > element_in_data_list > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         invalid
+Received type: <class 'str'>
+Expected type: (<class 'dict'>, <class 'NoneType'>)
+[0m
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.sorting_dict_by_keys > _validate_dict_list > invalid_element_type
+::: ERROR :::
+`data_list` must contain only dicts or None
+data_list: [{'a': 1}, 'invalid']
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_exits_for_non_str_dict_key 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_exits_for_non_str_dict_key
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > _validate_dict_list > key_in_element > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'str'>
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > _validate_dict_list > invalid_key_type
+::: ERROR :::
+Dictionary keys must be strings
+data_list: [{1: 'value'}, {'a': 2}]
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_str_dict_key_non_fatally 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_str_dict_key_non_fatally
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.sorting_dict_by_keys > _validate_dict_list > key_in_element > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         1
+Received type: <class 'int'>
+Expected type: <class 'str'>
+[0m
+[1m[31m
+Location: tests.test_datasets > Newt.datasets.sorting_dict_by_keys > _validate_dict_list > invalid_key_type
+::: ERROR :::
+Dictionary keys must be strings
+data_list: [{1: 'value'}, {'a': 2}]
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_rejects_non_str_sorting_keys 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_rejects_non_str_sorting_keys
+------------------------------------------------------------------------
+
+----------------------------------------------------- captured.err -----
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > sorting_keys > Newt.console.validate_object > type_not_in_expected_tuple
+::: ERROR :::
+Value:         123
+Received type: <class 'int'>
+Expected type: <class 'str'>
+[0m
+[1m[31m
+Location: Newt.datasets.sorting_dict_by_keys > invalid_sorting_keys
+::: ERROR :::
+Sorting keys must be strings
+sorting_keys: ('a', 123)
+[0m
+
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_orders_all_priority_groups 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_orders_all_priority_groups
+------------------------------------------------------------------------
+data_list  =  [{'b': 1}, {'a': [1, 2]}, {'a': (2,)}, {'a': (1,)}, {'a': 'z'}, {'a': 'a'}, {'a': 2.5}, {'a': 1.5}, {'a': 2}, {'a': 1}, {'a': True}, {'a': False}, {'a': None}, {}, None]
+result     =  [None, {}, {'a': None}, {'a': False}, {'a': True}, {'a': 1}, {'a': 2}, {'a': 1.5}, {'a': 2.5}, {'a': 'a'}, {'a': 'z'}, {'a': (1,)}, {'a': (2,)}, {'a': [1, 2]}, {'b': 1}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_sorts_by_multiple_keys_and_reverse 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_sorts_by_multiple_keys_and_reverse
+------------------------------------------------------------------------
+data_list  =  [{'group': 2, 'name': 'b'}, {'group': 1, 'name': 'c'}, {'group': 1, 'name': 'a'}, {'group': 2, 'name': 'a'}]
+result     =  [{'group': 2, 'name': 'b'}, {'group': 2, 'name': 'a'}, {'group': 1, 'name': 'c'}, {'group': 1, 'name': 'a'}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_auto_detects_single_shared_key 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_auto_detects_single_shared_key
+------------------------------------------------------------------------
+data_list  =  [{'a': 2}, {'a': 'x'}, {'a': 1}]
+result     =  [{'a': 1}, {'a': 2}, {'a': 'x'}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_preserves_or_reverses_when_no_shared_key[False-expected0] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_preserves_or_reverses_when_no_shared_key
+------------------------------------------------------------------------
+data_list  =  [{'a': 2}, {'b': 1}, {'a': 1}]
+reverse    =  False
+result     =  [{'a': 2}, {'b': 1}, {'a': 1}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_preserves_or_reverses_when_no_shared_key[True-expected1] 
+======================================================================== START
+----------------------------------------------------- captured.out -----
+
+Function: test_sorting_dict_by_keys_preserves_or_reverses_when_no_shared_key
+------------------------------------------------------------------------
+data_list  =  [{'a': 2}, {'b': 1}, {'a': 1}]
+reverse    =  True
+result     =  [{'a': 1}, {'b': 1}, {'a': 2}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+
+============================= 134 passed =============================
