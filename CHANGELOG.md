@@ -6,6 +6,26 @@ Entries follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 
 ---
 
+## [0.13.0] Dictionary Sorting
+
+**Date:** 2026-10-26
+
+### Added
+
+- Add `sorting_dict_by_keys()` to `newtutils.datasets` and the package-level API
+to sort a list of dictionaries by one or more keys.
+
+### Notes
+
+- Sort keys are applied in priority order.
+- Values are grouped by exact supported type before sorting.
+- `reverse=True` reverses only the sorted head and keeps tail items at the end.
+- Missing keys, `None` values, empty dictionaries, and `None` items remain in
+the tail in deterministic priority order.
+- The original list remains unchanged.
+
+---
+
 ## [0.12.0] Dictionary Reordering
 
 **Date:** 2026-10-25

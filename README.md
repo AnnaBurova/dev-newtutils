@@ -9,7 +9,7 @@
 [![Python](https://img.shields.io/badge/python-3.15-blue.svg)](https://www.python.org/)
 [![Tests: pytest](https://img.shields.io/badge/tests-pytest-blue)](tests/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.12.0-orange.svg)](https://github.com/AnnaBurova/dev-newtutils)
+[![Version](https://img.shields.io/badge/version-v0.13.0-orange.svg)](https://github.com/AnnaBurova/dev-newtutils)
 
 Deterministic Python utility library (`newtutils`) for strict exact-type validation,
 routed console error reporting, and immutable sequence/dictionary processing.
@@ -30,7 +30,7 @@ and strict validation (`validate_object`, `check_workspace_location`).
 - **`newtutils.datasets`** — sequence sorting and counting
 (`sorting_sequence`, `counting_sequence`, `count_values_by_position`),
 list/dict checks (`compare_two_lists`, `check_dict_keys`),
-and immutable dict reordering (`reorder_dict`).
+and immutable dict processing (`reorder_dict`, `sorting_dict_by_keys`).
 
 ## Quick Start
 
@@ -65,6 +65,12 @@ NewtData.reorder_dict(
     ["b", "c"]
 )
 # Output: {'b': 2, 'c': 3, 'a': 1}
+
+NewtData.sorting_dict_by_keys(
+    [{"a": 2}, {"a": 1}, {"a": 3}],
+    "a"
+)
+# Output: [{'a': 1}, {'a': 2}, {'a': 3}]
 ```
 
 ## Error Handling Note
