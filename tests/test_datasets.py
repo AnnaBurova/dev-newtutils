@@ -3380,3 +3380,55 @@ class TestSortingDictByKeys:
 
         assert captured.out.count("::: ERROR :::") == 0
         assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_sorting_dict_by_keys_sorts_by_three_keys(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure sorting by three keys applies tie-breaking in priority order."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"category": "A", "priority": 2, "name": "Item2"},
+            {"category": "B", "priority": 1, "name": "Item1"},
+            {"category": "A", "priority": 1, "name": "Item1"},
+            {"category": "A", "priority": 2, "name": "Item1"},
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            "category",
+            "priority",
+            "name",
+        )
+
+        assert result == [
+            {"category": "A", "priority": 1, "name": "Item1"},
+            {"category": "A", "priority": 2, "name": "Item1"},
+            {"category": "A", "priority": 2, "name": "Item2"},
+            {"category": "B", "priority": 1, "name": "Item1"},
+        ]
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0

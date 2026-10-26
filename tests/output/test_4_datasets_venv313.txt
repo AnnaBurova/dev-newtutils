@@ -4,7 +4,7 @@ cachedir: .pytest_cache
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collecting ... collected 138 items
+collecting ... collected 139 items
 
 test_datasets.py::TestSortingSequence::test_sorting_sequence_rejects_non_bool_sort_all_as_str[yes] 
 ======================================================================== START
@@ -2344,5 +2344,18 @@ result     =  [{'name': 'Charlie'}, {'name': 'Alice'}, {'name': 'Bob'}, {'name':
 (no stderr captured)
 ======================================================================== END
 PASSED
+test_datasets.py::TestSortingDictByKeys::test_sorting_dict_by_keys_sorts_by_three_keys 
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 138 passed =============================
+Function: test_sorting_dict_by_keys_sorts_by_three_keys
+------------------------------------------------------------------------
+data_list  =  [{'category': 'A', 'priority': 2, 'name': 'Item2'}, {'category': 'B', 'priority': 1, 'name': 'Item1'}, {'category': 'A', 'priority': 1, 'name': 'Item1'}, {'category': 'A', 'priority': 2, 'name': 'Item1'}]
+result     =  [{'category': 'A', 'priority': 1, 'name': 'Item1'}, {'category': 'A', 'priority': 2, 'name': 'Item1'}, {'category': 'A', 'priority': 2, 'name': 'Item2'}, {'category': 'B', 'priority': 1, 'name': 'Item1'}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+PASSED
+
+============================= 139 passed =============================

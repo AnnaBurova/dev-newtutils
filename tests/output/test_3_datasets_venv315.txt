@@ -3,7 +3,7 @@ platform win32 -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0
 rootdir: D:\VS_Code\dev-newtutils
 configfile: pyproject.toml
 plugins: cov-7.1.0
-collected 138 items
+collected 139 items
 
 test_datasets.py 
 ======================================================================== START
@@ -2206,5 +2206,17 @@ result     =  [{'name': 'Charlie'}, {'name': 'Alice'}, {'name': 'Bob'}, {'name':
 (no stderr captured)
 ======================================================================== END
 .
+======================================================================== START
+----------------------------------------------------- captured.out -----
 
-============================= 138 passed =============================
+Function: test_sorting_dict_by_keys_sorts_by_three_keys
+------------------------------------------------------------------------
+data_list  =  [{'category': 'A', 'priority': 2, 'name': 'Item2'}, {'category': 'B', 'priority': 1, 'name': 'Item1'}, {'category': 'A', 'priority': 1, 'name': 'Item1'}, {'category': 'A', 'priority': 2, 'name': 'Item1'}]
+result     =  [{'category': 'A', 'priority': 1, 'name': 'Item1'}, {'category': 'A', 'priority': 2, 'name': 'Item1'}, {'category': 'A', 'priority': 2, 'name': 'Item2'}, {'category': 'B', 'priority': 1, 'name': 'Item1'}]
+
+----------------------------------------------------- captured.err -----
+(no stderr captured)
+======================================================================== END
+.
+
+============================= 139 passed =============================
