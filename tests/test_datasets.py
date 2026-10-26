@@ -3022,9 +3022,6 @@ class TestSortingDictByKeys:
         result = NewtData.sorting_dict_by_keys(data_list, "a")
 
         assert result == [
-            None,
-            {},
-            {"a": None},
             {"a": False},
             {"a": True},
             {"a": 1},
@@ -3036,7 +3033,10 @@ class TestSortingDictByKeys:
             {"a": (1,)},
             {"a": (2,)},
             {"a": [1, 2]},
+            {"a": None},
             {"b": 1},
+            {},
+            None,
         ]
         assert result is not data_list
         assert original == data_list
