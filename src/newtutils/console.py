@@ -41,12 +41,26 @@ Functions:
         workspace_dir: str | Path,
         expected_dir: str | Path,
         ) -> None
+    def _beep_boop(
+        pause_s: float = 0.2,
+        *,
+        show_text: bool = False,
+        display_bell: bool = True,
+        location: str = "",
+        ) -> None
 """
 
 from __future__ import annotations
 
 import sys
+import os
 from pathlib import Path
+import time
+
+try:
+    import winsound
+except ImportError:
+    winsound = None
 
 from colorama import Fore, Style
 
@@ -567,4 +581,118 @@ def check_workspace_location(
             f"Workspace: {workspace_dir}",
             f"Expected:  {expected_dir}",
             location=add_route_to_location(location, "workspace_dir_not_expected_dir"),
+        )
+
+
+def _beep_boop(
+        pause_s: float = 0.2,
+        *,
+        show_text: bool = False,
+        display_bell: bool = True,
+        location: str = "",
+        ) -> None:
+    """## Play a blocking "beep-boop" attention alert.
+
+    On Windows systems (when `winsound` is available), plays two tones:
+    a higher-pitched "beep" (1200 Hz) followed by a lower "boop" (800 Hz),
+    then pauses execution for 1 second.
+    On non-Windows systems or when `winsound` is unavailable,
+    sends a terminal bell character, forces the text alert on,
+    and pauses execution for 2 seconds.
+
+    Args:
+        pause_s (float):
+            Delay between tones in seconds.<br>
+            Must be an `int` or `float` strictly greater than 0.<br>
+            Defaults to 0.2.
+
+        show_text (bool):
+            If True, prints a bright yellow `Beep Boop !!!` alert.<br>
+            Forced to True on non-Windows systems or when `winsound` is unavailable.<br>
+            Defaults to False.
+
+        display_bell (bool):
+            If True, surrounds the printed `Beep Boop !!!` alert with bell symbols.<br>
+            Used only when the text alert is displayed.<br>
+            Defaults to True.
+
+        location (str):
+            Additional context to include in error locations.<br>
+            Defaults to an empty string.
+
+    Returns:
+        out (None):
+            The function does not return a value.
+
+    Raises:
+        SystemExit:
+            If any argument is invalid or playback fails.<br>
+            Terminates with code 1.
+
+    Examples:
+        ```python
+        NewtCons._beep_boop()
+        NewtCons._beep_boop(0.5, show_text=True, display_bell=False)
+        ```
+
+    """
+    location = add_route_to_location(location, "Newt.console._beep_boop")
+
+    for validate_bool in (
+        show_text,
+        display_bell,
+    ):
+        validate_object(
+            validate_bool,
+            bool,
+            forbid_empty=False,
+            location=add_route_to_location(location, "validate_bool"),
+            stop=True,
+        )
+
+    validate_object(
+        pause_s,
+        (int, float),
+        forbid_empty=True,
+        location=add_route_to_location(location, "pause_s_not_number"),
+        stop=True,
+    )
+
+    if pause_s <= 0:
+        report_error(
+            f"`pause_s` must be greater than 0, got {pause_s}",
+            location=add_route_to_location(location, "pause_s_not_positive"),
+            stop=True,
+        )
+
+    if os.name != "nt" or winsound is None:
+        print("\a", end="", flush=True)
+        show_text = True
+
+    if show_text:
+        bell_mark = " \U0001F514 " if display_bell else ""
+
+        output = (
+            f"{Style.BRIGHT}{Fore.YELLOW}\n"
+            f"{bell_mark} Beep Boop !!! {bell_mark}\n"
+            f"{Style.RESET_ALL}"
+        )
+
+        print(output)
+
+    if os.name != "nt" or winsound is None:
+        time.sleep(2)
+        return
+
+    try:
+        winsound.Beep(1200, 500)
+        time.sleep(pause_s)
+        winsound.Beep(800, 500)
+        time.sleep(1)
+
+    except Exception as exc:  # noqa: BLE001
+        report_error(
+            f"Exception: {exc}",
+            location=add_route_to_location(location, "winsound_beep_exception"),
+            stop=True,
         )
