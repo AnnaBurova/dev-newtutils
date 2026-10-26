@@ -1071,16 +1071,16 @@ def _build_dict_sort_key(
     Produces a list of `(priority_group, comparable_value)` tuples
     in the following deterministic ascending order:
 
-    0. `None` element (item in `data_list` is `None`).
-    1. Empty dict (`{}`).
-    2. `None` value (key exists and value is `None`).
-    3. `bool` (`False` < `True`).
-    4. `int` (sorted numerically).
-    5. `float` (sorted numerically).
-    6. `str` (sorted lexicographically).
-    7. `tuple` (sorted by deterministic string representation).
-    8. Other types (sorted by deterministic string representation).
-    9. Missing key (key does not exist in the dict).
+    0. `bool` (`False` < `True`).
+    1. `int` (sorted numerically).
+    2. `float` (sorted numerically).
+    3. `str` (sorted lexicographically).
+    4. `tuple` (sorted by deterministic string representation).
+    5. Other types (sorted by deterministic string representation).
+    6. `None` value (key exists and value is `None`) = tail.
+    7. Missing key (key does not exist in the dict) = tail.
+    8. Empty dict (`{}`) = tail.
+    9. `None` element (item in `data_list` is `None`) = tail.
 
     Args:
         element (dict[str, object] | None):
@@ -1095,35 +1095,35 @@ def _build_dict_sort_key(
 
     """
     if element is None:
-        return [(0, "")]
+        return [(9, "")]
 
     if not element:
-        return [(1, "")]
+        return [(8, "")]
 
     direct_types: dict[type, int] = {
-        bool: 3,
-        int: 4,
-        float: 5,
-        str: 6,
+        bool: 0,
+        int: 1,
+        float: 2,
+        str: 3,
     }
 
     key_result: list[tuple[int, object]] = []
     for key in sorting_keys:
         if key not in element:
-            key_result.append((9, ""))
+            key_result.append((7, ""))
             continue
 
         val = element[key]
         val_type = type(val)
 
         if val is None:
-            key_result.append((2, NewtCons.convert_to_str(val)))
+            key_result.append((6, NewtCons.convert_to_str(val)))
         elif val_type in direct_types:
             key_result.append((direct_types[val_type], val))
         elif isinstance(val, tuple):
-            key_result.append((7, NewtCons.convert_to_str(val)))
+            key_result.append((4, NewtCons.convert_to_str(val)))
         else:
-            key_result.append((8, NewtCons.convert_to_str(val)))
+            key_result.append((5, NewtCons.convert_to_str(val)))
 
     return key_result
 
@@ -1186,20 +1186,27 @@ def sorting_dict_by_keys(
     Supports sorting by multiple keys in priority order.
 
     Values are sorted in the following deterministic ascending order:
-    0. `None` element (item in `data_list` is `None`).
-    1. Empty dict (`{}`).
-    2. `None` value (key exists and value is `None`).
-    3. `bool` (`False` < `True`).
-    4. `int` (sorted numerically).
-    5. `float` (sorted numerically).
-    6. `str` (sorted lexicographically).
-    7. `tuple` (sorted by deterministic string representation).
-    8. Other types (sorted by deterministic string representation).
-    9. Missing key (key does not exist in the dict).
+    0. `bool` (`False` < `True`).
+    1. `int` (sorted numerically).
+    2. `float` (sorted numerically).
+    3. `str` (sorted lexicographically).
+    4. `tuple` (sorted by deterministic string representation).
+    5. Other types (sorted by deterministic string representation).
+    6. `None` value (key exists and value is `None`) = tail.
+    7. Missing key (key does not exist in the dict) = tail.
+    8. Empty dict (`{}`) = tail.
+    9. `None` element (item in `data_list` is `None`) = tail.
+
+    Items with a real value for the first sorting key (groups 0..5) form the sorted head.
+    Items without one (groups 6..9: `None` value, missing key, `{}`, `None`)
+    always stay in the tail at the end, even when `reverse=True`.
+    When `reverse=True`, only the sorted head is reversed;
+    the tail stays at the end in ascending priority order (groups 6..9).
 
     If no sorting keys are provided and every element is a single-key dict
     sharing the exact same key, that key is used automatically.
-    Otherwise, the original order is preserved (or reversed when `reverse=True`).
+    Otherwise, there is no tail to split, so the original order is preserved
+    (or fully reversed when `reverse=True`).
 
     The returned list is new.
     The original list is not modified.
@@ -1213,7 +1220,10 @@ def sorting_dict_by_keys(
             One or more dictionary keys to sort by, in priority order.
 
         reverse (bool):
-            If True, sorts in descending order.<br>
+            If True, reverses only the sorted head
+            (items with a real value for the first sorting key, groups 0..5).<br>
+            Tail items (`None` value, missing key, `{}`, `None`) always remain at the end.<br>
+            If no sorting key is used or auto-detected, reverses the whole list.<br>
             Defaults to False.
 
         forbid_empty (bool):
