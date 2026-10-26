@@ -3001,21 +3001,21 @@ class TestSortingDictByKeys:
         func_name = newt_print_function_name()
 
         data_list: list[dict[str, object] | None] = [
-            {"b": 1},                # 9: missing key
-            {"a": [1, 2]},           # 8: other type (list)
-            {"a": (2,)},             # 7: tuple
-            {"a": (1,)},             # 7: tuple
-            {"a": "z"},              # 6: str
-            {"a": "a"},              # 6: str
-            {"a": 2.5},              # 5: float
-            {"a": 1.5},              # 5: float
-            {"a": 2},                # 4: int
-            {"a": 1},                # 4: int
-            {"a": True},             # 3: bool
-            {"a": False},            # 3: bool
-            {"a": None},             # 2: None value
-            {},                      # 1: empty dict
-            None,                    # 0: None element
+            {"b": 1},       # 7: missing key
+            {"a": [1, 2]},  # 5: other type (list)
+            {"a": (2,)},    # 4: tuple
+            {"a": (1,)},    # 4: tuple
+            {"a": "z"},     # 3: str
+            {"a": "a"},     # 3: str
+            {"a": 2.5},     # 2: float
+            {"a": 1.5},     # 2: float
+            {"a": 2},       # 1: int
+            {"a": 1},       # 1: int
+            {"a": True},    # 0: bool
+            {"a": False},   # 0: bool
+            {"a": None},    # 6: None value
+            {},             # 8: empty dict
+            None,           # 9: None element
         ]
         original = data_list.copy()
 
@@ -3185,6 +3185,178 @@ class TestSortingDictByKeys:
         )
 
         assert result == expected
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("reverse    = ", reverse)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_sorting_dict_by_keys_reverses_head_and_keeps_tail_order(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure reverse=True reverses only groups 0..5 and keeps tail (6..9) fixed."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            None,           # 9: None element (tail)
+            {},             # 8: empty dict (tail)
+            {"b": 1},       # 7: missing key (tail)
+            {"a": None},    # 6: None value (tail)
+            {"a": False},   # 0: bool
+            {"a": True},    # 0: bool
+            {"a": 1},       # 1: int
+            {"a": 2},       # 1: int
+            {"a": 1.5},     # 2: float
+            {"a": 2.5},     # 2: float
+            {"a": "a"},     # 3: str
+            {"a": "z"},     # 3: str
+            {"a": (1,)},    # 4: tuple
+            {"a": (2,)},    # 4: tuple
+            {"a": [1, 2]},  # 5: other type (list)
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            "a",
+            reverse=True,
+        )
+
+        assert result == [
+            # Reversed head (5..0)
+            {"a": [1, 2]},
+            {"a": (2,)},
+            {"a": (1,)},
+            {"a": "z"},
+            {"a": "a"},
+            {"a": 2.5},
+            {"a": 1.5},
+            {"a": 2},
+            {"a": 1},
+            {"a": True},
+            {"a": False},
+            # Fixed tail (6..9)
+            {"a": None},
+            {"b": 1},
+            {},
+            None,
+        ]
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    def test_sorting_dict_by_keys_orders_other_types_deterministically(
+            self,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure dict, list, and set values in group 5 sort via convert_to_str()."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"name": "Bob", "value": [1, 2, 3]},
+            {"name": "Alice", "value": {2, 1}},
+            {"name": "Derek", "value": {"a": 1}},
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            "value",
+        )
+
+        assert result == [
+            {"name": "Bob", "value": [1, 2, 3]},
+            {"name": "Derek", "value": {"a": 1}},
+            {"name": "Alice", "value": {1, 2}},
+        ]
+        assert result is not data_list
+        assert original == data_list
+        assert id(original) != id(data_list)
+
+        print("data_list  = ", data_list)
+        print("result     = ", result)
+
+        captured = capsys.readouterr()
+        newt_print_captured(captured, verbose=False)
+
+        min_captured_out = (
+            "\n"
+            f"Function: {func_name}\n"
+            f"{'-' * 72}"
+            "\n"
+        )
+
+        assert len(captured.out) > len(min_captured_out)
+        assert len(captured.err) == 0
+
+        assert captured.out.count("::: ERROR :::") == 0
+        assert captured.err.count("::: ERROR :::") == 0
+
+
+    @pytest.mark.parametrize("reverse", [False, True])
+    def test_sorting_dict_by_keys_keeps_order_for_missing_sorting_key(
+            self,
+            reverse: bool,
+            capsys: pytest.CaptureFixture[str],
+            ) -> None:
+        """Ensure a missing sorting key preserves input order even when reverse=True."""
+        func_name = newt_print_function_name()
+
+        data_list: list[dict[str, object] | None] = [
+            {"name": "Charlie"},
+            {"name": "Alice"},
+            {"name": "Bob"},
+            {"name": "Aska"},
+        ]
+        original = data_list.copy()
+
+        result = NewtData.sorting_dict_by_keys(
+            data_list,
+            "age",
+            reverse=reverse,
+        )
+
+        assert result == original
         assert result is not data_list
         assert original == data_list
         assert id(original) != id(data_list)
