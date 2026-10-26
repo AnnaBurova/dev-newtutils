@@ -294,9 +294,9 @@ def report_success(
         message_list = ["Successfully!"]
 
     if add_symbols:
-        check_mark = "\u2705"
+        check_mark = " \u2705 "
         for index, message_elem in enumerate(message_list):
-            message_list[index] = f" {check_mark}  {message_elem}  {check_mark} "
+            message_list[index] = f"{check_mark} {message_elem} {check_mark}"
 
     message = "\n".join(message_list)
 
